@@ -33,8 +33,9 @@ engine local check ~/erp-cfg --branch fix-1234
 engine local scenario ~/erp-cfg Документ.РеализацияТоваровУслуг --args '{"post": true}'
 ```
 
-Кеш разобранной конфигурации – `~/.cache/engine` (другой каталог – `ENGINE_HOME`). Первый запуск по большой
-конфигурации (ERP) разбирает её минуты и берёт несколько ГБ памяти, дальше – из кеша.
+Кеш разобранной конфигурации – `~/.cache/engine` (другой каталог – `ENGINE_HOME`). На ERP 2.6 (замер на сервере,
+2 ядра): проверка ветки – секунды и до 200 МБ памяти, сценарий документа или справочника – около минуты и 0,5 ГБ,
+отчёт по правке – около двух минут и до 1,5 ГБ.
 
 ## Сборка
 
@@ -46,7 +47,7 @@ GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "-s -w" -o e
 go test ./...
 ```
 
-Готовые файлы под Linux, macOS и Windows – в релизах репо.
+Готовые файлы под Linux, macOS и Windows выкладываются в релизы репо.
 
 ## Что внутри
 
@@ -57,9 +58,9 @@ go test ./...
 | `internal/forms`, `internal/viz` | формы и схемы объекта |
 | `internal/reference`, `internal/bi` | справочник платформы, отчёты |
 | `internal/service`, `cmd/engine-service` | исполнитель как HTTP-сервис |
-| `cmd/engine` | командная строка: `local`, `check`, `flows`, `forms`, `viz`, `sls`, `repost` |
+| `cmd/engine` | командная строка: `local`, `check`, `flows`, `forms`, `viz`, `chat`, `sls`, `repost` |
 
-Сборка из репо разработки 1Yes, коммит `9ced90ec00d3`.
+Сборка из репо разработки 1Yes, коммит `4d7b3d573296`.
 
 ## Лицензия
 
