@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: LicenseRef-OAF-Proprietary-1.0
+
 // Снимок форм холста в настоящем редакторе лаборатории в масштабе 1:1 – для сверки с кадрами 1С (forms.py compare).
 //
 //   node compare-shot.js <адрес страницы лаборатории> <ширина окна> <высота окна> <id формы>=<png> ...
