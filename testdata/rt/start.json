@@ -1,0 +1,7666 @@
+{
+"objects": {
+"doc": {
+"object": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><MetaDataObject xmlns=\"http://v8.1c.ru/8.3/MDClasses\" xmlns:v8=\"http://v8.1c.ru/8.1/data/core\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xr=\"http://v8.1c.ru/8.3/xcf/readable\" xmlns:cfg=\"http://v8.1c.ru/8.1/data/enterprise/current-config\"><Document><Properties><Name>Заказ</Name><Posting>Allow</Posting><RealTimePosting>Allow</RealTimePosting><RegisterRecords><xr:Item>AccumulationRegister.Остатки</xr:Item><xr:Item>InformationRegister.Цены</xr:Item></RegisterRecords></Properties><ChildObjects><Attribute><Properties><Name>Вид</Name><Synonym><v8:item><v8:lang>ru</v8:lang><v8:content>Вид операции</v8:content></v8:item></Synonym><Type><v8:Type>cfg:EnumRef.ВидыОпераций</v8:Type></Type></Properties></Attribute><Attribute><Properties><Name>Контрагент</Name><Type><v8:Type>cfg:CatalogRef.Контрагенты</v8:Type></Type></Properties></Attribute><Attribute><Properties><Name>Сумма</Name><Type><v8:Type>xs:decimal</v8:Type><v8:NumberQualifiers><v8:Digits>15</v8:Digits><v8:FractionDigits>2</v8:FractionDigits></v8:NumberQualifiers></Type><FillValue xsi:type=\"xs:decimal\">1.5</FillValue></Properties></Attribute><Attribute><Properties><Name>Флаг</Name><Type><v8:Type>xs:boolean</v8:Type></Type><FillValue xsi:type=\"xs:boolean\">true</FillValue></Properties></Attribute><Attribute><Properties><Name>Комментарий</Name><Type><v8:Type>xs:string</v8:Type></Type><FillValue xsi:type=\"xs:string\">нет</FillValue></Properties></Attribute><Attribute><Properties><Name>ДатаОплаты</Name><Type><v8:Type>xs:dateTime</v8:Type><v8:DateQualifiers><v8:DateFractions>Date</v8:DateFractions></v8:DateQualifiers></Type></Properties></Attribute><Attribute><Properties><Name>Время</Name><Type><v8:Type>xs:dateTime</v8:Type><v8:DateQualifiers><v8:DateFractions>DateTime</v8:DateFractions></v8:DateQualifiers></Type></Properties></Attribute><Attribute><Properties><Name>Состав</Name><Type><v8:Type>xs:string</v8:Type><v8:Type>cfg:CatalogRef.Контрагенты</v8:Type></Type></Properties></Attribute><Attribute><Properties><Name>Обязательный</Name><Type><v8:Type>xs:string</v8:Type></Type><FillChecking>ShowError</FillChecking></Properties></Attribute><Attribute><Properties><Name>Режим</Name><Type><v8:Type>cfg:EnumRef.ВидыОпераций</v8:Type></Type><FillValue xsi:type=\"xr:DesignTimeRef\">Enum.ВидыОпераций.EnumValue.Возврат</FillValue></Properties></Attribute><TabularSection><Properties><Name>Товары</Name><FillChecking>ShowError</FillChecking></Properties><ChildObjects><Attribute><Properties><Name>Номенклатура</Name><Type><v8:Type>cfg:CatalogRef.Номенклатура</v8:Type></Type><FillChecking>ShowError</FillChecking></Properties></Attribute><Attribute><Properties><Name>Количество</Name><Type><v8:Type>xs:decimal</v8:Type><v8:NumberQualifiers><v8:Digits>15</v8:Digits><v8:FractionDigits>2</v8:FractionDigits></v8:NumberQualifiers></Type></Properties></Attribute></ChildObjects></TabularSection></ChildObjects></Document></MetaDataObject>",
+"form": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><Form xmlns=\"http://v8.1c.ru/8.3/xcf/logform\" xmlns:v8=\"http://v8.1c.ru/8.1/data/core\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:cfg=\"http://v8.1c.ru/8.1/data/enterprise/current-config\"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Заголовок формы</v8:content></v8:item></Title><Events></Events><ChildItems><UsualGroup name=\"Шапка\" id=\"2\"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Шапка</v8:content></v8:item></Title><ChildItems><InputField name=\"Вид\" id=\"100\"><DataPath>Объект.Вид</DataPath><Events><Event name=\"OnChange\">ВидПриИзменении</Event></Events></InputField><InputField name=\"Контрагент\" id=\"101\"><DataPath>Объект.Контрагент</DataPath></InputField><InputField name=\"Сумма\" id=\"102\"><DataPath>Объект.Сумма</DataPath></InputField><CheckBoxField name=\"Флаг\" id=\"103\"><DataPath>Объект.Флаг</DataPath></CheckBoxField><InputField name=\"Комментарий\" id=\"104\"><DataPath>Объект.Комментарий</DataPath></InputField><InputField name=\"Номер\" id=\"105\"><DataPath>Объект.Number</DataPath></InputField></ChildItems></UsualGroup><InputField name=\"Отбор\" id=\"106\"><DataPath>Отбор</DataPath><ReadOnly>true</ReadOnly></InputField><InputField name=\"СкрытоеПоле\" id=\"107\"><DataPath>Объект.Состав</DataPath><Visible>false</Visible></InputField><LabelDecoration name=\"Надпись\" id=\"40\"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Подсказка</v8:content></v8:item></Title><Hyperlink>true</Hyperlink></LabelDecoration><Table name=\"Товары\" id=\"50\"><DataPath>Объект.Товары</DataPath><ChildItems><InputField name=\"ТоварыНоменклатура\" id=\"108\"><DataPath>Объект.Товары.Номенклатура</DataPath></InputField><InputField name=\"ТоварыКоличество\" id=\"109\"><DataPath>Объект.Товары.Количество</DataPath></InputField></ChildItems></Table><Button name=\"КнопкаЗаписать\" id=\"60\"><CommandName>Form.Command.Записать</CommandName><DefaultButton>true</DefaultButton></Button></ChildItems><Attributes><Attribute name=\"Объект\" id=\"1\"><Type><v8:Type>cfg:DocumentObject.Заказ</v8:Type></Type><MainAttribute>true</MainAttribute></Attribute><Attribute name=\"Отбор\" id=\"2\"><Type><v8:Type>xs:string</v8:Type></Type></Attribute><Attribute name=\"Период\" id=\"3\"><Type><v8:Type>xs:dateTime</v8:Type><v8:DateQualifiers><v8:DateFractions>DateTime</v8:DateFractions></v8:DateQualifiers></Type></Attribute><Attribute name=\"Обязательно\" id=\"4\"><Type><v8:Type>xs:string</v8:Type></Type><FillCheck>ShowError</FillCheck></Attribute></Attributes><Parameters><Parameter name=\"Режим\"><Type><v8:Type>xs:boolean</v8:Type></Type></Parameter><Parameter name=\"Сумма\"><Type><v8:Type>xs:decimal</v8:Type></Type></Parameter></Parameters><Commands><Command name=\"Записать\" id=\"1\"><Action>ЗаписатьКоманда</Action></Command></Commands></Form>"
+},
+"docnort": {
+"object": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><MetaDataObject xmlns=\"http://v8.1c.ru/8.3/MDClasses\" xmlns:v8=\"http://v8.1c.ru/8.1/data/core\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xr=\"http://v8.1c.ru/8.3/xcf/readable\" xmlns:cfg=\"http://v8.1c.ru/8.1/data/enterprise/current-config\"><Document><Properties><Name>Акт</Name><Posting>Allow</Posting><RealTimePosting>Deny</RealTimePosting></Properties><ChildObjects><Attribute><Properties><Name>Вид</Name><Synonym><v8:item><v8:lang>ru</v8:lang><v8:content>Вид операции</v8:content></v8:item></Synonym><Type><v8:Type>cfg:EnumRef.ВидыОпераций</v8:Type></Type></Properties></Attribute><Attribute><Properties><Name>Контрагент</Name><Type><v8:Type>cfg:CatalogRef.Контрагенты</v8:Type></Type></Properties></Attribute><Attribute><Properties><Name>Сумма</Name><Type><v8:Type>xs:decimal</v8:Type><v8:NumberQualifiers><v8:Digits>15</v8:Digits><v8:FractionDigits>2</v8:FractionDigits></v8:NumberQualifiers></Type><FillValue xsi:type=\"xs:decimal\">1.5</FillValue></Properties></Attribute><Attribute><Properties><Name>Флаг</Name><Type><v8:Type>xs:boolean</v8:Type></Type><FillValue xsi:type=\"xs:boolean\">true</FillValue></Properties></Attribute><Attribute><Properties><Name>Комментарий</Name><Type><v8:Type>xs:string</v8:Type></Type><FillValue xsi:type=\"xs:string\">нет</FillValue></Properties></Attribute><Attribute><Properties><Name>ДатаОплаты</Name><Type><v8:Type>xs:dateTime</v8:Type><v8:DateQualifiers><v8:DateFractions>Date</v8:DateFractions></v8:DateQualifiers></Type></Properties></Attribute><Attribute><Properties><Name>Время</Name><Type><v8:Type>xs:dateTime</v8:Type><v8:DateQualifiers><v8:DateFractions>DateTime</v8:DateFractions></v8:DateQualifiers></Type></Properties></Attribute><Attribute><Properties><Name>Состав</Name><Type><v8:Type>xs:string</v8:Type><v8:Type>cfg:CatalogRef.Контрагенты</v8:Type></Type></Properties></Attribute><Attribute><Properties><Name>Обязательный</Name><Type><v8:Type>xs:string</v8:Type></Type><FillChecking>ShowError</FillChecking></Properties></Attribute><Attribute><Properties><Name>Режим</Name><Type><v8:Type>cfg:EnumRef.ВидыОпераций</v8:Type></Type><FillValue xsi:type=\"xr:DesignTimeRef\">Enum.ВидыОпераций.EnumValue.Возврат</FillValue></Properties></Attribute><TabularSection><Properties><Name>Товары</Name><FillChecking>ShowError</FillChecking></Properties><ChildObjects><Attribute><Properties><Name>Номенклатура</Name><Type><v8:Type>cfg:CatalogRef.Номенклатура</v8:Type></Type><FillChecking>ShowError</FillChecking></Properties></Attribute><Attribute><Properties><Name>Количество</Name><Type><v8:Type>xs:decimal</v8:Type><v8:NumberQualifiers><v8:Digits>15</v8:Digits><v8:FractionDigits>2</v8:FractionDigits></v8:NumberQualifiers></Type></Properties></Attribute></ChildObjects></TabularSection></ChildObjects></Document></MetaDataObject>",
+"form": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><Form xmlns=\"http://v8.1c.ru/8.3/xcf/logform\" xmlns:v8=\"http://v8.1c.ru/8.1/data/core\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:cfg=\"http://v8.1c.ru/8.1/data/enterprise/current-config\"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Заголовок формы</v8:content></v8:item></Title><Events></Events><ChildItems><UsualGroup name=\"Шапка\" id=\"2\"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Шапка</v8:content></v8:item></Title><ChildItems><InputField name=\"Вид\" id=\"100\"><DataPath>Объект.Вид</DataPath><Events><Event name=\"OnChange\">ВидПриИзменении</Event></Events></InputField><InputField name=\"Контрагент\" id=\"101\"><DataPath>Объект.Контрагент</DataPath></InputField><InputField name=\"Сумма\" id=\"102\"><DataPath>Объект.Сумма</DataPath></InputField><CheckBoxField name=\"Флаг\" id=\"103\"><DataPath>Объект.Флаг</DataPath></CheckBoxField><InputField name=\"Комментарий\" id=\"104\"><DataPath>Объект.Комментарий</DataPath></InputField><InputField name=\"Номер\" id=\"105\"><DataPath>Объект.Number</DataPath></InputField></ChildItems></UsualGroup><InputField name=\"Отбор\" id=\"106\"><DataPath>Отбор</DataPath><ReadOnly>true</ReadOnly></InputField><InputField name=\"СкрытоеПоле\" id=\"107\"><DataPath>Объект.Состав</DataPath><Visible>false</Visible></InputField><LabelDecoration name=\"Надпись\" id=\"40\"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Подсказка</v8:content></v8:item></Title><Hyperlink>true</Hyperlink></LabelDecoration><Table name=\"Товары\" id=\"50\"><DataPath>Объект.Товары</DataPath><ChildItems><InputField name=\"ТоварыНоменклатура\" id=\"108\"><DataPath>Объект.Товары.Номенклатура</DataPath></InputField><InputField name=\"ТоварыКоличество\" id=\"109\"><DataPath>Объект.Товары.Количество</DataPath></InputField></ChildItems></Table><Button name=\"КнопкаЗаписать\" id=\"60\"><CommandName>Form.Command.Записать</CommandName><DefaultButton>true</DefaultButton></Button></ChildItems><Attributes><Attribute name=\"Объект\" id=\"1\"><Type><v8:Type>cfg:DocumentObject.Акт</v8:Type></Type><MainAttribute>true</MainAttribute></Attribute></Attributes><Parameters></Parameters><Commands></Commands></Form>"
+},
+"cat": {
+"object": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><MetaDataObject xmlns=\"http://v8.1c.ru/8.3/MDClasses\" xmlns:v8=\"http://v8.1c.ru/8.1/data/core\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xr=\"http://v8.1c.ru/8.3/xcf/readable\" xmlns:cfg=\"http://v8.1c.ru/8.1/data/enterprise/current-config\"><Catalog><Properties><Name>Контрагенты</Name><CodeLength>9</CodeLength><Hierarchical>true</Hierarchical><StandardAttributes><xr:StandardAttribute name=\"Description\"><xr:FillChecking>ShowError</xr:FillChecking></xr:StandardAttribute></StandardAttributes></Properties><ChildObjects><Attribute><Properties><Name>ИНН</Name><Type><v8:Type>xs:string</v8:Type></Type><FillChecking>ShowError</FillChecking></Properties></Attribute><Attribute><Properties><Name>Вид</Name><Type><v8:Type>cfg:EnumRef.ВидыОпераций</v8:Type></Type></Properties></Attribute></ChildObjects></Catalog></MetaDataObject>",
+"form": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><Form xmlns=\"http://v8.1c.ru/8.3/xcf/logform\" xmlns:v8=\"http://v8.1c.ru/8.1/data/core\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:cfg=\"http://v8.1c.ru/8.1/data/enterprise/current-config\"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Заголовок формы</v8:content></v8:item></Title><Events></Events><ChildItems><InputField name=\"ИНН\" id=\"110\"><DataPath>Объект.ИНН</DataPath></InputField><InputField name=\"Вид\" id=\"111\"><DataPath>Объект.Вид</DataPath></InputField><InputField name=\"Наименование\" id=\"112\"><DataPath>Объект.Description</DataPath></InputField></ChildItems><Attributes><Attribute name=\"Объект\" id=\"1\"><Type><v8:Type>cfg:CatalogObject.Контрагенты</v8:Type></Type><MainAttribute>true</MainAttribute></Attribute></Attributes><Parameters></Parameters><Commands></Commands></Form>"
+},
+"proc": {
+"object": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><MetaDataObject xmlns=\"http://v8.1c.ru/8.3/MDClasses\" xmlns:v8=\"http://v8.1c.ru/8.1/data/core\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xr=\"http://v8.1c.ru/8.3/xcf/readable\" xmlns:cfg=\"http://v8.1c.ru/8.1/data/enterprise/current-config\"><DataProcessor><Properties><Name>Обработка</Name></Properties><ChildObjects><Attribute><Properties><Name>Флаг</Name><Type><v8:Type>xs:boolean</v8:Type></Type></Properties></Attribute></ChildObjects></DataProcessor></MetaDataObject>",
+"form": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><Form xmlns=\"http://v8.1c.ru/8.3/xcf/logform\" xmlns:v8=\"http://v8.1c.ru/8.1/data/core\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:cfg=\"http://v8.1c.ru/8.1/data/enterprise/current-config\"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Заголовок формы</v8:content></v8:item></Title><Events></Events><ChildItems><CheckBoxField name=\"Флаг\" id=\"113\"><DataPath>Объект.Флаг</DataPath></CheckBoxField></ChildItems><Attributes><Attribute name=\"Объект\" id=\"1\"><Type><v8:Type>cfg:DataProcessorObject.Обработка</v8:Type></Type><MainAttribute>true</MainAttribute></Attribute><Attribute name=\"Отбор\" id=\"2\"><Type><v8:Type>xs:string</v8:Type></Type></Attribute><Attribute name=\"Период\" id=\"3\"><Type><v8:Type>xs:dateTime</v8:Type><v8:DateQualifiers><v8:DateFractions>DateTime</v8:DateFractions></v8:DateQualifiers></Type></Attribute><Attribute name=\"Обязательно\" id=\"4\"><Type><v8:Type>xs:string</v8:Type></Type><FillCheck>ShowError</FillCheck></Attribute></Attributes><Parameters></Parameters><Commands></Commands></Form>"
+}
+},
+"enums": {
+"ВидыОпераций": [
+[
+"Поставка",
+"Поставка товаров"
+],
+[
+"Возврат",
+"Возврат"
+],
+[
+"Прочее",
+""
+]
+]
+},
+"cases": [
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "react_key",
+"args": [
+"Объект.Вид"
+],
+"want": {
+"ok": "вид"
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "react_key",
+"args": [
+" object.Number "
+],
+"want": {
+"ok": "номер"
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "react_key",
+"args": [
+"Наименование"
+],
+"want": {
+"ok": "наименование"
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "react_key",
+"args": [
+"КОД"
+],
+"want": {
+"ok": "код"
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "react_key",
+"args": [
+"Описание"
+],
+"want": {
+"ok": "описание"
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "react_key",
+"args": [
+"объект.object.Дата"
+],
+"want": {
+"ok": "дата"
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "filled_word",
+"args": [
+"заполнено"
+],
+"want": {
+"ok": true
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "filled_word",
+"args": [
+"  Filled: Иванов"
+],
+"want": {
+"ok": true
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "filled_word",
+"args": [
+"заполненошка"
+],
+"want": {
+"ok": false
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "filled_word",
+"args": [
+"незаполнено"
+],
+"want": {
+"ok": false
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "filled_word",
+"args": [
+5
+],
+"want": {
+"ok": false
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "filled_word",
+"args": [
+null
+],
+"want": {
+"ok": false
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "filled_word",
+"args": [
+true
+],
+"want": {
+"ok": false
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "entered_text",
+"args": [
+{
+"@": "Date",
+"s": "20250102030405"
+}
+],
+"want": {
+"ok": "02.01.2025"
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "entered_text",
+"args": [
+{
+"@": "Date",
+"s": "00010101000000"
+}
+],
+"want": {
+"ok": ""
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "entered_text",
+"args": [
+{
+"@": "Some",
+"kind": "Date",
+"pres": null
+}
+],
+"want": {
+"ok": "заполнено"
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "entered_text",
+"args": [
+5
+],
+"want": {
+"ok": 5
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "entered_text",
+"args": [
+"текст"
+],
+"want": {
+"ok": "текст"
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "entered_text",
+"args": [
+true
+],
+"want": {
+"ok": true
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false,
+"notes": true
+},
+"call": "convert",
+"args": [
+"",
+{
+"$list": [
+"xs:string"
+]
+},
+"Объект.Поле"
+],
+"want": {
+"ok": "",
+"notes": []
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false,
+"notes": true
+},
+"call": "convert",
+"args": [
+null,
+{
+"$list": [
+"xs:decimal"
+]
+},
+"Объект.Поле"
+],
+"want": {
+"ok": 0,
+"notes": []
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false,
+"notes": true
+},
+"call": "convert",
+"args": [
+"",
+{
+"$list": [
+"cfg:CatalogRef.Контрагенты"
+]
+},
+"Объект.Поле"
+],
+"want": {
+"ok": {
+"@": "Ref",
+"kind": "empty",
+"type": "справочникссылка.контрагенты",
+"name": "",
+"pres": null,
+"new": false,
+"born": false
+},
+"notes": []
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false,
+"notes": true
+},
+"call": "convert",
+"args": [
+"заполнено",
+{
+"$list": [
+"xs:string",
+"xs:decimal"
+]
+},
+"Объект.Поле"
+],
+"want": {
+"ok": {
+"@": "Some",
+"kind": "any",
+"pres": null
+},
+"notes": []
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false,
+"notes": true
+},
+"call": "convert",
+"args": [
+"filled: Иванов",
+{
+"$list": [
+"xs:string",
+"xs:decimal"
+]
+},
+"Объект.Поле"
+],
+"want": {
+"ok": {
+"@": "Some",
+"kind": "any",
+"pres": "Иванов"
+},
+"notes": []
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false,
+"notes": true
+},
+"call": "convert",
+"args": [
+true,
+{
+"$list": [
+"xs:string",
+"xs:decimal"
+]
+},
+"Объект.Поле"
+],
+"want": {
+"ok": {
+"@": "Some",
+"kind": "any",
+"pres": null
+},
+"notes": []
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false,
+"notes": true
+},
+"call": "convert",
+"args": [
+"абв",
+{
+"$list": [
+"xs:string",
+"xs:decimal"
+]
+},
+"Объект.Поле"
+],
+"want": {
+"ok": "абв",
+"notes": []
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false,
+"notes": true
+},
+"call": "convert",
+"args": [
+"да",
+{
+"$list": [
+"xs:boolean"
+]
+},
+"Объект.Поле"
+],
+"want": {
+"ok": true,
+"notes": []
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false,
+"notes": true
+},
+"call": "convert",
+"args": [
+"Нет",
+{
+"$list": [
+"xs:boolean"
+]
+},
+"Объект.Поле"
+],
+"want": {
+"ok": false,
+"notes": []
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false,
+"notes": true
+},
+"call": "convert",
+"args": [
+1,
+{
+"$list": [
+"xs:boolean"
+]
+},
+"Объект.Поле"
+],
+"want": {
+"ok": true,
+"notes": []
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false,
+"notes": true
+},
+"call": "convert",
+"args": [
+"1 234,5",
+{
+"$list": [
+"xs:decimal"
+]
+},
+"Объект.Поле"
+],
+"want": {
+"ok": {
+"F": "1234.5"
+},
+"notes": []
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false,
+"notes": true
+},
+"call": "convert",
+"args": [
+"12 000",
+{
+"$list": [
+"xs:decimal"
+]
+},
+"Объект.Поле"
+],
+"want": {
+"ok": 12000,
+"notes": []
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false,
+"notes": true
+},
+"call": "convert",
+"args": [
+"x",
+{
+"$list": [
+"xs:decimal"
+]
+},
+"Объект.Поле"
+],
+"want": {
+"ok": {
+"$": "U"
+},
+"notes": []
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false,
+"notes": true
+},
+"call": "convert",
+"args": [
+7,
+{
+"$list": [
+"xs:decimal"
+]
+},
+"Объект.Поле"
+],
+"want": {
+"ok": 7,
+"notes": []
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false,
+"notes": true
+},
+"call": "convert",
+"args": [
+{
+"F": "2.5"
+},
+{
+"$list": [
+"xs:decimal"
+]
+},
+"Объект.Поле"
+],
+"want": {
+"ok": {
+"F": "2.5"
+},
+"notes": []
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false,
+"notes": true
+},
+"call": "convert",
+"args": [
+12,
+{
+"$list": [
+"xs:string"
+]
+},
+"Объект.Поле"
+],
+"want": {
+"ok": "12",
+"notes": []
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false,
+"notes": true
+},
+"call": "convert",
+"args": [
+"01.02.2025",
+{
+"$list": [
+"xs:dateTime"
+]
+},
+"Объект.Поле"
+],
+"want": {
+"ok": {
+"@": "Date",
+"s": "20250201000000"
+},
+"notes": []
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false,
+"notes": true
+},
+"call": "convert",
+"args": [
+"01.02.2025 9:05",
+{
+"$list": [
+"xs:dateTime"
+]
+},
+"Объект.Поле"
+],
+"want": {
+"ok": {
+"@": "Date",
+"s": "20250201090500"
+},
+"notes": []
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false,
+"notes": true
+},
+"call": "convert",
+"args": [
+"01.02.2025 10:05:06",
+{
+"$list": [
+"xs:dateTime"
+]
+},
+"Объект.Поле"
+],
+"want": {
+"ok": {
+"@": "Date",
+"s": "20250201100506"
+},
+"notes": []
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false,
+"notes": true
+},
+"call": "convert",
+"args": [
+"2025",
+{
+"$list": [
+"xs:dateTime"
+]
+},
+"Объект.Поле"
+],
+"want": {
+"ok": {
+"$": "U"
+},
+"notes": []
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false,
+"notes": true
+},
+"call": "convert",
+"args": [
+{
+"@": "Date",
+"s": "20250101000000"
+},
+{
+"$list": [
+"xs:string"
+]
+},
+"Объект.Поле"
+],
+"want": {
+"ok": {
+"@": "Date",
+"s": "20250101000000"
+},
+"notes": []
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false,
+"notes": true
+},
+"call": "convert",
+"args": [
+{
+"@": "Some",
+"kind": "Date",
+"pres": null
+},
+{
+"$list": [
+"xs:dateTime"
+]
+},
+"Объект.Поле"
+],
+"want": {
+"ok": {
+"@": "Some",
+"kind": "Date",
+"pres": null
+},
+"notes": []
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false,
+"notes": true
+},
+"call": "convert",
+"args": [
+"Поставка",
+{
+"$list": [
+"cfg:EnumRef.ВидыОпераций"
+]
+},
+"Объект.Поле"
+],
+"want": {
+"ok": {
+"@": "Ref",
+"kind": "enum",
+"type": "перечислениессылка.видыопераций",
+"name": "поставка",
+"pres": "Поставка товаров",
+"new": false,
+"born": false
+},
+"notes": []
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false,
+"notes": true
+},
+"call": "convert",
+"args": [
+"возврат",
+{
+"$list": [
+"cfg:EnumRef.ВидыОпераций"
+]
+},
+"Объект.Поле"
+],
+"want": {
+"ok": {
+"@": "Ref",
+"kind": "enum",
+"type": "перечислениессылка.видыопераций",
+"name": "возврат",
+"pres": "Возврат",
+"new": false,
+"born": false
+},
+"notes": []
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false,
+"notes": true
+},
+"call": "convert",
+"args": [
+"Поставка товаров",
+{
+"$list": [
+"cfg:EnumRef.ВидыОпераций"
+]
+},
+"Объект.Поле"
+],
+"want": {
+"ok": {
+"@": "Ref",
+"kind": "enum",
+"type": "перечислениессылка.видыопераций",
+"name": "поставка",
+"pres": "Поставка товаров",
+"new": false,
+"born": false
+},
+"notes": []
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false,
+"notes": true
+},
+"call": "convert",
+"args": [
+"Чужое",
+{
+"$list": [
+"cfg:EnumRef.ВидыОпераций"
+]
+},
+"Объект.Поле"
+],
+"want": {
+"ok": {
+"@": "Ref",
+"kind": "filled",
+"type": "перечислениессылка.видыопераций",
+"name": "",
+"pres": "Чужое",
+"new": false,
+"born": false
+},
+"notes": [
+"данные сценария «Объект.Поле»: в перечислении ВидыОпераций нет значения «Чужое» – заполнено неизвестным значением (есть: Поставка, Возврат, Прочее)"
+]
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false,
+"notes": true
+},
+"call": "convert",
+"args": [
+"заполнено: Иное",
+{
+"$list": [
+"cfg:EnumRef.ВидыОпераций"
+]
+},
+"Объект.Поле"
+],
+"want": {
+"ok": {
+"@": "Ref",
+"kind": "filled",
+"type": "перечислениессылка.видыопераций",
+"name": "",
+"pres": "Иное",
+"new": false,
+"born": false
+},
+"notes": [
+"данные сценария «Объект.Поле»: в перечислении ВидыОпераций нет значения «заполнено: Иное» – заполнено неизвестным значением (есть: Поставка, Возврат, Прочее)"
+]
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false,
+"notes": true
+},
+"call": "convert",
+"args": [
+"Прочее",
+{
+"$list": [
+"cfg:EnumRef.ВидыОпераций"
+]
+},
+"Объект.Поле"
+],
+"want": {
+"ok": {
+"@": "Ref",
+"kind": "enum",
+"type": "перечислениессылка.видыопераций",
+"name": "прочее",
+"pres": "",
+"new": false,
+"born": false
+},
+"notes": []
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false,
+"notes": true
+},
+"call": "convert",
+"args": [
+true,
+{
+"$list": [
+"cfg:CatalogRef.Контрагенты"
+]
+},
+"Объект.Поле"
+],
+"want": {
+"ok": {
+"@": "Ref",
+"kind": "filled",
+"type": "справочникссылка.контрагенты",
+"name": "",
+"pres": null,
+"new": false,
+"born": false
+},
+"notes": []
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false,
+"notes": true
+},
+"call": "convert",
+"args": [
+false,
+{
+"$list": [
+"cfg:CatalogRef.Контрагенты"
+]
+},
+"Объект.Поле"
+],
+"want": {
+"ok": {
+"@": "Ref",
+"kind": "empty",
+"type": "справочникссылка.контрагенты",
+"name": "",
+"pres": null,
+"new": false,
+"born": false
+},
+"notes": []
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false,
+"notes": true
+},
+"call": "convert",
+"args": [
+"заполнено",
+{
+"$list": [
+"cfg:CatalogRef.Контрагенты"
+]
+},
+"Объект.Поле"
+],
+"want": {
+"ok": {
+"@": "Ref",
+"kind": "filled",
+"type": "справочникссылка.контрагенты",
+"name": "",
+"pres": "заполнено",
+"new": false,
+"born": false
+},
+"notes": []
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false,
+"notes": true
+},
+"call": "convert",
+"args": [
+"заполнено: ООО Ромашка",
+{
+"$list": [
+"cfg:CatalogRef.Контрагенты"
+]
+},
+"Объект.Поле"
+],
+"want": {
+"ok": {
+"@": "Ref",
+"kind": "filled",
+"type": "справочникссылка.контрагенты",
+"name": "",
+"pres": "ООО Ромашка",
+"new": false,
+"born": false
+},
+"notes": []
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false,
+"notes": true
+},
+"call": "convert",
+"args": [
+"Ромашка",
+{
+"$list": [
+"cfg:CatalogRef.Контрагенты"
+]
+},
+"Объект.Поле"
+],
+"want": {
+"ok": {
+"@": "Ref",
+"kind": "filled",
+"type": "справочникссылка.контрагенты",
+"name": "",
+"pres": "Ромашка",
+"new": false,
+"born": false
+},
+"notes": []
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false,
+"notes": true
+},
+"call": "convert",
+"args": [
+5,
+{
+"$list": [
+"cfg:CatalogRef.Контрагенты"
+]
+},
+"Объект.Поле"
+],
+"want": {
+"ok": {
+"@": "Ref",
+"kind": "filled",
+"type": "справочникссылка.контрагенты",
+"name": "",
+"pres": "5",
+"new": false,
+"born": false
+},
+"notes": []
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false,
+"notes": true
+},
+"call": "convert",
+"args": [
+"абв",
+{
+"$list": [
+"cfg:FooRef.Х"
+]
+},
+"Объект.Поле"
+],
+"want": {
+"ok": "абв",
+"notes": []
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false,
+"notes": true
+},
+"call": "convert",
+"args": [
+"абв",
+{
+"$list": [
+"v8:ValueListType"
+]
+},
+"Объект.Поле"
+],
+"want": {
+"ok": "абв",
+"notes": []
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false,
+"notes": true
+},
+"call": "convert",
+"args": [
+"заполнено",
+{
+"$list": [
+"xs:string"
+]
+},
+"Объект.Поле"
+],
+"want": {
+"ok": "заполнено",
+"notes": []
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false,
+"notes": true
+},
+"call": "convert",
+"args": [
+"Поставка",
+{
+"$list": [
+"cfg:EnumRef.Нет"
+]
+},
+"К"
+],
+"want": {
+"ok": {
+"@": "Ref",
+"kind": "filled",
+"type": "перечислениессылка.нет",
+"name": "",
+"pres": "Поставка",
+"new": false,
+"born": false
+},
+"notes": [
+"данные сценария «К»: в перечислении Нет нет значения «Поставка» – заполнено неизвестным значением"
+]
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "display",
+"args": [
+true,
+null
+],
+"want": {
+"ok": true
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "display",
+"args": [
+null,
+null
+],
+"want": {
+"ok": null
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "display",
+"args": [
+{
+"@": "Date",
+"s": "20250102030405"
+},
+null
+],
+"want": {
+"ok": "02.01.2025"
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "display",
+"args": [
+{
+"@": "Date",
+"s": "20250102030405"
+},
+"Время"
+],
+"want": {
+"ok": "02.01.2025 3:04:05"
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "display",
+"args": [
+{
+"@": "Date",
+"s": "20250102030405"
+},
+"\u0000datetime"
+],
+"want": {
+"ok": "02.01.2025 3:04:05"
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "display",
+"args": [
+{
+"@": "Date",
+"s": "00010101000000"
+},
+null
+],
+"want": {
+"ok": ""
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "display",
+"args": [
+{
+"F": "1234567.891"
+},
+"Сумма"
+],
+"want": {
+"ok": "1 234 567,89"
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "display",
+"args": [
+-5,
+"Сумма"
+],
+"want": {
+"ok": "-5,00"
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "display",
+"args": [
+{
+"F": "0.5"
+},
+"Сумма"
+],
+"want": {
+"ok": "0,50"
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "display",
+"args": [
+5,
+null
+],
+"want": {
+"ok": "5"
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "display",
+"args": [
+{
+"F": "2.5"
+},
+null
+],
+"want": {
+"ok": "2.5"
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "display",
+"args": [
+"строка",
+null
+],
+"want": {
+"ok": "строка"
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "display",
+"args": [
+{
+"@": "Ref",
+"kind": "enum",
+"type": "перечислениессылка.в",
+"name": "п",
+"pres": "П",
+"new": false,
+"born": false
+},
+null
+],
+"want": {
+"ok": "П"
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "display",
+"args": [
+{
+"$": "U"
+},
+null
+],
+"want": {
+"ok": null
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "display",
+"args": [
+{
+"@": "Date",
+"s": "20250102030405"
+},
+"form:период"
+],
+"want": {
+"ok": "02.01.2025 3:04:05"
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "fill_value",
+"args": [
+"Сумма"
+],
+"want": {
+"ok": {
+"F": "1.5"
+}
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "fill_value",
+"args": [
+"Флаг"
+],
+"want": {
+"ok": true
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "fill_value",
+"args": [
+"Комментарий"
+],
+"want": {
+"ok": "нет"
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "fill_value",
+"args": [
+"Режим"
+],
+"want": {
+"ok": {
+"@": "Ref",
+"kind": "enum",
+"type": "перечислениессылка.видыопераций",
+"name": "возврат",
+"pres": null,
+"new": false,
+"born": false
+}
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "param_value",
+"args": [
+"режим",
+"да",
+"Параметры.режим"
+],
+"want": {
+"ok": true
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "param_value",
+"args": [
+"режим",
+"нет",
+"Параметры.режим"
+],
+"want": {
+"ok": false
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "param_value",
+"args": [
+"сумма",
+"12,5",
+"Параметры.сумма"
+],
+"want": {
+"ok": {
+"F": "12.5"
+}
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "param_value",
+"args": [
+"основание",
+"заполнено",
+"Параметры.основание"
+],
+"want": {
+"ok": {
+"@": "Some",
+"kind": "any",
+"pres": null
+}
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "param_value",
+"args": [
+"основание",
+"",
+"Параметры.основание"
+],
+"want": {
+"ok": null
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "param_value",
+"args": [
+"основание",
+false,
+"Параметры.основание"
+],
+"want": {
+"ok": null
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "param_value",
+"args": [
+"текущаястрока",
+"x",
+"Параметры.текущаястрока"
+],
+"want": {
+"ok": {
+"@": "Some",
+"kind": "any",
+"pres": null
+}
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "param_value",
+"args": [
+"режимвыбора",
+"да",
+"Параметры.режимвыбора"
+],
+"want": {
+"ok": true
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "param_value",
+"args": [
+"режимвыбора",
+"может",
+"Параметры.режимвыбора"
+],
+"want": {
+"ok": "может"
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "param_value",
+"args": [
+"прочее",
+"абв",
+"Параметры.прочее"
+],
+"want": {
+"ok": "абв"
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "param_value",
+"args": [
+"прочее",
+5,
+"Параметры.прочее"
+],
+"want": {
+"ok": 5
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "param_value",
+"args": [
+"прочее",
+"Да",
+"Параметры.прочее"
+],
+"want": {
+"ok": true
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "input_type",
+"args": [
+null
+],
+"want": {
+"ok": {
+"kind": "any"
+}
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "input_type",
+"args": [
+{
+"$list": []
+}
+],
+"want": {
+"ok": {
+"kind": "any"
+}
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "input_type",
+"args": [
+{
+"$list": [
+"xs:boolean"
+]
+}
+],
+"want": {
+"ok": {
+"kind": "bool"
+}
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "input_type",
+"args": [
+{
+"$list": [
+"xs:decimal"
+]
+}
+],
+"want": {
+"ok": {
+"kind": "num"
+}
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "input_type",
+"args": [
+{
+"$list": [
+"xs:string"
+]
+}
+],
+"want": {
+"ok": {
+"kind": "str"
+}
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "input_type",
+"args": [
+{
+"$list": [
+"xs:dateTime"
+]
+}
+],
+"want": {
+"ok": {
+"kind": "date"
+}
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "input_type",
+"args": [
+{
+"$list": [
+"cfg:EnumRef.ВидыОпераций"
+]
+}
+],
+"want": {
+"ok": {
+"kind": "enum",
+"enum": "ВидыОпераций"
+}
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "input_type",
+"args": [
+{
+"$list": [
+"cfg:CatalogRef.Контрагенты"
+]
+}
+],
+"want": {
+"ok": {
+"kind": "ref",
+"ref": "Справочник.Контрагенты"
+}
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "input_type",
+"args": [
+{
+"$list": [
+"xs:string",
+"xs:decimal"
+]
+}
+],
+"want": {
+"ok": {
+"kind": "any"
+}
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "input_type",
+"args": [
+{
+"$list": [
+"cfg:DocumentRef.Заказ"
+]
+}
+],
+"want": {
+"ok": {
+"kind": "ref",
+"ref": "Документ.Заказ"
+}
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "input_type",
+"args": [
+{
+"$list": [
+"v8:ValueListType"
+]
+}
+],
+"want": {
+"ok": {
+"kind": "collection",
+"of": "список значений"
+}
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "input_value",
+"args": [
+null
+],
+"want": {
+"ok": {
+"text": "Неопределено",
+"v": null
+}
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "input_value",
+"args": [
+true
+],
+"want": {
+"ok": {
+"text": "Истина",
+"v": true
+}
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "input_value",
+"args": [
+false
+],
+"want": {
+"ok": {
+"text": "Ложь",
+"v": false
+}
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "input_value",
+"args": [
+5
+],
+"want": {
+"ok": {
+"text": "5",
+"v": 5
+}
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "input_value",
+"args": [
+{
+"F": "2.5"
+}
+],
+"want": {
+"ok": {
+"text": "2.5",
+"v": {
+"F": "2.5"
+}
+}
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "input_value",
+"args": [
+"строка"
+],
+"want": {
+"ok": {
+"text": "«строка»",
+"v": "строка"
+}
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "input_value",
+"args": [
+{
+"@": "Date",
+"s": "20250102030405"
+}
+],
+"want": {
+"ok": {
+"text": "02.01.2025",
+"v": "02.01.2025"
+}
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "input_value",
+"args": [
+{
+"@": "Date",
+"s": "00010101000000"
+}
+],
+"want": {
+"ok": {
+"text": "пустая дата",
+"v": ""
+}
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "input_value",
+"args": [
+{
+"@": "Some",
+"kind": "Date",
+"pres": null
+}
+],
+"want": {
+"ok": {
+"text": "заполнено",
+"v": "заполнено"
+}
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "input_value",
+"args": [
+{
+"@": "Some",
+"kind": "str",
+"pres": "П"
+}
+],
+"want": {
+"ok": {
+"text": "заполнено",
+"v": "заполнено"
+}
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "input_value",
+"args": [
+{
+"@": "Ref",
+"kind": "enum",
+"type": "перечислениессылка.видыопераций",
+"name": "поставка",
+"pres": "Поставка товаров",
+"new": false,
+"born": false
+}
+],
+"want": {
+"ok": {
+"text": "поставка",
+"v": "поставка"
+}
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "input_value",
+"args": [
+{
+"@": "Ref",
+"kind": "filled",
+"type": "справочникссылка.контрагенты",
+"name": "",
+"pres": "Ромашка",
+"new": false,
+"born": false
+}
+],
+"want": {
+"ok": {
+"text": "Ромашка",
+"v": "Ромашка"
+}
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "input_value",
+"args": [
+{
+"@": "Ref",
+"kind": "filled",
+"type": "справочникссылка.контрагенты",
+"name": "",
+"pres": null,
+"new": false,
+"born": false
+}
+],
+"want": {
+"ok": {
+"text": "заполнено",
+"v": "заполнено"
+}
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "input_value",
+"args": [
+{
+"@": "Ref",
+"kind": "empty",
+"type": "справочникссылка.контрагенты",
+"name": "",
+"pres": null,
+"new": false,
+"born": false
+}
+],
+"want": {
+"ok": {
+"text": "пустая ссылка",
+"v": ""
+}
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "input_value",
+"args": [
+{
+"$": "U"
+}
+],
+"want": {
+"ok": {
+"text": "неизвестно"
+}
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false,
+"rights": null
+},
+"call": "right",
+"args": [
+"роль:админ",
+"роль:админ",
+{
+"$": "U"
+}
+],
+"want": {
+"ok": {
+"$": "U"
+}
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false,
+"rights": null
+},
+"call": "right",
+"args": [
+"право:чтение:справочник.х",
+"право:чтение:справочник.х",
+{
+"$": "U"
+}
+],
+"want": {
+"ok": {
+"$": "U"
+}
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false,
+"rights": null
+},
+"call": "right",
+"args": [
+"право:изменение:справочник.х",
+"право:изменение:справочник.х",
+{
+"$": "U"
+}
+],
+"want": {
+"ok": {
+"$": "U"
+}
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false,
+"rights": null
+},
+"call": "right",
+"args": [
+"привилегированныйрежим",
+"привилегированныйрежим",
+{
+"$": "U"
+}
+],
+"want": {
+"ok": {
+"$": "U"
+}
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false,
+"rights": {
+"*": "full"
+}
+},
+"call": "right",
+"args": [
+"роль:админ",
+"роль:админ",
+{
+"$": "U"
+}
+],
+"want": {
+"ok": true
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false,
+"rights": {
+"*": "full"
+}
+},
+"call": "right",
+"args": [
+"право:чтение:справочник.х",
+"право:чтение:справочник.х",
+{
+"$": "U"
+}
+],
+"want": {
+"ok": true
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false,
+"rights": {
+"*": "full"
+}
+},
+"call": "right",
+"args": [
+"право:изменение:справочник.х",
+"право:изменение:справочник.х",
+{
+"$": "U"
+}
+],
+"want": {
+"ok": true
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false,
+"rights": {
+"*": "full"
+}
+},
+"call": "right",
+"args": [
+"привилегированныйрежим",
+"привилегированныйрежим",
+{
+"$": "U"
+}
+],
+"want": {
+"ok": false
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false,
+"rights": {
+"*": "readonly"
+}
+},
+"call": "right",
+"args": [
+"роль:админ",
+"роль:админ",
+{
+"$": "U"
+}
+],
+"want": {
+"ok": false
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false,
+"rights": {
+"*": "readonly"
+}
+},
+"call": "right",
+"args": [
+"право:чтение:справочник.х",
+"право:чтение:справочник.х",
+{
+"$": "U"
+}
+],
+"want": {
+"ok": true
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false,
+"rights": {
+"*": "readonly"
+}
+},
+"call": "right",
+"args": [
+"право:изменение:справочник.х",
+"право:изменение:справочник.х",
+{
+"$": "U"
+}
+],
+"want": {
+"ok": false
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false,
+"rights": {
+"*": "readonly"
+}
+},
+"call": "right",
+"args": [
+"привилегированныйрежим",
+"привилегированныйрежим",
+{
+"$": "U"
+}
+],
+"want": {
+"ok": false
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false,
+"rights": {
+"роль:админ": true,
+"*": "readonly"
+}
+},
+"call": "right",
+"args": [
+"роль:админ",
+"роль:админ",
+{
+"$": "U"
+}
+],
+"want": {
+"ok": true
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false,
+"rights": {
+"роль:админ": true,
+"*": "readonly"
+}
+},
+"call": "right",
+"args": [
+"право:чтение:справочник.х",
+"право:чтение:справочник.х",
+{
+"$": "U"
+}
+],
+"want": {
+"ok": true
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false,
+"rights": {
+"роль:админ": true,
+"*": "readonly"
+}
+},
+"call": "right",
+"args": [
+"право:изменение:справочник.х",
+"право:изменение:справочник.х",
+{
+"$": "U"
+}
+],
+"want": {
+"ok": false
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false,
+"rights": {
+"роль:админ": true,
+"*": "readonly"
+}
+},
+"call": "right",
+"args": [
+"привилегированныйрежим",
+"привилегированныйрежим",
+{
+"$": "U"
+}
+],
+"want": {
+"ok": false
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "user_value",
+"args": [
+{
+"$list": [
+"cfg:CatalogRef.Контрагенты"
+]
+},
+"all"
+],
+"want": {
+"ok": "заполнено"
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "user_value",
+"args": [
+{
+"$list": [
+"cfg:CatalogRef.Контрагенты"
+]
+},
+true
+],
+"want": {
+"ok": null
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "user_value",
+"args": [
+{
+"$list": [
+"cfg:EnumRef.ВидыОпераций"
+]
+},
+"all"
+],
+"want": {
+"ok": null
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "user_value",
+"args": [
+{
+"$list": [
+"xs:decimal"
+]
+},
+true
+],
+"want": {
+"ok": 1
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "user_value",
+"args": [
+{
+"$list": [
+"xs:dateTime"
+]
+},
+true
+],
+"want": {
+"ok": {
+"@": "Some",
+"kind": "Date",
+"pres": null
+}
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "user_value",
+"args": [
+{
+"$list": [
+"xs:boolean"
+]
+},
+true
+],
+"want": {
+"ok": null
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "user_value",
+"args": [
+{
+"$list": [
+"xs:string"
+]
+},
+true
+],
+"want": {
+"ok": null
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "user_value",
+"args": [
+{
+"$list": []
+},
+true
+],
+"want": {
+"ok": null
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "user_value",
+"args": [
+{
+"$list": [
+"",
+"xs:decimal"
+]
+},
+true
+],
+"want": {
+"ok": 1
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "user_value",
+"args": [
+{
+"$list": [
+"cfg:CatalogRef.Контрагенты",
+"cfg:DocumentRef.Заказ"
+]
+},
+"all"
+],
+"want": {
+"ok": "заполнено"
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false,
+"session_date": "20260101000000"
+},
+"call": "user_value",
+"args": [
+{
+"$list": [
+"xs:dateTime"
+]
+},
+true
+],
+"want": {
+"ok": {
+"@": "Date",
+"s": "20260101000000"
+}
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "react_value",
+"args": [
+{
+"$list": [
+"xs:boolean"
+]
+},
+true
+],
+"want": {
+"ok": false
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "react_value",
+"args": [
+{
+"$list": [
+"xs:boolean"
+]
+},
+{
+"$": "U"
+}
+],
+"want": {
+"ok": true
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "react_value",
+"args": [
+{
+"$list": [
+"cfg:EnumRef.ВидыОпераций"
+]
+},
+{
+"@": "Ref",
+"kind": "enum",
+"type": "перечислениессылка.видыопераций",
+"name": "поставка",
+"pres": null,
+"new": false,
+"born": false
+}
+],
+"want": {
+"ok": "Возврат"
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "react_value",
+"args": [
+{
+"$list": [
+"cfg:EnumRef.ВидыОпераций"
+]
+},
+null
+],
+"want": {
+"ok": "Поставка"
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "react_value",
+"args": [
+{
+"$list": [
+"cfg:EnumRef.Нет"
+]
+},
+null
+],
+"want": {
+"ok": "заполнено"
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "react_value",
+"args": [
+{
+"$list": [
+"xs:string"
+]
+},
+""
+],
+"want": {
+"ok": "заполнено"
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "react_value",
+"args": [
+{
+"$list": [
+"xs:boolean",
+"xs:string"
+]
+},
+true
+],
+"want": {
+"ok": "заполнено"
+}
+},
+{
+"obj": "doc",
+"cfg": {},
+"call": "write_params",
+"args": [
+null
+],
+"want": {
+"ok": {
+"coll": 5,
+"kind": "struct",
+"body": {
+"props": [
+[
+"режимзаписи",
+"РежимЗаписи",
+{
+"@": "SysVal",
+"enum": "режимзаписидокумента",
+"name": "запись"
+},
+false
+]
+],
+"partial": 0
+}
+}
+}
+},
+{
+"obj": "doc",
+"cfg": {},
+"call": "write_params",
+"args": [
+"post"
+],
+"want": {
+"ok": {
+"coll": 5,
+"kind": "struct",
+"body": {
+"props": [
+[
+"режимзаписи",
+"РежимЗаписи",
+{
+"@": "SysVal",
+"enum": "режимзаписидокумента",
+"name": "проведение"
+},
+false
+],
+[
+"режимпроведения",
+"РежимПроведения",
+{
+"@": "SysVal",
+"enum": "режимпроведениядокумента",
+"name": "оперативный"
+},
+false
+]
+],
+"partial": 0
+}
+}
+}
+},
+{
+"obj": "doc",
+"cfg": {},
+"call": "write_mode",
+"args": [],
+"want": {
+"ok": {
+"@": "SysVal",
+"enum": "режимзаписидокумента",
+"name": "проведение"
+}
+}
+},
+{
+"obj": "doc",
+"cfg": {},
+"call": "write_posting",
+"args": [
+"post"
+],
+"want": {
+"ok": {
+"@": "SysVal",
+"enum": "режимпроведениядокумента",
+"name": "оперативный"
+}
+}
+},
+{
+"obj": "doc",
+"cfg": {},
+"call": "write_posting",
+"args": [
+null
+],
+"want": {
+"ok": null
+}
+},
+{
+"obj": "docnort",
+"cfg": {},
+"call": "write_params",
+"args": [
+null
+],
+"want": {
+"ok": {
+"coll": 5,
+"kind": "struct",
+"body": {
+"props": [
+[
+"режимзаписи",
+"РежимЗаписи",
+{
+"@": "SysVal",
+"enum": "режимзаписидокумента",
+"name": "запись"
+},
+false
+]
+],
+"partial": 0
+}
+}
+}
+},
+{
+"obj": "docnort",
+"cfg": {},
+"call": "write_params",
+"args": [
+"post"
+],
+"want": {
+"ok": {
+"coll": 5,
+"kind": "struct",
+"body": {
+"props": [
+[
+"режимзаписи",
+"РежимЗаписи",
+{
+"@": "SysVal",
+"enum": "режимзаписидокумента",
+"name": "проведение"
+},
+false
+],
+[
+"режимпроведения",
+"РежимПроведения",
+{
+"@": "SysVal",
+"enum": "режимпроведениядокумента",
+"name": "неоперативный"
+},
+false
+]
+],
+"partial": 0
+}
+}
+}
+},
+{
+"obj": "docnort",
+"cfg": {},
+"call": "write_mode",
+"args": [],
+"want": {
+"ok": {
+"@": "SysVal",
+"enum": "режимзаписидокумента",
+"name": "проведение"
+}
+}
+},
+{
+"obj": "docnort",
+"cfg": {},
+"call": "write_posting",
+"args": [
+"post"
+],
+"want": {
+"ok": {
+"@": "SysVal",
+"enum": "режимпроведениядокумента",
+"name": "неоперативный"
+}
+}
+},
+{
+"obj": "docnort",
+"cfg": {},
+"call": "write_posting",
+"args": [
+null
+],
+"want": {
+"ok": null
+}
+},
+{
+"obj": "cat",
+"cfg": {},
+"call": "write_params",
+"args": [
+null
+],
+"want": {
+"ok": {
+"coll": 5,
+"kind": "struct",
+"body": {
+"props": [],
+"partial": 0
+}
+}
+}
+},
+{
+"obj": "cat",
+"cfg": {},
+"call": "write_params",
+"args": [
+"post"
+],
+"want": {
+"ok": {
+"coll": 5,
+"kind": "struct",
+"body": {
+"props": [],
+"partial": 0
+}
+}
+}
+},
+{
+"obj": "cat",
+"cfg": {},
+"call": "write_mode",
+"args": [],
+"want": {
+"ok": {
+"@": "SysVal",
+"enum": "режимзаписидокумента",
+"name": "запись"
+}
+}
+},
+{
+"obj": "cat",
+"cfg": {},
+"call": "write_posting",
+"args": [
+"post"
+],
+"want": {
+"ok": null
+}
+},
+{
+"obj": "cat",
+"cfg": {},
+"call": "write_posting",
+"args": [
+null
+],
+"want": {
+"ok": null
+}
+},
+{
+"obj": "doc",
+"cfg": {},
+"call": "post_mode",
+"args": [
+null
+],
+"want": {
+"ok": {
+"@": "SysVal",
+"enum": "режимпроведениядокумента",
+"name": "оперативный"
+}
+}
+},
+{
+"obj": "docnort",
+"cfg": {},
+"call": "post_mode",
+"args": [
+null
+],
+"want": {
+"ok": {
+"@": "SysVal",
+"enum": "режимпроведениядокумента",
+"name": "неоперативный"
+}
+}
+},
+{
+"obj": "doc",
+"cfg": {},
+"call": "post_mode",
+"args": [
+{
+"@": "Date",
+"s": "00010101000000"
+}
+],
+"want": {
+"ok": {
+"@": "SysVal",
+"enum": "режимпроведениядокумента",
+"name": "оперативный"
+}
+}
+},
+{
+"obj": "docnort",
+"cfg": {},
+"call": "post_mode",
+"args": [
+{
+"@": "Date",
+"s": "00010101000000"
+}
+],
+"want": {
+"ok": {
+"@": "SysVal",
+"enum": "режимпроведениядокумента",
+"name": "неоперативный"
+}
+}
+},
+{
+"obj": "doc",
+"cfg": {},
+"call": "post_mode",
+"args": [
+{
+"@": "Date",
+"s": "20250101000000"
+}
+],
+"want": {
+"ok": {
+"$": "U"
+}
+}
+},
+{
+"obj": "docnort",
+"cfg": {},
+"call": "post_mode",
+"args": [
+{
+"@": "Date",
+"s": "20250101000000"
+}
+],
+"want": {
+"ok": {
+"@": "SysVal",
+"enum": "режимпроведениядокумента",
+"name": "неоперативный"
+}
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "ts_of",
+"args": [
+"Товары"
+],
+"want": {
+"ok": "Товары"
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "ts_of",
+"args": [
+" товары "
+],
+"want": {
+"ok": "Товары"
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "ts_of",
+"args": [
+"Нет"
+],
+"want": {
+"ok": null
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "ts_of",
+"args": [
+"Объект.Товары"
+],
+"want": {
+"ok": null
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "ts_of",
+"args": [
+"товары"
+],
+"want": {
+"ok": "Товары"
+}
+},
+{
+"obj": "proc",
+"cfg": {
+"initial": false
+},
+"call": "ts_of",
+"args": [
+"Товары"
+],
+"want": {
+"ok": null
+}
+},
+{
+"obj": "doc",
+"cfg": {},
+"call": "text_of",
+"args": [
+{
+"$": "U"
+}
+],
+"want": {
+"ok": ""
+}
+},
+{
+"obj": "doc",
+"cfg": {},
+"call": "text_of",
+"args": [
+null
+],
+"want": {
+"ok": ""
+}
+},
+{
+"obj": "doc",
+"cfg": {},
+"call": "text_of",
+"args": [
+true
+],
+"want": {
+"ok": "Да"
+}
+},
+{
+"obj": "doc",
+"cfg": {},
+"call": "text_of",
+"args": [
+"строка"
+],
+"want": {
+"ok": "строка"
+}
+},
+{
+"obj": "doc",
+"cfg": {},
+"call": "text_of",
+"args": [
+{
+"@": "Date",
+"s": "00010101000000"
+}
+],
+"want": {
+"ok": ""
+}
+},
+{
+"obj": "doc",
+"cfg": {},
+"call": "text_of",
+"args": [
+{
+"@": "Ref",
+"kind": "enum",
+"type": "перечислениессылка.видыопераций",
+"name": "поставка",
+"pres": "Поставка товаров",
+"new": false,
+"born": false
+}
+],
+"want": {
+"ok": "Поставка товаров"
+}
+},
+{
+"obj": "doc",
+"cfg": {},
+"call": "text_of",
+"args": [
+{
+"@": "Ref",
+"kind": "empty",
+"type": "справочникссылка.х",
+"name": "",
+"pres": null,
+"new": false,
+"born": false
+}
+],
+"want": {
+"ok": ""
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "demand_need",
+"args": [
+{
+"$dict": [
+[
+"вид",
+{
+"@": "Ref",
+"kind": "enum",
+"type": "перечислениессылка.видыопераций",
+"name": "поставка",
+"pres": "Поставка",
+"new": false,
+"born": false
+}
+],
+[
+"имя",
+"Иванов"
+]
+]
+},
+"Иванов"
+],
+"want": {
+"ok": "поставка, Иванов"
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "demand_need",
+"args": [
+{
+"$dict": [
+[
+"имя",
+"Иванов"
+]
+]
+},
+null
+],
+"want": {
+"ok": ""
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "demand_need",
+"args": [
+{
+"$dict": []
+},
+"Петров"
+],
+"want": {
+"ok": "Петров"
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false,
+"sample": null
+},
+"call": "gaps",
+"args": [
+{
+"$list": [
+{
+"$list": [
+"procedure",
+"А"
+]
+},
+{
+"$list": [
+"query",
+"Б"
+]
+},
+{
+"$list": [
+"procedure",
+"А"
+]
+},
+{
+"$list": [
+"function",
+"В"
+]
+}
+]
+}
+],
+"want": {
+"ok": []
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false,
+"sample": {
+"x": 1
+}
+},
+"call": "gaps",
+"args": [
+{
+"$list": [
+{
+"$list": [
+"procedure",
+"А"
+]
+},
+{
+"$list": [
+"query",
+"Б"
+]
+},
+{
+"$list": [
+"procedure",
+"А"
+]
+},
+{
+"$list": [
+"function",
+"В"
+]
+}
+]
+}
+],
+"want": {
+"ok": []
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false,
+"sample": {
+"press": "Сформировать"
+}
+},
+"call": "gaps",
+"args": [
+{
+"$list": [
+{
+"$list": [
+"procedure",
+"А"
+]
+},
+{
+"$list": [
+"query",
+"Б"
+]
+},
+{
+"$list": [
+"procedure",
+"А"
+]
+},
+{
+"$list": [
+"function",
+"В"
+]
+}
+]
+}
+],
+"want": {
+"ok": []
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"existing": false,
+"state": true
+},
+"call": "initial",
+"args": [],
+"want": {
+"ok": null,
+"state": {
+"obj": {
+"вид": {
+"@": "Ref",
+"kind": "empty",
+"type": "перечислениессылка.видыопераций",
+"name": "",
+"pres": null,
+"new": false,
+"born": false
+},
+"контрагент": {
+"@": "Ref",
+"kind": "empty",
+"type": "справочникссылка.контрагенты",
+"name": "",
+"pres": null,
+"new": false,
+"born": false
+},
+"сумма": {
+"F": "1.5"
+},
+"флаг": true,
+"комментарий": "нет",
+"датаоплаты": {
+"@": "Date",
+"s": "00010101000000"
+},
+"время": {
+"@": "Date",
+"s": "00010101000000"
+},
+"состав": null,
+"обязательный": "",
+"режим": {
+"@": "Ref",
+"kind": "enum",
+"type": "перечислениессылка.видыопераций",
+"name": "возврат",
+"pres": null,
+"new": false,
+"born": false
+},
+"товары": {
+"@": "Sp",
+"kind": "table",
+"name": "Товары"
+},
+"ссылка": {
+"@": "Ref",
+"kind": "empty",
+"type": "документссылка.заказ",
+"name": "",
+"pres": null,
+"new": true,
+"born": false
+},
+"пометкаудаления": false,
+"дополнительныесвойства": {
+"coll": 3,
+"kind": "struct",
+"body": {
+"props": [],
+"partial": 0
+}
+},
+"номер": "",
+"дата": {
+"@": "Date",
+"s": "00010101000000"
+},
+"проведен": false
+},
+"mod": {
+"объект": {
+"@": "Sp",
+"kind": "obj",
+"name": ""
+},
+"отбор": "",
+"период": {
+"@": "Date",
+"s": "00010101000000"
+},
+"обязательно": "",
+"толькопросмотр": false,
+"заголовок": "Заголовок формы"
+},
+"params": {
+"режим": false,
+"сумма": 0,
+"ключ": {
+"@": "Ref",
+"kind": "empty",
+"type": "документссылка.заказ",
+"name": "",
+"pres": null,
+"new": true,
+"born": false
+},
+"значениекопирования": null,
+"основание": null,
+"значениязаполнения": {
+"coll": 4,
+"kind": "fstruct",
+"body": {
+"props": [],
+"partial": 0
+}
+}
+},
+"notes": [],
+"shown": {},
+"given": [],
+"unused": [],
+"written": false,
+"reg_writes": [],
+"eff": 0
+}
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"existing": true,
+"state": true
+},
+"call": "initial",
+"args": [],
+"want": {
+"ok": null,
+"state": {
+"obj": {
+"вид": {
+"@": "Ref",
+"kind": "empty",
+"type": "перечислениессылка.видыопераций",
+"name": "",
+"pres": null,
+"new": false,
+"born": false
+},
+"контрагент": {
+"@": "Ref",
+"kind": "empty",
+"type": "справочникссылка.контрагенты",
+"name": "",
+"pres": null,
+"new": false,
+"born": false
+},
+"сумма": {
+"F": "1.5"
+},
+"флаг": true,
+"комментарий": "нет",
+"датаоплаты": {
+"@": "Date",
+"s": "00010101000000"
+},
+"время": {
+"@": "Date",
+"s": "00010101000000"
+},
+"состав": null,
+"обязательный": "",
+"режим": {
+"@": "Ref",
+"kind": "enum",
+"type": "перечислениессылка.видыопераций",
+"name": "возврат",
+"pres": null,
+"new": false,
+"born": false
+},
+"товары": {
+"@": "Sp",
+"kind": "table",
+"name": "Товары"
+},
+"ссылка": {
+"@": "Ref",
+"kind": "empty",
+"type": "документссылка.заказ",
+"name": "",
+"pres": null,
+"new": true,
+"born": false
+},
+"пометкаудаления": false,
+"дополнительныесвойства": {
+"coll": 3,
+"kind": "struct",
+"body": {
+"props": [],
+"partial": 0
+}
+},
+"номер": "",
+"дата": {
+"@": "Date",
+"s": "00010101000000"
+},
+"проведен": false
+},
+"mod": {
+"объект": {
+"@": "Sp",
+"kind": "obj",
+"name": ""
+},
+"отбор": "",
+"период": {
+"@": "Date",
+"s": "00010101000000"
+},
+"обязательно": "",
+"толькопросмотр": false,
+"заголовок": "Заголовок формы"
+},
+"params": {
+"режим": false,
+"сумма": 0,
+"ключ": {
+"@": "Ref",
+"kind": "empty",
+"type": "документссылка.заказ",
+"name": "",
+"pres": null,
+"new": true,
+"born": false
+},
+"значениекопирования": null,
+"основание": null,
+"значениязаполнения": {
+"coll": 4,
+"kind": "fstruct",
+"body": {
+"props": [],
+"partial": 0
+}
+}
+},
+"notes": [],
+"shown": {},
+"given": [],
+"unused": [],
+"written": false,
+"reg_writes": [],
+"eff": 0
+}
+}
+},
+{
+"obj": "docnort",
+"cfg": {
+"existing": false,
+"state": true
+},
+"call": "initial",
+"args": [],
+"want": {
+"ok": null,
+"state": {
+"obj": {
+"вид": {
+"@": "Ref",
+"kind": "empty",
+"type": "перечислениессылка.видыопераций",
+"name": "",
+"pres": null,
+"new": false,
+"born": false
+},
+"контрагент": {
+"@": "Ref",
+"kind": "empty",
+"type": "справочникссылка.контрагенты",
+"name": "",
+"pres": null,
+"new": false,
+"born": false
+},
+"сумма": {
+"F": "1.5"
+},
+"флаг": true,
+"комментарий": "нет",
+"датаоплаты": {
+"@": "Date",
+"s": "00010101000000"
+},
+"время": {
+"@": "Date",
+"s": "00010101000000"
+},
+"состав": null,
+"обязательный": "",
+"режим": {
+"@": "Ref",
+"kind": "enum",
+"type": "перечислениессылка.видыопераций",
+"name": "возврат",
+"pres": null,
+"new": false,
+"born": false
+},
+"товары": {
+"@": "Sp",
+"kind": "table",
+"name": "Товары"
+},
+"ссылка": {
+"@": "Ref",
+"kind": "empty",
+"type": "документссылка.акт",
+"name": "",
+"pres": null,
+"new": true,
+"born": false
+},
+"пометкаудаления": false,
+"дополнительныесвойства": {
+"coll": 3,
+"kind": "struct",
+"body": {
+"props": [],
+"partial": 0
+}
+},
+"номер": "",
+"дата": {
+"@": "Date",
+"s": "00010101000000"
+},
+"проведен": false
+},
+"mod": {
+"объект": {
+"@": "Sp",
+"kind": "obj",
+"name": ""
+},
+"толькопросмотр": false,
+"заголовок": "Заголовок формы"
+},
+"params": {
+"ключ": {
+"@": "Ref",
+"kind": "empty",
+"type": "документссылка.акт",
+"name": "",
+"pres": null,
+"new": true,
+"born": false
+},
+"значениекопирования": null,
+"основание": null,
+"значениязаполнения": {
+"coll": 4,
+"kind": "fstruct",
+"body": {
+"props": [],
+"partial": 0
+}
+}
+},
+"notes": [],
+"shown": {},
+"given": [],
+"unused": [],
+"written": false,
+"reg_writes": [],
+"eff": 0
+}
+}
+},
+{
+"obj": "docnort",
+"cfg": {
+"existing": true,
+"state": true
+},
+"call": "initial",
+"args": [],
+"want": {
+"ok": null,
+"state": {
+"obj": {
+"вид": {
+"@": "Ref",
+"kind": "empty",
+"type": "перечислениессылка.видыопераций",
+"name": "",
+"pres": null,
+"new": false,
+"born": false
+},
+"контрагент": {
+"@": "Ref",
+"kind": "empty",
+"type": "справочникссылка.контрагенты",
+"name": "",
+"pres": null,
+"new": false,
+"born": false
+},
+"сумма": {
+"F": "1.5"
+},
+"флаг": true,
+"комментарий": "нет",
+"датаоплаты": {
+"@": "Date",
+"s": "00010101000000"
+},
+"время": {
+"@": "Date",
+"s": "00010101000000"
+},
+"состав": null,
+"обязательный": "",
+"режим": {
+"@": "Ref",
+"kind": "enum",
+"type": "перечислениессылка.видыопераций",
+"name": "возврат",
+"pres": null,
+"new": false,
+"born": false
+},
+"товары": {
+"@": "Sp",
+"kind": "table",
+"name": "Товары"
+},
+"ссылка": {
+"@": "Ref",
+"kind": "empty",
+"type": "документссылка.акт",
+"name": "",
+"pres": null,
+"new": true,
+"born": false
+},
+"пометкаудаления": false,
+"дополнительныесвойства": {
+"coll": 3,
+"kind": "struct",
+"body": {
+"props": [],
+"partial": 0
+}
+},
+"номер": "",
+"дата": {
+"@": "Date",
+"s": "00010101000000"
+},
+"проведен": false
+},
+"mod": {
+"объект": {
+"@": "Sp",
+"kind": "obj",
+"name": ""
+},
+"толькопросмотр": false,
+"заголовок": "Заголовок формы"
+},
+"params": {
+"ключ": {
+"@": "Ref",
+"kind": "empty",
+"type": "документссылка.акт",
+"name": "",
+"pres": null,
+"new": true,
+"born": false
+},
+"значениекопирования": null,
+"основание": null,
+"значениязаполнения": {
+"coll": 4,
+"kind": "fstruct",
+"body": {
+"props": [],
+"partial": 0
+}
+}
+},
+"notes": [],
+"shown": {},
+"given": [],
+"unused": [],
+"written": false,
+"reg_writes": [],
+"eff": 0
+}
+}
+},
+{
+"obj": "cat",
+"cfg": {
+"existing": false,
+"state": true
+},
+"call": "initial",
+"args": [],
+"want": {
+"ok": null,
+"state": {
+"obj": {
+"инн": "",
+"вид": {
+"@": "Ref",
+"kind": "empty",
+"type": "перечислениессылка.видыопераций",
+"name": "",
+"pres": null,
+"new": false,
+"born": false
+},
+"ссылка": {
+"@": "Ref",
+"kind": "empty",
+"type": "справочникссылка.контрагенты",
+"name": "",
+"pres": null,
+"new": true,
+"born": false
+},
+"пометкаудаления": false,
+"дополнительныесвойства": {
+"coll": 3,
+"kind": "struct",
+"body": {
+"props": [],
+"partial": 0
+}
+},
+"код": "",
+"наименование": "",
+"родитель": {
+"@": "Ref",
+"kind": "empty",
+"type": "справочникссылка.контрагенты",
+"name": "",
+"pres": null,
+"new": false,
+"born": false
+},
+"этогруппа": false,
+"предопределенный": false
+},
+"mod": {
+"объект": {
+"@": "Sp",
+"kind": "obj",
+"name": ""
+},
+"толькопросмотр": false,
+"заголовок": "Заголовок формы"
+},
+"params": {
+"ключ": {
+"@": "Ref",
+"kind": "empty",
+"type": "справочникссылка.контрагенты",
+"name": "",
+"pres": null,
+"new": true,
+"born": false
+},
+"значениекопирования": null,
+"основание": null,
+"значениязаполнения": {
+"coll": 4,
+"kind": "fstruct",
+"body": {
+"props": [],
+"partial": 0
+}
+}
+},
+"notes": [],
+"shown": {},
+"given": [],
+"unused": [],
+"written": false,
+"reg_writes": [],
+"eff": 0
+}
+}
+},
+{
+"obj": "cat",
+"cfg": {
+"existing": true,
+"state": true
+},
+"call": "initial",
+"args": [],
+"want": {
+"ok": null,
+"state": {
+"obj": {
+"инн": "",
+"вид": {
+"@": "Ref",
+"kind": "empty",
+"type": "перечислениессылка.видыопераций",
+"name": "",
+"pres": null,
+"new": false,
+"born": false
+},
+"ссылка": {
+"@": "Ref",
+"kind": "empty",
+"type": "справочникссылка.контрагенты",
+"name": "",
+"pres": null,
+"new": true,
+"born": false
+},
+"пометкаудаления": false,
+"дополнительныесвойства": {
+"coll": 3,
+"kind": "struct",
+"body": {
+"props": [],
+"partial": 0
+}
+},
+"код": "",
+"наименование": "",
+"родитель": {
+"@": "Ref",
+"kind": "empty",
+"type": "справочникссылка.контрагенты",
+"name": "",
+"pres": null,
+"new": false,
+"born": false
+},
+"этогруппа": false,
+"предопределенный": false
+},
+"mod": {
+"объект": {
+"@": "Sp",
+"kind": "obj",
+"name": ""
+},
+"толькопросмотр": false,
+"заголовок": "Заголовок формы"
+},
+"params": {
+"ключ": {
+"@": "Ref",
+"kind": "empty",
+"type": "справочникссылка.контрагенты",
+"name": "",
+"pres": null,
+"new": true,
+"born": false
+},
+"значениекопирования": null,
+"основание": null,
+"значениязаполнения": {
+"coll": 4,
+"kind": "fstruct",
+"body": {
+"props": [],
+"partial": 0
+}
+}
+},
+"notes": [],
+"shown": {},
+"given": [],
+"unused": [],
+"written": false,
+"reg_writes": [],
+"eff": 0
+}
+}
+},
+{
+"obj": "proc",
+"cfg": {
+"existing": false,
+"state": true
+},
+"call": "initial",
+"args": [],
+"want": {
+"ok": null,
+"state": {
+"obj": {
+"флаг": false,
+"ссылка": {
+"$": "U"
+},
+"пометкаудаления": false,
+"дополнительныесвойства": {
+"coll": 3,
+"kind": "struct",
+"body": {
+"props": [],
+"partial": 0
+}
+}
+},
+"mod": {
+"объект": {
+"@": "Sp",
+"kind": "obj",
+"name": ""
+},
+"отбор": "",
+"период": {
+"@": "Date",
+"s": "00010101000000"
+},
+"обязательно": "",
+"толькопросмотр": false,
+"заголовок": "Заголовок формы"
+},
+"params": {
+"ключ": {
+"$": "U"
+},
+"значениекопирования": null,
+"основание": null,
+"значениязаполнения": {
+"coll": 4,
+"kind": "fstruct",
+"body": {
+"props": [],
+"partial": 0
+}
+}
+},
+"notes": [],
+"shown": {},
+"given": [],
+"unused": [],
+"written": false,
+"reg_writes": [],
+"eff": 0
+}
+}
+},
+{
+"obj": "proc",
+"cfg": {
+"existing": true,
+"state": true
+},
+"call": "initial",
+"args": [],
+"want": {
+"ok": null,
+"state": {
+"obj": {
+"флаг": false,
+"ссылка": {
+"$": "U"
+},
+"пометкаудаления": false,
+"дополнительныесвойства": {
+"coll": 3,
+"kind": "struct",
+"body": {
+"props": [],
+"partial": 0
+}
+}
+},
+"mod": {
+"объект": {
+"@": "Sp",
+"kind": "obj",
+"name": ""
+},
+"отбор": "",
+"период": {
+"@": "Date",
+"s": "00010101000000"
+},
+"обязательно": "",
+"толькопросмотр": false,
+"заголовок": "Заголовок формы"
+},
+"params": {
+"ключ": {
+"$": "U"
+},
+"значениекопирования": null,
+"основание": null,
+"значениязаполнения": {
+"coll": 4,
+"kind": "fstruct",
+"body": {
+"props": [],
+"partial": 0
+}
+}
+},
+"notes": [],
+"shown": {},
+"given": [],
+"unused": [],
+"written": false,
+"reg_writes": [],
+"eff": 0
+}
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"state": true
+},
+"call": "apply_data",
+"args": [
+{
+"$list": [
+{
+"$list": [
+"Объект.Вид",
+"Возврат"
+]
+},
+{
+"$list": [
+"Сумма",
+"1 000,50"
+]
+},
+{
+"$list": [
+"Время",
+"01.02.2025 10:11:12"
+]
+},
+{
+"$list": [
+"Дата",
+"05.06.2025"
+]
+},
+{
+"$list": [
+"Параметры.Режим",
+"да"
+]
+},
+{
+"$list": [
+"Параметры.Основание",
+"заполнено"
+]
+},
+{
+"$list": [
+"Константы.Валюта",
+"Рубль"
+]
+},
+{
+"$list": [
+"Отбор",
+"абв"
+]
+},
+{
+"$list": [
+"Период",
+"01.01.2025"
+]
+},
+{
+"$list": [
+"Нет",
+1
+]
+},
+{
+"$list": [
+"Номер",
+"А-1"
+]
+}
+]
+}
+],
+"want": {
+"ok": null,
+"state": {
+"obj": {
+"вид": {
+"@": "Ref",
+"kind": "enum",
+"type": "перечислениессылка.видыопераций",
+"name": "возврат",
+"pres": "Возврат",
+"new": false,
+"born": false
+},
+"контрагент": {
+"@": "Ref",
+"kind": "empty",
+"type": "справочникссылка.контрагенты",
+"name": "",
+"pres": null,
+"new": false,
+"born": false
+},
+"сумма": {
+"F": "1000.5"
+},
+"флаг": true,
+"комментарий": "нет",
+"датаоплаты": {
+"@": "Date",
+"s": "00010101000000"
+},
+"время": {
+"@": "Date",
+"s": "20250201101112"
+},
+"состав": null,
+"обязательный": "",
+"режим": {
+"@": "Ref",
+"kind": "enum",
+"type": "перечислениессылка.видыопераций",
+"name": "возврат",
+"pres": null,
+"new": false,
+"born": false
+},
+"товары": {
+"@": "Sp",
+"kind": "table",
+"name": "Товары"
+},
+"ссылка": {
+"@": "Ref",
+"kind": "empty",
+"type": "документссылка.заказ",
+"name": "",
+"pres": null,
+"new": true,
+"born": false
+},
+"пометкаудаления": false,
+"дополнительныесвойства": {
+"coll": 3,
+"kind": "struct",
+"body": {
+"props": [],
+"partial": 0
+}
+},
+"номер": "А-1",
+"дата": {
+"@": "Date",
+"s": "20250605000000"
+},
+"проведен": false
+},
+"mod": {
+"объект": {
+"@": "Sp",
+"kind": "obj",
+"name": ""
+},
+"отбор": "абв",
+"период": {
+"@": "Date",
+"s": "20250101000000"
+},
+"обязательно": "",
+"толькопросмотр": false,
+"заголовок": "Заголовок формы"
+},
+"params": {
+"режим": true,
+"сумма": 0,
+"ключ": {
+"@": "Ref",
+"kind": "empty",
+"type": "документссылка.заказ",
+"name": "",
+"pres": null,
+"new": true,
+"born": false
+},
+"значениекопирования": null,
+"основание": {
+"@": "Some",
+"kind": "any",
+"pres": null
+},
+"значениязаполнения": {
+"coll": 4,
+"kind": "fstruct",
+"body": {
+"props": [],
+"partial": 0
+}
+}
+},
+"notes": [],
+"shown": {
+"вид": "Возврат",
+"сумма": "1 000,50",
+"время": "01.02.2025 10:11:12",
+"дата": "05.06.2025 0:00:00",
+"отбор": "абв",
+"период": "01.01.2025 0:00:00",
+"номер": "А-1"
+},
+"given": [
+"вид",
+"время",
+"дата",
+"номер",
+"сумма"
+],
+"unused": [
+"Нет"
+],
+"written": false,
+"reg_writes": [],
+"eff": 0
+}
+}
+},
+{
+"obj": "cat",
+"cfg": {
+"state": true
+},
+"call": "apply_data",
+"args": [
+{
+"$list": [
+{
+"$list": [
+"Наименование",
+"Ромашка"
+]
+},
+{
+"$list": [
+"Вид",
+"Чужое"
+]
+},
+{
+"$list": [
+"Родитель",
+"заполнено"
+]
+}
+]
+}
+],
+"want": {
+"ok": null,
+"state": {
+"obj": {
+"инн": "",
+"вид": {
+"@": "Ref",
+"kind": "filled",
+"type": "перечислениессылка.видыопераций",
+"name": "",
+"pres": "Чужое",
+"new": false,
+"born": false
+},
+"ссылка": {
+"@": "Ref",
+"kind": "empty",
+"type": "справочникссылка.контрагенты",
+"name": "",
+"pres": null,
+"new": true,
+"born": false
+},
+"пометкаудаления": false,
+"дополнительныесвойства": {
+"coll": 3,
+"kind": "struct",
+"body": {
+"props": [],
+"partial": 0
+}
+},
+"код": "",
+"наименование": "Ромашка",
+"родитель": {
+"@": "Some",
+"kind": "any",
+"pres": null
+},
+"этогруппа": false,
+"предопределенный": false
+},
+"mod": {
+"объект": {
+"@": "Sp",
+"kind": "obj",
+"name": ""
+},
+"толькопросмотр": false,
+"заголовок": "Заголовок формы"
+},
+"params": {
+"ключ": {
+"@": "Ref",
+"kind": "empty",
+"type": "справочникссылка.контрагенты",
+"name": "",
+"pres": null,
+"new": true,
+"born": false
+},
+"значениекопирования": null,
+"основание": null,
+"значениязаполнения": {
+"coll": 4,
+"kind": "fstruct",
+"body": {
+"props": [],
+"partial": 0
+}
+}
+},
+"notes": [
+"данные сценария «Вид»: в перечислении ВидыОпераций нет значения «Чужое» – заполнено неизвестным значением (есть: Поставка, Возврат, Прочее)"
+],
+"shown": {
+"наименование": "Ромашка",
+"вид": "Чужое",
+"родитель": null
+},
+"given": [
+"вид",
+"наименование",
+"родитель"
+],
+"unused": [],
+"written": false,
+"reg_writes": [],
+"eff": 0
+}
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"existing": true,
+"state": true
+},
+"call": "mark_written",
+"args": [],
+"want": {
+"ok": null,
+"state": {
+"obj": {
+"вид": {
+"@": "Ref",
+"kind": "empty",
+"type": "перечислениессылка.видыопераций",
+"name": "",
+"pres": null,
+"new": false,
+"born": false
+},
+"контрагент": {
+"@": "Ref",
+"kind": "empty",
+"type": "справочникссылка.контрагенты",
+"name": "",
+"pres": null,
+"new": false,
+"born": false
+},
+"сумма": {
+"F": "1.5"
+},
+"флаг": true,
+"комментарий": "нет",
+"датаоплаты": {
+"@": "Date",
+"s": "00010101000000"
+},
+"время": {
+"@": "Date",
+"s": "00010101000000"
+},
+"состав": null,
+"обязательный": {
+"@": "Some",
+"kind": "str",
+"pres": null
+},
+"режим": {
+"@": "Ref",
+"kind": "enum",
+"type": "перечислениессылка.видыопераций",
+"name": "возврат",
+"pres": null,
+"new": false,
+"born": false
+},
+"товары": {
+"@": "Sp",
+"kind": "table",
+"name": "Товары"
+},
+"ссылка": {
+"@": "Ref",
+"kind": "filled",
+"type": "документссылка.заказ",
+"name": "",
+"pres": null,
+"new": false,
+"born": false
+},
+"пометкаудаления": false,
+"дополнительныесвойства": {
+"coll": 3,
+"kind": "struct",
+"body": {
+"props": [],
+"partial": 0
+}
+},
+"номер": {
+"@": "Some",
+"kind": "str",
+"pres": null
+},
+"дата": {
+"@": "Some",
+"kind": "Date",
+"pres": null
+},
+"проведен": false
+},
+"mod": {
+"объект": {
+"@": "Sp",
+"kind": "obj",
+"name": ""
+},
+"отбор": "",
+"период": {
+"@": "Date",
+"s": "00010101000000"
+},
+"обязательно": "",
+"толькопросмотр": false,
+"заголовок": "Заголовок формы"
+},
+"params": {
+"режим": false,
+"сумма": 0,
+"ключ": {
+"@": "Ref",
+"kind": "filled",
+"type": "документссылка.заказ",
+"name": "",
+"pres": null,
+"new": false,
+"born": false
+},
+"значениекопирования": null,
+"основание": null,
+"значениязаполнения": {
+"coll": 4,
+"kind": "fstruct",
+"body": {
+"props": [],
+"partial": 0
+}
+}
+},
+"notes": [],
+"shown": {},
+"given": [],
+"unused": [],
+"written": true,
+"reg_writes": [],
+"eff": 0
+}
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"existing": true,
+"state": true
+},
+"call": "forget_rest",
+"args": [
+{
+"$list": [
+"сумма"
+]
+}
+],
+"want": {
+"ok": null,
+"state": {
+"obj": {
+"вид": {
+"$": "U"
+},
+"контрагент": {
+"$": "U"
+},
+"сумма": {
+"F": "1.5"
+},
+"флаг": {
+"$": "U"
+},
+"комментарий": {
+"$": "U"
+},
+"датаоплаты": {
+"$": "U"
+},
+"время": {
+"$": "U"
+},
+"состав": {
+"$": "U"
+},
+"обязательный": {
+"$": "U"
+},
+"режим": {
+"$": "U"
+},
+"товары": {
+"@": "Sp",
+"kind": "table",
+"name": "Товары"
+},
+"ссылка": {
+"@": "Ref",
+"kind": "empty",
+"type": "документссылка.заказ",
+"name": "",
+"pres": null,
+"new": true,
+"born": false
+},
+"пометкаудаления": false,
+"дополнительныесвойства": {
+"coll": 3,
+"kind": "struct",
+"body": {
+"props": [],
+"partial": 0
+}
+},
+"номер": "",
+"дата": {
+"@": "Date",
+"s": "00010101000000"
+},
+"проведен": false
+},
+"mod": {
+"объект": {
+"@": "Sp",
+"kind": "obj",
+"name": ""
+},
+"отбор": "",
+"период": {
+"@": "Date",
+"s": "00010101000000"
+},
+"обязательно": "",
+"толькопросмотр": false,
+"заголовок": "Заголовок формы"
+},
+"params": {
+"режим": false,
+"сумма": 0,
+"ключ": {
+"@": "Ref",
+"kind": "empty",
+"type": "документссылка.заказ",
+"name": "",
+"pres": null,
+"new": true,
+"born": false
+},
+"значениекопирования": null,
+"основание": null,
+"значениязаполнения": {
+"coll": 4,
+"kind": "fstruct",
+"body": {
+"props": [],
+"partial": 0
+}
+}
+},
+"notes": [
+"записанный объект: реквизитов вне данных эталона – 9, их значения неизвестны"
+],
+"shown": {},
+"given": [
+"сумма"
+],
+"unused": [],
+"written": false,
+"reg_writes": [],
+"eff": 0
+}
+}
+},
+{
+"obj": "cat",
+"cfg": {
+"existing": true,
+"state": true
+},
+"call": "mark_written",
+"args": [],
+"want": {
+"ok": null,
+"state": {
+"obj": {
+"инн": {
+"@": "Some",
+"kind": "str",
+"pres": null
+},
+"вид": {
+"@": "Ref",
+"kind": "empty",
+"type": "перечислениессылка.видыопераций",
+"name": "",
+"pres": null,
+"new": false,
+"born": false
+},
+"ссылка": {
+"@": "Ref",
+"kind": "filled",
+"type": "справочникссылка.контрагенты",
+"name": "",
+"pres": null,
+"new": false,
+"born": false
+},
+"пометкаудаления": false,
+"дополнительныесвойства": {
+"coll": 3,
+"kind": "struct",
+"body": {
+"props": [],
+"partial": 0
+}
+},
+"код": {
+"@": "Some",
+"kind": "str",
+"pres": null
+},
+"наименование": {
+"@": "Some",
+"kind": "str",
+"pres": null
+},
+"родитель": {
+"@": "Ref",
+"kind": "empty",
+"type": "справочникссылка.контрагенты",
+"name": "",
+"pres": null,
+"new": false,
+"born": false
+},
+"этогруппа": false,
+"предопределенный": false
+},
+"mod": {
+"объект": {
+"@": "Sp",
+"kind": "obj",
+"name": ""
+},
+"толькопросмотр": false,
+"заголовок": "Заголовок формы"
+},
+"params": {
+"ключ": {
+"@": "Ref",
+"kind": "filled",
+"type": "справочникссылка.контрагенты",
+"name": "",
+"pres": null,
+"new": false,
+"born": false
+},
+"значениекопирования": null,
+"основание": null,
+"значениязаполнения": {
+"coll": 4,
+"kind": "fstruct",
+"body": {
+"props": [],
+"partial": 0
+}
+}
+},
+"notes": [],
+"shown": {},
+"given": [],
+"unused": [],
+"written": true,
+"reg_writes": [],
+"eff": 0
+}
+}
+},
+{
+"obj": "cat",
+"cfg": {
+"existing": true,
+"state": true
+},
+"call": "forget_rest",
+"args": [
+{
+"$list": [
+"сумма"
+]
+}
+],
+"want": {
+"ok": null,
+"state": {
+"obj": {
+"инн": {
+"$": "U"
+},
+"вид": {
+"$": "U"
+},
+"ссылка": {
+"@": "Ref",
+"kind": "empty",
+"type": "справочникссылка.контрагенты",
+"name": "",
+"pres": null,
+"new": true,
+"born": false
+},
+"пометкаудаления": false,
+"дополнительныесвойства": {
+"coll": 3,
+"kind": "struct",
+"body": {
+"props": [],
+"partial": 0
+}
+},
+"код": "",
+"наименование": "",
+"родитель": {
+"@": "Ref",
+"kind": "empty",
+"type": "справочникссылка.контрагенты",
+"name": "",
+"pres": null,
+"new": false,
+"born": false
+},
+"этогруппа": false,
+"предопределенный": false
+},
+"mod": {
+"объект": {
+"@": "Sp",
+"kind": "obj",
+"name": ""
+},
+"толькопросмотр": false,
+"заголовок": "Заголовок формы"
+},
+"params": {
+"ключ": {
+"@": "Ref",
+"kind": "empty",
+"type": "справочникссылка.контрагенты",
+"name": "",
+"pres": null,
+"new": true,
+"born": false
+},
+"значениекопирования": null,
+"основание": null,
+"значениязаполнения": {
+"coll": 4,
+"kind": "fstruct",
+"body": {
+"props": [],
+"partial": 0
+}
+}
+},
+"notes": [
+"записанный объект: реквизитов вне данных эталона – 2, их значения неизвестны"
+],
+"shown": {},
+"given": [
+"сумма"
+],
+"unused": [],
+"written": false,
+"reg_writes": [],
+"eff": 0
+}
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"state": true
+},
+"call": "movements_touched",
+"args": [],
+"want": {
+"ok": null,
+"state": {
+"obj": {
+"вид": {
+"@": "Ref",
+"kind": "empty",
+"type": "перечислениессылка.видыопераций",
+"name": "",
+"pres": null,
+"new": false,
+"born": false
+},
+"контрагент": {
+"@": "Ref",
+"kind": "empty",
+"type": "справочникссылка.контрагенты",
+"name": "",
+"pres": null,
+"new": false,
+"born": false
+},
+"сумма": {
+"F": "1.5"
+},
+"флаг": true,
+"комментарий": "нет",
+"датаоплаты": {
+"@": "Date",
+"s": "00010101000000"
+},
+"время": {
+"@": "Date",
+"s": "00010101000000"
+},
+"состав": null,
+"обязательный": "",
+"режим": {
+"@": "Ref",
+"kind": "enum",
+"type": "перечислениессылка.видыопераций",
+"name": "возврат",
+"pres": null,
+"new": false,
+"born": false
+},
+"товары": {
+"@": "Sp",
+"kind": "table",
+"name": "Товары"
+},
+"ссылка": {
+"@": "Ref",
+"kind": "empty",
+"type": "документссылка.заказ",
+"name": "",
+"pres": null,
+"new": true,
+"born": false
+},
+"пометкаудаления": false,
+"дополнительныесвойства": {
+"coll": 3,
+"kind": "struct",
+"body": {
+"props": [],
+"partial": 0
+}
+},
+"номер": "",
+"дата": {
+"@": "Date",
+"s": "00010101000000"
+},
+"проведен": false
+},
+"mod": {
+"объект": {
+"@": "Sp",
+"kind": "obj",
+"name": ""
+},
+"отбор": "",
+"период": {
+"@": "Date",
+"s": "00010101000000"
+},
+"обязательно": "",
+"толькопросмотр": false,
+"заголовок": "Заголовок формы"
+},
+"params": {
+"режим": false,
+"сумма": 0,
+"ключ": {
+"@": "Ref",
+"kind": "empty",
+"type": "документссылка.заказ",
+"name": "",
+"pres": null,
+"new": true,
+"born": false
+},
+"значениекопирования": null,
+"основание": null,
+"значениязаполнения": {
+"coll": 4,
+"kind": "fstruct",
+"body": {
+"props": [],
+"partial": 0
+}
+}
+},
+"notes": [],
+"shown": {},
+"given": [],
+"unused": [],
+"written": false,
+"reg_writes": [
+[
+"AccumulationRegister",
+"остатки"
+],
+[
+"InformationRegister",
+"цены"
+]
+],
+"eff": 1
+}
+}
+},
+{
+"obj": "cat",
+"cfg": {
+"state": true
+},
+"call": "movements_touched",
+"args": [],
+"want": {
+"ok": null,
+"state": {
+"obj": {
+"инн": "",
+"вид": {
+"@": "Ref",
+"kind": "empty",
+"type": "перечислениессылка.видыопераций",
+"name": "",
+"pres": null,
+"new": false,
+"born": false
+},
+"ссылка": {
+"@": "Ref",
+"kind": "empty",
+"type": "справочникссылка.контрагенты",
+"name": "",
+"pres": null,
+"new": true,
+"born": false
+},
+"пометкаудаления": false,
+"дополнительныесвойства": {
+"coll": 3,
+"kind": "struct",
+"body": {
+"props": [],
+"partial": 0
+}
+},
+"код": "",
+"наименование": "",
+"родитель": {
+"@": "Ref",
+"kind": "empty",
+"type": "справочникссылка.контрагенты",
+"name": "",
+"pres": null,
+"new": false,
+"born": false
+},
+"этогруппа": false,
+"предопределенный": false
+},
+"mod": {
+"объект": {
+"@": "Sp",
+"kind": "obj",
+"name": ""
+},
+"толькопросмотр": false,
+"заголовок": "Заголовок формы"
+},
+"params": {
+"ключ": {
+"@": "Ref",
+"kind": "empty",
+"type": "справочникссылка.контрагенты",
+"name": "",
+"pres": null,
+"new": true,
+"born": false
+},
+"значениекопирования": null,
+"основание": null,
+"значениязаполнения": {
+"coll": 4,
+"kind": "fstruct",
+"body": {
+"props": [],
+"partial": 0
+}
+}
+},
+"notes": [],
+"shown": {},
+"given": [],
+"unused": [],
+"written": false,
+"reg_writes": [],
+"eff": 1
+}
+}
+},
+{
+"obj": "doc",
+"cfg": {},
+"call": "default_button",
+"args": [],
+"want": {
+"ok": "КнопкаЗаписать"
+}
+},
+{
+"obj": "doc",
+"cfg": {},
+"call": "item_view",
+"args": [],
+"want": {
+"ok": {
+"title": "Заголовок формы",
+"items": [
+{
+"name": "Шапка",
+"kind": "UsualGroup",
+"title": "Шапка",
+"show_title": true,
+"horizontal": false,
+"items": [
+{
+"name": "Вид",
+"kind": "InputField",
+"title": "Вид операции",
+"path": "Объект.Вид",
+"value": {
+"ref": "empty",
+"t": "перечислениессылка.видыопераций",
+"n": ""
+},
+"text": "",
+"title_loc": "",
+"choices": [
+[
+{
+"ref": "enum",
+"t": "перечислениессылка.видыопераций",
+"n": "поставка"
+},
+"Поставка товаров"
+],
+[
+{
+"ref": "enum",
+"t": "перечислениессылка.видыопераций",
+"n": "возврат"
+},
+"Возврат"
+],
+[
+{
+"ref": "enum",
+"t": "перечислениессылка.видыопераций",
+"n": "прочее"
+},
+"Прочее"
+]
+],
+"input": true
+},
+{
+"name": "Контрагент",
+"kind": "InputField",
+"title": "Контрагент",
+"path": "Объект.Контрагент",
+"value": {
+"ref": "empty",
+"t": "справочникссылка.контрагенты",
+"n": ""
+},
+"text": "",
+"title_loc": "",
+"input": true
+},
+{
+"name": "Сумма",
+"kind": "InputField",
+"title": "Сумма",
+"path": "Объект.Сумма",
+"value": {
+"F": "1.5"
+},
+"text": "1,5",
+"title_loc": "",
+"input": true
+},
+{
+"name": "Флаг",
+"kind": "CheckBoxField",
+"title": "Флаг",
+"path": "Объект.Флаг",
+"value": true,
+"text": "Да",
+"title_loc": "",
+"input": true
+},
+{
+"name": "Комментарий",
+"kind": "InputField",
+"title": "Комментарий",
+"path": "Объект.Комментарий",
+"value": "нет",
+"text": "нет",
+"title_loc": "",
+"input": true
+},
+{
+"name": "Номер",
+"kind": "InputField",
+"title": "Number",
+"path": "Объект.Number",
+"value": "",
+"text": "",
+"title_loc": "",
+"input": true
+}
+]
+},
+{
+"name": "Отбор",
+"kind": "InputField",
+"title": "Отбор",
+"readonly": true,
+"path": "Отбор",
+"value": "",
+"text": "",
+"title_loc": "",
+"input": true
+},
+{
+"name": "Надпись",
+"kind": "LabelDecoration",
+"title": "Подсказка",
+"link": true
+},
+{
+"name": "Товары",
+"kind": "Table",
+"title": "Товары",
+"rows": null
+}
+]
+}
+}
+},
+{
+"obj": "cat",
+"cfg": {},
+"call": "item_view",
+"args": [],
+"want": {
+"ok": {
+"title": "Заголовок формы",
+"items": [
+{
+"name": "ИНН",
+"kind": "InputField",
+"title": "ИНН",
+"path": "Объект.ИНН",
+"value": "",
+"text": "",
+"title_loc": "",
+"input": true
+},
+{
+"name": "Вид",
+"kind": "InputField",
+"title": "Вид",
+"path": "Объект.Вид",
+"value": {
+"ref": "empty",
+"t": "перечислениессылка.видыопераций",
+"n": ""
+},
+"text": "",
+"title_loc": "",
+"choices": [
+[
+{
+"ref": "enum",
+"t": "перечислениессылка.видыопераций",
+"n": "поставка"
+},
+"Поставка товаров"
+],
+[
+{
+"ref": "enum",
+"t": "перечислениессылка.видыопераций",
+"n": "возврат"
+},
+"Возврат"
+],
+[
+{
+"ref": "enum",
+"t": "перечислениессылка.видыопераций",
+"n": "прочее"
+},
+"Прочее"
+]
+],
+"input": true
+},
+{
+"name": "Наименование",
+"kind": "InputField",
+"title": "Description",
+"path": "Объект.Description",
+"value": "",
+"text": "",
+"title_loc": "",
+"input": true
+}
+]
+}
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "attr_name",
+"args": [
+"вид"
+],
+"want": {
+"ok": "Вид"
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "attr_name",
+"args": [
+"номер"
+],
+"want": {
+"ok": "номер"
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "attr_name",
+"args": [
+"нет"
+],
+"want": {
+"ok": "нет"
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"initial": false
+},
+"call": "note",
+"args": [
+{
+"$list": [
+"а",
+"б",
+"а"
+]
+}
+],
+"want": {
+"ok": [
+"а",
+"б"
+]
+}
+},
+{
+"obj": "doc",
+"cfg": {},
+"call": "journal",
+"args": [
+{
+"$list": [
+{
+"$list": [
+"attr_seen",
+"obj",
+"сумма"
+]
+},
+{
+"$list": [
+"attr_seen",
+"obj",
+"сумма"
+]
+},
+{
+"$list": [
+"attr_seen",
+"obj",
+"ссылка"
+]
+},
+{
+"$list": [
+"attr_seen",
+"obj",
+"товары"
+]
+},
+{
+"$list": [
+"attr_seen",
+"obj",
+"вид"
+]
+},
+{
+"$list": [
+"attr_seen",
+"mod",
+"отбор"
+]
+},
+{
+"$list": [
+"attr_seen",
+"mod",
+"объект"
+]
+},
+{
+"$list": [
+"param_seen",
+"режим",
+"Параметры.Режим"
+]
+},
+{
+"$list": [
+"param_seen",
+"ключ",
+"Параметры.Ключ"
+]
+},
+{
+"$list": [
+"param_seen",
+"основание",
+"Параметры.Основание"
+]
+},
+{
+"$list": [
+"param_seen",
+"нет",
+"Параметры.Нет"
+]
+},
+{
+"$list": [
+"right",
+"роль:админ"
+]
+},
+{
+"$list": [
+"const",
+"Валюта"
+]
+},
+{
+"$list": [
+"seen",
+"session",
+"текущийпользователь",
+"ПараметрыСеанса.ТекущийПользователь"
+]
+},
+{
+"$list": [
+"seen",
+"query",
+"справочник.х",
+"Справочник.Х"
+]
+},
+{
+"$list": [
+"seen",
+"fo",
+"опция",
+"Опция"
+]
+},
+{
+"$list": [
+"assign",
+"obj",
+"сумма"
+]
+},
+{
+"$list": [
+"attr_seen",
+"obj",
+"сумма"
+]
+},
+{
+"$list": [
+"input_set",
+"Объект.Комментарий"
+]
+},
+{
+"$list": [
+"attr_seen",
+"obj",
+"комментарий"
+]
+},
+{
+"$list": [
+"attr_seen",
+"obj",
+"номер"
+]
+}
+]
+}
+],
+"want": {
+"ok": {
+"inputs": {
+"mode": [
+{
+"key": "ссылка",
+"name": "Ссылка",
+"reads": 1,
+"cond": false,
+"forked": false,
+"places": [
+"модуль формы"
+],
+"affects": []
+},
+{
+"key": "ключ",
+"name": "Параметры.Ключ",
+"reads": 1,
+"cond": false,
+"forked": false,
+"places": [
+"модуль формы"
+],
+"affects": []
+}
+],
+"attrs": [
+{
+"key": "сумма",
+"name": "Сумма",
+"reads": 2,
+"cond": false,
+"forked": false,
+"places": [
+"модуль формы"
+],
+"affects": [],
+"set_by_code": true,
+"path": "Объект.Сумма",
+"value": {
+"text": "1.5",
+"v": {
+"F": "1.5"
+}
+},
+"type": {
+"kind": "num"
+}
+},
+{
+"key": "вид",
+"name": "Вид",
+"reads": 1,
+"cond": false,
+"forked": false,
+"places": [
+"модуль формы"
+],
+"affects": [],
+"path": "Объект.Вид",
+"value": {
+"text": "пустая ссылка",
+"v": ""
+},
+"type": {
+"kind": "enum",
+"enum": "ВидыОпераций"
+}
+},
+{
+"key": "отбор",
+"name": "Отбор",
+"reads": 1,
+"cond": false,
+"forked": false,
+"places": [
+"модуль формы"
+],
+"affects": [],
+"path": "Отбор",
+"value": {
+"text": "пустая строка",
+"v": ""
+},
+"type": {
+"kind": "str"
+},
+"form_attr": true
+},
+{
+"key": "номер",
+"name": "Номер",
+"reads": 1,
+"cond": false,
+"forked": false,
+"places": [
+"модуль формы"
+],
+"affects": [],
+"path": "Объект.Номер",
+"value": {
+"text": "пустая строка",
+"v": ""
+},
+"type": {
+"kind": "str"
+}
+}
+],
+"params": [
+{
+"key": "режим",
+"name": "Параметры.Режим",
+"reads": 1,
+"cond": false,
+"forked": false,
+"places": [
+"модуль формы"
+],
+"affects": [],
+"value": {
+"text": "Ложь",
+"v": false
+},
+"declared": true,
+"type": {
+"kind": "bool"
+}
+},
+{
+"key": "основание",
+"name": "Параметры.Основание",
+"reads": 1,
+"cond": false,
+"forked": false,
+"places": [
+"модуль формы"
+],
+"affects": [],
+"value": {
+"text": "Неопределено",
+"v": null
+},
+"declared": false,
+"type": {
+"kind": "filled"
+}
+},
+{
+"key": "нет",
+"name": "Параметры.Нет",
+"reads": 1,
+"cond": false,
+"forked": false,
+"places": [
+"модуль формы"
+],
+"affects": [],
+"value": {
+"text": "не передан"
+},
+"declared": false,
+"type": {
+"kind": "any"
+}
+}
+],
+"fo": [
+{
+"key": "опция",
+"name": "Опция",
+"reads": 1,
+"cond": false,
+"forked": false,
+"places": [
+"модуль формы"
+],
+"affects": []
+}
+],
+"rights": [
+{
+"key": "роль:админ",
+"name": "роль:админ",
+"reads": 1,
+"cond": false,
+"forked": false,
+"places": [
+"модуль формы"
+],
+"affects": [],
+"value": null
+}
+],
+"consts": [
+{
+"key": "валюта",
+"name": "Валюта",
+"reads": 1,
+"cond": false,
+"forked": false,
+"places": [
+"модуль формы"
+],
+"affects": [],
+"value": null
+}
+],
+"session": [
+{
+"key": "текущийпользователь",
+"name": "ПараметрыСеанса.ТекущийПользователь",
+"reads": 1,
+"cond": false,
+"forked": false,
+"places": [
+"модуль формы"
+],
+"affects": []
+}
+],
+"stores": [],
+"queries": [
+{
+"key": "справочник.х",
+"name": "Справочник.Х",
+"reads": 1,
+"cond": false,
+"forked": false,
+"places": [
+"модуль формы"
+],
+"affects": []
+}
+],
+"object_form": true,
+"existing": false,
+"rights_preset": "",
+"calls_skipped": [],
+"calls_cut": []
+},
+"dep_log": [
+[
+[
+"attr",
+"сумма"
+],
+false
+],
+[
+[
+"attr",
+"сумма"
+],
+false
+],
+[
+[
+"mode",
+"ссылка"
+],
+false
+],
+[
+[
+"attr",
+"вид"
+],
+false
+],
+[
+[
+"fattr",
+"отбор"
+],
+false
+],
+[
+[
+"param",
+"режим"
+],
+false
+],
+[
+[
+"mode",
+"ключ"
+],
+false
+],
+[
+[
+"param",
+"основание"
+],
+false
+],
+[
+[
+"param",
+"нет"
+],
+true
+],
+[
+[
+"right",
+"роль:админ"
+],
+true
+],
+[
+[
+"const",
+"валюта"
+],
+true
+],
+[
+[
+"session",
+"текущийпользователь"
+],
+true
+],
+[
+[
+"query",
+"справочник.х"
+],
+true
+],
+[
+[
+"fo",
+"опция"
+],
+true
+],
+[
+[
+"attr",
+"комментарий"
+],
+false
+],
+[
+[
+"attr",
+"номер"
+],
+false
+]
+],
+"user_set": [
+"комментарий"
+],
+"assigned": [
+[
+"obj",
+"сумма"
+]
+]
+}
+}
+},
+{
+"obj": "doc",
+"cfg": {},
+"call": "journal",
+"args": [
+{
+"$list": [
+{
+"$list": [
+"attr_seen",
+"obj",
+"датаоплаты"
+]
+}
+]
+}
+],
+"want": {
+"ok": {
+"inputs": {
+"mode": [],
+"attrs": [
+{
+"key": "датаоплаты",
+"name": "ДатаОплаты",
+"reads": 1,
+"cond": false,
+"forked": false,
+"places": [
+"модуль формы"
+],
+"affects": [],
+"path": "Объект.ДатаОплаты",
+"value": {
+"text": "пустая дата",
+"v": ""
+},
+"type": {
+"kind": "date"
+}
+}
+],
+"params": [],
+"fo": [],
+"rights": [],
+"consts": [],
+"session": [],
+"stores": [],
+"queries": [],
+"object_form": true,
+"existing": false,
+"rights_preset": "",
+"calls_skipped": [],
+"calls_cut": []
+},
+"dep_log": [
+[
+[
+"attr",
+"датаоплаты"
+],
+false
+]
+],
+"user_set": [],
+"assigned": []
+}
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"existing": true,
+"rights": {
+"*": "full"
+}
+},
+"call": "journal",
+"args": [
+{
+"$list": [
+{
+"$list": [
+"attr_seen",
+"obj",
+"сумма"
+]
+},
+{
+"$list": [
+"attr_seen",
+"obj",
+"сумма"
+]
+},
+{
+"$list": [
+"attr_seen",
+"obj",
+"ссылка"
+]
+},
+{
+"$list": [
+"attr_seen",
+"obj",
+"товары"
+]
+},
+{
+"$list": [
+"attr_seen",
+"obj",
+"вид"
+]
+},
+{
+"$list": [
+"attr_seen",
+"mod",
+"отбор"
+]
+},
+{
+"$list": [
+"attr_seen",
+"mod",
+"объект"
+]
+},
+{
+"$list": [
+"param_seen",
+"режим",
+"Параметры.Режим"
+]
+},
+{
+"$list": [
+"param_seen",
+"ключ",
+"Параметры.Ключ"
+]
+},
+{
+"$list": [
+"param_seen",
+"основание",
+"Параметры.Основание"
+]
+},
+{
+"$list": [
+"param_seen",
+"нет",
+"Параметры.Нет"
+]
+},
+{
+"$list": [
+"right",
+"роль:админ"
+]
+},
+{
+"$list": [
+"const",
+"Валюта"
+]
+},
+{
+"$list": [
+"seen",
+"session",
+"текущийпользователь",
+"ПараметрыСеанса.ТекущийПользователь"
+]
+},
+{
+"$list": [
+"seen",
+"query",
+"справочник.х",
+"Справочник.Х"
+]
+},
+{
+"$list": [
+"seen",
+"fo",
+"опция",
+"Опция"
+]
+},
+{
+"$list": [
+"assign",
+"obj",
+"сумма"
+]
+},
+{
+"$list": [
+"attr_seen",
+"obj",
+"сумма"
+]
+},
+{
+"$list": [
+"input_set",
+"Объект.Комментарий"
+]
+},
+{
+"$list": [
+"attr_seen",
+"obj",
+"комментарий"
+]
+},
+{
+"$list": [
+"attr_seen",
+"obj",
+"номер"
+]
+}
+]
+}
+],
+"want": {
+"ok": {
+"inputs": {
+"mode": [
+{
+"key": "ссылка",
+"name": "Ссылка",
+"reads": 1,
+"cond": false,
+"forked": false,
+"places": [
+"модуль формы"
+],
+"affects": []
+},
+{
+"key": "ключ",
+"name": "Параметры.Ключ",
+"reads": 1,
+"cond": false,
+"forked": false,
+"places": [
+"модуль формы"
+],
+"affects": []
+}
+],
+"attrs": [
+{
+"key": "сумма",
+"name": "Сумма",
+"reads": 2,
+"cond": false,
+"forked": false,
+"places": [
+"модуль формы"
+],
+"affects": [],
+"set_by_code": true,
+"path": "Объект.Сумма",
+"value": {
+"text": "1.5",
+"v": {
+"F": "1.5"
+}
+},
+"type": {
+"kind": "num"
+}
+},
+{
+"key": "вид",
+"name": "Вид",
+"reads": 1,
+"cond": false,
+"forked": false,
+"places": [
+"модуль формы"
+],
+"affects": [],
+"path": "Объект.Вид",
+"value": {
+"text": "пустая ссылка",
+"v": ""
+},
+"type": {
+"kind": "enum",
+"enum": "ВидыОпераций"
+}
+},
+{
+"key": "отбор",
+"name": "Отбор",
+"reads": 1,
+"cond": false,
+"forked": false,
+"places": [
+"модуль формы"
+],
+"affects": [],
+"path": "Отбор",
+"value": {
+"text": "пустая строка",
+"v": ""
+},
+"type": {
+"kind": "str"
+},
+"form_attr": true
+},
+{
+"key": "номер",
+"name": "Номер",
+"reads": 1,
+"cond": false,
+"forked": false,
+"places": [
+"модуль формы"
+],
+"affects": [],
+"path": "Объект.Номер",
+"value": {
+"text": "пустая строка",
+"v": ""
+},
+"type": {
+"kind": "str"
+}
+}
+],
+"params": [
+{
+"key": "режим",
+"name": "Параметры.Режим",
+"reads": 1,
+"cond": false,
+"forked": false,
+"places": [
+"модуль формы"
+],
+"affects": [],
+"value": {
+"text": "Ложь",
+"v": false
+},
+"declared": true,
+"type": {
+"kind": "bool"
+}
+},
+{
+"key": "основание",
+"name": "Параметры.Основание",
+"reads": 1,
+"cond": false,
+"forked": false,
+"places": [
+"модуль формы"
+],
+"affects": [],
+"value": {
+"text": "Неопределено",
+"v": null
+},
+"declared": false,
+"type": {
+"kind": "filled"
+}
+},
+{
+"key": "нет",
+"name": "Параметры.Нет",
+"reads": 1,
+"cond": false,
+"forked": false,
+"places": [
+"модуль формы"
+],
+"affects": [],
+"value": {
+"text": "не передан"
+},
+"declared": false,
+"type": {
+"kind": "any"
+}
+}
+],
+"fo": [
+{
+"key": "опция",
+"name": "Опция",
+"reads": 1,
+"cond": false,
+"forked": false,
+"places": [
+"модуль формы"
+],
+"affects": []
+}
+],
+"rights": [
+{
+"key": "роль:админ",
+"name": "роль:админ",
+"reads": 1,
+"cond": false,
+"forked": false,
+"places": [
+"модуль формы"
+],
+"affects": [],
+"value": true
+}
+],
+"consts": [
+{
+"key": "валюта",
+"name": "Валюта",
+"reads": 1,
+"cond": false,
+"forked": false,
+"places": [
+"модуль формы"
+],
+"affects": [],
+"value": null
+}
+],
+"session": [
+{
+"key": "текущийпользователь",
+"name": "ПараметрыСеанса.ТекущийПользователь",
+"reads": 1,
+"cond": false,
+"forked": false,
+"places": [
+"модуль формы"
+],
+"affects": []
+}
+],
+"stores": [],
+"queries": [
+{
+"key": "справочник.х",
+"name": "Справочник.Х",
+"reads": 1,
+"cond": false,
+"forked": false,
+"places": [
+"модуль формы"
+],
+"affects": []
+}
+],
+"object_form": true,
+"existing": true,
+"rights_preset": "full",
+"calls_skipped": [],
+"calls_cut": []
+},
+"dep_log": [
+[
+[
+"attr",
+"сумма"
+],
+false
+],
+[
+[
+"attr",
+"сумма"
+],
+false
+],
+[
+[
+"mode",
+"ссылка"
+],
+false
+],
+[
+[
+"attr",
+"вид"
+],
+false
+],
+[
+[
+"fattr",
+"отбор"
+],
+false
+],
+[
+[
+"param",
+"режим"
+],
+false
+],
+[
+[
+"mode",
+"ключ"
+],
+false
+],
+[
+[
+"param",
+"основание"
+],
+false
+],
+[
+[
+"param",
+"нет"
+],
+true
+],
+[
+[
+"right",
+"роль:админ"
+],
+false
+],
+[
+[
+"const",
+"валюта"
+],
+true
+],
+[
+[
+"session",
+"текущийпользователь"
+],
+true
+],
+[
+[
+"query",
+"справочник.х"
+],
+true
+],
+[
+[
+"fo",
+"опция"
+],
+true
+],
+[
+[
+"attr",
+"комментарий"
+],
+false
+],
+[
+[
+"attr",
+"номер"
+],
+false
+]
+],
+"user_set": [
+"комментарий"
+],
+"assigned": [
+[
+"obj",
+"сумма"
+]
+]
+}
+}
+},
+{
+"obj": "cat",
+"cfg": {},
+"call": "journal",
+"args": [
+{
+"$list": [
+{
+"$list": [
+"attr_seen",
+"obj",
+"инн"
+]
+},
+{
+"$list": [
+"attr_seen",
+"obj",
+"вид"
+]
+},
+{
+"$list": [
+"attr_seen",
+"obj",
+"код"
+]
+},
+{
+"$list": [
+"param_seen",
+"ключ",
+"Параметры.Ключ"
+]
+}
+]
+}
+],
+"want": {
+"ok": {
+"inputs": {
+"mode": [
+{
+"key": "ключ",
+"name": "Параметры.Ключ",
+"reads": 1,
+"cond": false,
+"forked": false,
+"places": [
+"модуль формы"
+],
+"affects": []
+}
+],
+"attrs": [
+{
+"key": "инн",
+"name": "ИНН",
+"reads": 1,
+"cond": false,
+"forked": false,
+"places": [
+"модуль формы"
+],
+"affects": [],
+"path": "Объект.ИНН",
+"value": {
+"text": "пустая строка",
+"v": ""
+},
+"type": {
+"kind": "str"
+}
+},
+{
+"key": "вид",
+"name": "Вид",
+"reads": 1,
+"cond": false,
+"forked": false,
+"places": [
+"модуль формы"
+],
+"affects": [],
+"path": "Объект.Вид",
+"value": {
+"text": "пустая ссылка",
+"v": ""
+},
+"type": {
+"kind": "enum",
+"enum": "ВидыОпераций"
+}
+},
+{
+"key": "код",
+"name": "Код",
+"reads": 1,
+"cond": false,
+"forked": false,
+"places": [
+"модуль формы"
+],
+"affects": [],
+"path": "Объект.Код",
+"value": {
+"text": "пустая строка",
+"v": ""
+},
+"type": {
+"kind": "str"
+}
+}
+],
+"params": [],
+"fo": [],
+"rights": [],
+"consts": [],
+"session": [],
+"stores": [],
+"queries": [],
+"object_form": true,
+"existing": false,
+"rights_preset": "",
+"calls_skipped": [],
+"calls_cut": []
+},
+"dep_log": [
+[
+[
+"attr",
+"инн"
+],
+false
+],
+[
+[
+"attr",
+"вид"
+],
+false
+],
+[
+[
+"attr",
+"код"
+],
+false
+],
+[
+[
+"mode",
+"ключ"
+],
+false
+]
+],
+"user_set": [],
+"assigned": []
+}
+}
+},
+{
+"obj": "proc",
+"cfg": {},
+"call": "journal",
+"args": [
+{
+"$list": [
+{
+"$list": [
+"attr_seen",
+"obj",
+"флаг"
+]
+},
+{
+"$list": [
+"param_seen",
+"ключ",
+"Параметры.Ключ"
+]
+}
+]
+}
+],
+"want": {
+"ok": {
+"inputs": {
+"mode": [
+{
+"key": "ключ",
+"name": "Параметры.Ключ",
+"reads": 1,
+"cond": false,
+"forked": false,
+"places": [
+"модуль формы"
+],
+"affects": []
+}
+],
+"attrs": [
+{
+"key": "флаг",
+"name": "Флаг",
+"reads": 1,
+"cond": false,
+"forked": false,
+"places": [
+"модуль формы"
+],
+"affects": [],
+"path": "Объект.Флаг",
+"value": {
+"text": "Ложь",
+"v": false
+},
+"type": {
+"kind": "bool"
+}
+}
+],
+"params": [],
+"fo": [],
+"rights": [],
+"consts": [],
+"session": [],
+"stores": [],
+"queries": [],
+"object_form": false,
+"existing": false,
+"rights_preset": "",
+"calls_skipped": [],
+"calls_cut": []
+},
+"dep_log": [
+[
+[
+"attr",
+"флаг"
+],
+false
+],
+[
+[
+"mode",
+"ключ"
+],
+true
+]
+],
+"user_set": [],
+"assigned": []
+}
+}
+},
+{
+"obj": "doc",
+"cfg": {},
+"call": "not_filled",
+"args": [
+{
+"$list": [
+"Обязательный",
+"Сумма",
+"Наименование",
+"Нет",
+5
+]
+},
+{
+"$list": [
+"Обязательно",
+"Объект.Сумма"
+]
+}
+],
+"want": {
+"ok": [
+[
+"Обязательный",
+"Обязательный",
+"attr"
+],
+[
+"Обязательно",
+"Обязательно",
+"attr"
+]
+]
+}
+},
+{
+"obj": "doc",
+"cfg": {},
+"call": "not_filled",
+"args": [
+{
+"$list": [
+"Товары"
+]
+},
+{
+"$list": []
+}
+],
+"want": {
+"ok": [
+[
+"Товары",
+"Товары",
+"ts"
+]
+]
+}
+},
+{
+"obj": "doc",
+"cfg": {},
+"call": "not_filled",
+"args": [
+{
+"$list": [
+"Товары.Номенклатура"
+]
+},
+{
+"$list": []
+}
+],
+"want": {
+"ok": []
+}
+},
+{
+"obj": "cat",
+"cfg": {},
+"call": "not_filled",
+"args": [
+{
+"$list": [
+"ИНН",
+"Наименование",
+"Description"
+]
+},
+{
+"$list": []
+}
+],
+"want": {
+"ok": [
+[
+"ИНН",
+"ИНН",
+"attr"
+],
+[
+"Наименование",
+"Наименование",
+"attr"
+],
+[
+"Description",
+"Description",
+"attr"
+]
+]
+}
+},
+{
+"obj": "doc",
+"cfg": {
+"state": true
+},
+"call": "write_obj",
+"args": [],
+"want": {
+"ok": null,
+"state": {
+"obj": {
+"вид": {
+"@": "Ref",
+"kind": "empty",
+"type": "перечислениессылка.видыопераций",
+"name": "",
+"pres": null,
+"new": false,
+"born": false
+},
+"контрагент": {
+"@": "Ref",
+"kind": "empty",
+"type": "справочникссылка.контрагенты",
+"name": "",
+"pres": null,
+"new": false,
+"born": false
+},
+"сумма": {
+"F": "1.5"
+},
+"флаг": true,
+"комментарий": "нет",
+"датаоплаты": {
+"@": "Date",
+"s": "00010101000000"
+},
+"время": {
+"@": "Date",
+"s": "00010101000000"
+},
+"состав": null,
+"обязательный": "",
+"режим": {
+"@": "Ref",
+"kind": "enum",
+"type": "перечислениессылка.видыопераций",
+"name": "возврат",
+"pres": null,
+"new": false,
+"born": false
+},
+"товары": {
+"@": "Sp",
+"kind": "table",
+"name": "Товары"
+},
+"ссылка": {
+"@": "Ref",
+"kind": "empty",
+"type": "документссылка.заказ",
+"name": "",
+"pres": null,
+"new": true,
+"born": false
+},
+"пометкаудаления": false,
+"дополнительныесвойства": {
+"coll": 3,
+"kind": "struct",
+"body": {
+"props": [],
+"partial": 0
+}
+},
+"номер": "",
+"дата": {
+"@": "Date",
+"s": "00010101000000"
+},
+"проведен": false,
+"\u0000type": "документобъект.заказ",
+"обменданными": {
+"coll": 5,
+"kind": "p:exchange",
+"body": {
+"props": [
+[
+"загрузка",
+"Загрузка",
+false,
+false
+]
+],
+"partial": 0
+}
+}
+},
+"mod": {
+"объект": {
+"@": "Sp",
+"kind": "obj",
+"name": ""
+},
+"отбор": "",
+"период": {
+"@": "Date",
+"s": "00010101000000"
+},
+"обязательно": "",
+"толькопросмотр": false,
+"заголовок": "Заголовок формы"
+},
+"params": {
+"режим": false,
+"сумма": 0,
+"ключ": {
+"@": "Ref",
+"kind": "empty",
+"type": "документссылка.заказ",
+"name": "",
+"pres": null,
+"new": true,
+"born": false
+},
+"значениекопирования": null,
+"основание": null,
+"значениязаполнения": {
+"coll": 4,
+"kind": "fstruct",
+"body": {
+"props": [],
+"partial": 0
+}
+}
+},
+"notes": [],
+"shown": {},
+"given": [],
+"unused": [],
+"written": false,
+"reg_writes": [],
+"eff": 0
+}
+}
+},
+{
+"obj": "cat",
+"cfg": {
+"state": true
+},
+"call": "write_obj",
+"args": [],
+"want": {
+"ok": null,
+"state": {
+"obj": {
+"инн": "",
+"вид": {
+"@": "Ref",
+"kind": "empty",
+"type": "перечислениессылка.видыопераций",
+"name": "",
+"pres": null,
+"new": false,
+"born": false
+},
+"ссылка": {
+"@": "Ref",
+"kind": "empty",
+"type": "справочникссылка.контрагенты",
+"name": "",
+"pres": null,
+"new": true,
+"born": false
+},
+"пометкаудаления": false,
+"дополнительныесвойства": {
+"coll": 3,
+"kind": "struct",
+"body": {
+"props": [],
+"partial": 0
+}
+},
+"код": "",
+"наименование": "",
+"родитель": {
+"@": "Ref",
+"kind": "empty",
+"type": "справочникссылка.контрагенты",
+"name": "",
+"pres": null,
+"new": false,
+"born": false
+},
+"этогруппа": false,
+"предопределенный": false,
+"\u0000type": "справочникобъект.контрагенты",
+"обменданными": {
+"coll": 5,
+"kind": "p:exchange",
+"body": {
+"props": [
+[
+"загрузка",
+"Загрузка",
+false,
+false
+]
+],
+"partial": 0
+}
+}
+},
+"mod": {
+"объект": {
+"@": "Sp",
+"kind": "obj",
+"name": ""
+},
+"толькопросмотр": false,
+"заголовок": "Заголовок формы"
+},
+"params": {
+"ключ": {
+"@": "Ref",
+"kind": "empty",
+"type": "справочникссылка.контрагенты",
+"name": "",
+"pres": null,
+"new": true,
+"born": false
+},
+"значениекопирования": null,
+"основание": null,
+"значениязаполнения": {
+"coll": 4,
+"kind": "fstruct",
+"body": {
+"props": [],
+"partial": 0
+}
+}
+},
+"notes": [],
+"shown": {},
+"given": [],
+"unused": [],
+"written": false,
+"reg_writes": [],
+"eff": 0
+}
+}
+},
+{
+"obj": "proc",
+"cfg": {
+"state": true
+},
+"call": "write_obj",
+"args": [],
+"want": {
+"error": [
+"KeyError",
+"'DataProcessor'"
+],
+"state": {
+"obj": {
+"флаг": false,
+"ссылка": {
+"$": "U"
+},
+"пометкаудаления": false,
+"дополнительныесвойства": {
+"coll": 3,
+"kind": "struct",
+"body": {
+"props": [],
+"partial": 0
+}
+}
+},
+"mod": {
+"объект": {
+"@": "Sp",
+"kind": "obj",
+"name": ""
+},
+"отбор": "",
+"период": {
+"@": "Date",
+"s": "00010101000000"
+},
+"обязательно": "",
+"толькопросмотр": false,
+"заголовок": "Заголовок формы"
+},
+"params": {
+"ключ": {
+"$": "U"
+},
+"значениекопирования": null,
+"основание": null,
+"значениязаполнения": {
+"coll": 4,
+"kind": "fstruct",
+"body": {
+"props": [],
+"partial": 0
+}
+}
+},
+"notes": [],
+"shown": {},
+"given": [],
+"unused": [],
+"written": false,
+"reg_writes": [],
+"eff": 0
+}
+}
+}
+]
+}

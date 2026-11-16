@@ -1,0 +1,21 @@
+// SPDX-License-Identifier: LicenseRef-OAF-Proprietary-1.0
+
+// Опции, которые прочитал код сценария (только Go, base.Ext; список – conform/EXT.md): для запроса данных базы отчёта –
+// какие функциональные опции меняют лист (О7, 06-report-scenario.md).
+package forms
+
+// LogicRunFo – LogicRun и функциональные опции, которые прочитал код сценария (журнал входов: inputs.fo), – имена,
+// как в коде, по порядку журнала, без повторов.
+func LogicRunFo(repoName string, f, fo D) (D, D, D, []string) {
+	s, j, res, state := logicRun(repoName, f, fo)
+	var names []string
+	seen := map[string]bool{}
+	for _, r := range items(get(orD(get(state, "inputs")), "fo")) {
+		n := pyStr(or(get(orD(r), "name"), ""))
+		if n != "" && !seen[n] {
+			seen[n] = true
+			names = append(names, n)
+		}
+	}
+	return s, j, res, names
+}

@@ -1,0 +1,412 @@
+{
+ "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Form xmlns=\"http://v8.1c.ru/8.3/xcf/logform\" xmlns:v8=\"http://v8.1c.ru/8.1/data/core\" xmlns:xr=\"http://v8.1c.ru/8.3/xcf/readable\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" version=\"2.17\">\n\t<AutoCommandBar name=\"ФормаКоманднаяПанель\" id=\"-1\"/>\n\t<ChildItems>\n\t\t<UsualGroup name=\"ГруппаШапка\" id=\"1\">\n\t\t\t<Group>Horizontal</Group>\n\t\t\t<ChildItems>\n\t\t\t\t<UsualGroup name=\"ГруппаЛево\" id=\"2\">\n\t\t\t\t\t<ChildItems>\n\t\t\t\t\t\t<InputField name=\"Номер\" id=\"3\"><DataPath>Объект.Номер</DataPath></InputField>\n\t\t\t\t\t\t<InputField name=\"Организация\" id=\"4\"><DataPath>Объект.Организация</DataPath></InputField>\n\t\t\t\t\t</ChildItems>\n\t\t\t\t</UsualGroup>\n\t\t\t\t<UsualGroup name=\"ГруппаПраво\" id=\"5\">\n\t\t\t\t\t<ChildItems>\n\t\t\t\t\t\t<InputField name=\"Статус\" id=\"6\"/>\n\t\t\t\t\t\t<UsualGroup name=\"ГруппаВалюта\" id=\"7\"><ChildItems><InputField name=\"Валюта\" id=\"8\"/></ChildItems></UsualGroup>\n\t\t\t\t\t</ChildItems>\n\t\t\t\t</UsualGroup>\n\t\t\t</ChildItems>\n\t\t</UsualGroup>\n\t\t<Pages name=\"ГруппаСтраницы\" id=\"9\">\n\t\t\t<ChildItems>\n\t\t\t\t<Page name=\"СтраницаОсновная\" id=\"10\"><ChildItems><InputField name=\"Комментарий\" id=\"11\"/></ChildItems></Page>\n\t\t\t</ChildItems>\n\t\t</Pages>\n\t\t<UsualGroup name=\"ГруппаПодвал\" id=\"12\"/>\n\t\t<CommandBar name=\"ПанельТаблицы\" id=\"13\"/>\n\t</ChildItems>\n\t<Attributes>\n\t\t<Attribute name=\"Объект\" id=\"1\"><Type><v8:Type>cfg:DocumentObject.Заказ</v8:Type></Type></Attribute>\n\t</Attributes>\n</Form>\n",
+ "cases": [
+  {
+   "name": "пусто",
+   "tree": {},
+   "out": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Form xmlns=\"http://v8.1c.ru/8.3/xcf/logform\" xmlns:v8=\"http://v8.1c.ru/8.1/data/core\" xmlns:xr=\"http://v8.1c.ru/8.3/xcf/readable\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" version=\"2.17\">\n\t<AutoCommandBar name=\"ФормаКоманднаяПанель\" id=\"-1\"/>\n\t<ChildItems>\n\t\t<UsualGroup name=\"ГруппаШапка\" id=\"1\">\n\t\t\t<Group>Horizontal</Group>\n\t\t\t<ChildItems>\n\t\t\t\t<UsualGroup name=\"ГруппаЛево\" id=\"2\">\n\t\t\t\t\t<ChildItems>\n\t\t\t\t\t\t<InputField name=\"Номер\" id=\"3\"><DataPath>Объект.Номер</DataPath></InputField>\n\t\t\t\t\t\t<InputField name=\"Организация\" id=\"4\"><DataPath>Объект.Организация</DataPath></InputField>\n\t\t\t\t\t</ChildItems>\n\t\t\t\t</UsualGroup>\n\t\t\t\t<UsualGroup name=\"ГруппаПраво\" id=\"5\">\n\t\t\t\t\t<ChildItems>\n\t\t\t\t\t\t<InputField name=\"Статус\" id=\"6\"/>\n\t\t\t\t\t\t<UsualGroup name=\"ГруппаВалюта\" id=\"7\"><ChildItems><InputField name=\"Валюта\" id=\"8\"/></ChildItems></UsualGroup>\n\t\t\t\t\t</ChildItems>\n\t\t\t\t</UsualGroup>\n\t\t\t</ChildItems>\n\t\t</UsualGroup>\n\t\t<Pages name=\"ГруппаСтраницы\" id=\"9\">\n\t\t\t<ChildItems>\n\t\t\t\t<Page name=\"СтраницаОсновная\" id=\"10\"><ChildItems><InputField name=\"Комментарий\" id=\"11\"/></ChildItems></Page>\n\t\t\t</ChildItems>\n\t\t</Pages>\n\t\t<UsualGroup name=\"ГруппаПодвал\" id=\"12\"/>\n\t\t<CommandBar name=\"ПанельТаблицы\" id=\"13\"/>\n\t</ChildItems>\n\t<Attributes>\n\t\t<Attribute name=\"Объект\" id=\"1\"><Type><v8:Type>cfg:DocumentObject.Заказ</v8:Type></Type></Attribute>\n\t</Attributes>\n</Form>\n"
+  },
+  {
+   "name": "только порядок",
+   "tree": {
+    "add": [],
+    "move": []
+   },
+   "out": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Form xmlns=\"http://v8.1c.ru/8.3/xcf/logform\" xmlns:v8=\"http://v8.1c.ru/8.1/data/core\" xmlns:xr=\"http://v8.1c.ru/8.3/xcf/readable\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" version=\"2.17\">\n\t<AutoCommandBar name=\"ФормаКоманднаяПанель\" id=\"-1\"/>\n\t<ChildItems>\n\t\t<UsualGroup name=\"ГруппаШапка\" id=\"1\">\n\t\t\t<Group>Horizontal</Group>\n\t\t\t<ChildItems>\n\t\t\t\t<UsualGroup name=\"ГруппаЛево\" id=\"2\">\n\t\t\t\t\t<ChildItems>\n\t\t\t\t\t\t<InputField name=\"Номер\" id=\"3\"><DataPath>Объект.Номер</DataPath></InputField>\n\t\t\t\t\t\t<InputField name=\"Организация\" id=\"4\"><DataPath>Объект.Организация</DataPath></InputField>\n\t\t\t\t\t</ChildItems>\n\t\t\t\t</UsualGroup>\n\t\t\t\t<UsualGroup name=\"ГруппаПраво\" id=\"5\">\n\t\t\t\t\t<ChildItems>\n\t\t\t\t\t\t<InputField name=\"Статус\" id=\"6\"/>\n\t\t\t\t\t\t<UsualGroup name=\"ГруппаВалюта\" id=\"7\"><ChildItems><InputField name=\"Валюта\" id=\"8\"/></ChildItems></UsualGroup>\n\t\t\t\t\t</ChildItems>\n\t\t\t\t</UsualGroup>\n\t\t\t</ChildItems>\n\t\t</UsualGroup>\n\t\t<Pages name=\"ГруппаСтраницы\" id=\"9\">\n\t\t\t<ChildItems>\n\t\t\t\t<Page name=\"СтраницаОсновная\" id=\"10\"><ChildItems><InputField name=\"Комментарий\" id=\"11\"/></ChildItems></Page>\n\t\t\t</ChildItems>\n\t\t</Pages>\n\t\t<UsualGroup name=\"ГруппаПодвал\" id=\"12\"/>\n\t\t<CommandBar name=\"ПанельТаблицы\" id=\"13\"/>\n\t</ChildItems>\n\t<Attributes>\n\t\t<Attribute name=\"Объект\" id=\"1\"><Type><v8:Type>cfg:DocumentObject.Заказ</v8:Type></Type></Attribute>\n\t</Attributes>\n</Form>\n"
+  },
+  {
+   "name": "созданная группа переложена",
+   "tree": {
+    "add": [
+     {
+      "name": "пик_Группа",
+      "kind": "group",
+      "parent": "ГруппаЛево",
+      "before": "Номер",
+      "seq": 10,
+      "props": {
+       "группировка": "Горизонтальная"
+      }
+     },
+     {
+      "name": "пик_Заполнить",
+      "kind": "button",
+      "parent": "пик_Группа",
+      "before": null,
+      "seq": 2,
+      "props": {}
+     }
+    ],
+    "move": [
+     {
+      "name": "Организация",
+      "parent": "пик_Группа",
+      "before": "пик_Заполнить",
+      "seq": 3
+     }
+    ]
+   },
+   "out": "<Form xmlns=\"http://v8.1c.ru/8.3/xcf/logform\" xmlns:v8=\"http://v8.1c.ru/8.1/data/core\" version=\"2.17\">\n\t<AutoCommandBar name=\"ФормаКоманднаяПанель\" id=\"-1\" />\n\t<ChildItems>\n\t\t<UsualGroup name=\"ГруппаШапка\" id=\"1\">\n\t\t\t<Group>Horizontal</Group>\n\t\t\t<ChildItems>\n\t\t\t\t<UsualGroup name=\"ГруппаЛево\" id=\"2\">\n\t\t\t\t\t<ChildItems>\n\t\t\t\t\t\t<UsualGroup name=\"пик_Группа\" id=\"-1\"><Group>Horizontal</Group><ChildItems><InputField name=\"Организация\" id=\"4\"><DataPath>Объект.Организация</DataPath></InputField>\n\t\t\t\t\t<Button name=\"пик_Заполнить\" id=\"-1\"><Type>UsualButton</Type></Button></ChildItems></UsualGroup><InputField name=\"Номер\" id=\"3\"><DataPath>Объект.Номер</DataPath></InputField>\n\t\t\t\t\t\t</ChildItems>\n\t\t\t\t</UsualGroup>\n\t\t\t\t<UsualGroup name=\"ГруппаПраво\" id=\"5\">\n\t\t\t\t\t<ChildItems>\n\t\t\t\t\t\t<InputField name=\"Статус\" id=\"6\" />\n\t\t\t\t\t\t<UsualGroup name=\"ГруппаВалюта\" id=\"7\"><ChildItems><InputField name=\"Валюта\" id=\"8\" /></ChildItems></UsualGroup>\n\t\t\t\t\t</ChildItems>\n\t\t\t\t</UsualGroup>\n\t\t\t</ChildItems>\n\t\t</UsualGroup>\n\t\t<Pages name=\"ГруппаСтраницы\" id=\"9\">\n\t\t\t<ChildItems>\n\t\t\t\t<Page name=\"СтраницаОсновная\" id=\"10\"><ChildItems><InputField name=\"Комментарий\" id=\"11\" /></ChildItems></Page>\n\t\t\t</ChildItems>\n\t\t</Pages>\n\t\t<UsualGroup name=\"ГруппаПодвал\" id=\"12\" />\n\t\t<CommandBar name=\"ПанельТаблицы\" id=\"13\" />\n\t</ChildItems>\n\t<Attributes>\n\t\t<Attribute name=\"Объект\" id=\"1\"><Type><v8:Type>cfg:DocumentObject.Заказ</v8:Type></Type></Attribute>\n\t</Attributes>\n</Form>"
+  },
+  {
+   "name": "вложенные созданные",
+   "tree": {
+    "add": [
+     {
+      "name": "Г2",
+      "kind": "group",
+      "parent": "Г1",
+      "before": null,
+      "seq": 4,
+      "props": {}
+     },
+     {
+      "name": "Поле",
+      "kind": "field",
+      "parent": "Г2",
+      "before": null,
+      "seq": 2,
+      "props": {
+       "путькданным": "Объект.Поле"
+      }
+     },
+     {
+      "name": "Г1",
+      "kind": "group",
+      "parent": "",
+      "before": null,
+      "seq": 6,
+      "props": {}
+     }
+    ],
+    "move": [
+     {
+      "name": "Номер",
+      "parent": "Г2",
+      "before": "Поле",
+      "seq": 3
+     },
+     {
+      "name": "Г1",
+      "parent": "ГруппаПодвал",
+      "before": null,
+      "seq": 7
+     }
+    ]
+   },
+   "out": "<Form xmlns=\"http://v8.1c.ru/8.3/xcf/logform\" xmlns:v8=\"http://v8.1c.ru/8.1/data/core\" version=\"2.17\">\n\t<AutoCommandBar name=\"ФормаКоманднаяПанель\" id=\"-1\" />\n\t<ChildItems>\n\t\t<UsualGroup name=\"ГруппаШапка\" id=\"1\">\n\t\t\t<Group>Horizontal</Group>\n\t\t\t<ChildItems>\n\t\t\t\t<UsualGroup name=\"ГруппаЛево\" id=\"2\">\n\t\t\t\t\t<ChildItems>\n\t\t\t\t\t\t<InputField name=\"Организация\" id=\"4\"><DataPath>Объект.Организация</DataPath></InputField>\n\t\t\t\t\t</ChildItems>\n\t\t\t\t</UsualGroup>\n\t\t\t\t<UsualGroup name=\"ГруппаПраво\" id=\"5\">\n\t\t\t\t\t<ChildItems>\n\t\t\t\t\t\t<InputField name=\"Статус\" id=\"6\" />\n\t\t\t\t\t\t<UsualGroup name=\"ГруппаВалюта\" id=\"7\"><ChildItems><InputField name=\"Валюта\" id=\"8\" /></ChildItems></UsualGroup>\n\t\t\t\t\t</ChildItems>\n\t\t\t\t</UsualGroup>\n\t\t\t</ChildItems>\n\t\t</UsualGroup>\n\t\t<Pages name=\"ГруппаСтраницы\" id=\"9\">\n\t\t\t<ChildItems>\n\t\t\t\t<Page name=\"СтраницаОсновная\" id=\"10\"><ChildItems><InputField name=\"Комментарий\" id=\"11\" /></ChildItems></Page>\n\t\t\t</ChildItems>\n\t\t</Pages>\n\t\t<UsualGroup name=\"ГруппаПодвал\" id=\"12\"><ChildItems><UsualGroup name=\"Г1\" id=\"-1\"><ChildItems><UsualGroup name=\"Г2\" id=\"-1\"><ChildItems><InputField name=\"Номер\" id=\"3\"><DataPath>Объект.Номер</DataPath></InputField>\n\t\t\t\t\t\t<InputField name=\"Поле\" id=\"-1\"><DataPath>Объект.Поле</DataPath></InputField></ChildItems></UsualGroup></ChildItems></UsualGroup></ChildItems></UsualGroup>\n\t\t<CommandBar name=\"ПанельТаблицы\" id=\"13\" />\n\t</ChildItems>\n\t<Attributes>\n\t\t<Attribute name=\"Объект\" id=\"1\"><Type><v8:Type>cfg:DocumentObject.Заказ</v8:Type></Type></Attribute>\n\t</Attributes>\n</Form>"
+  },
+  {
+   "name": "группа в страницах",
+   "tree": {
+    "add": [
+     {
+      "name": "НоваяСтраница",
+      "kind": "group",
+      "parent": "ГруппаСтраницы",
+      "before": null,
+      "seq": 1,
+      "props": {}
+     },
+     {
+      "name": "ОбычнаяВСтраницах",
+      "kind": "group",
+      "parent": "ГруппаСтраницы",
+      "before": null,
+      "seq": 2,
+      "props": {
+       "вид": "ВидГруппыФормы.ОбычнаяГруппа"
+      }
+     },
+     {
+      "name": "ЯвнаяСтраница",
+      "kind": "group",
+      "parent": "ГруппаСтраницы",
+      "before": null,
+      "seq": 3,
+      "props": {
+       "вид": "ВидГруппыФормы.Страница"
+      }
+     },
+     {
+      "name": "ВложеннаяСтраница",
+      "kind": "group",
+      "parent": "НоваяСтраница",
+      "before": null,
+      "seq": 4,
+      "props": {}
+     }
+    ],
+    "move": [
+     {
+      "name": "ГруппаПодвал",
+      "parent": "ГруппаСтраницы",
+      "before": "СтраницаОсновная",
+      "seq": 5
+     }
+    ]
+   },
+   "out": "<Form xmlns=\"http://v8.1c.ru/8.3/xcf/logform\" xmlns:v8=\"http://v8.1c.ru/8.1/data/core\" version=\"2.17\">\n\t<AutoCommandBar name=\"ФормаКоманднаяПанель\" id=\"-1\" />\n\t<ChildItems>\n\t\t<UsualGroup name=\"ГруппаШапка\" id=\"1\">\n\t\t\t<Group>Horizontal</Group>\n\t\t\t<ChildItems>\n\t\t\t\t<UsualGroup name=\"ГруппаЛево\" id=\"2\">\n\t\t\t\t\t<ChildItems>\n\t\t\t\t\t\t<InputField name=\"Номер\" id=\"3\"><DataPath>Объект.Номер</DataPath></InputField>\n\t\t\t\t\t\t<InputField name=\"Организация\" id=\"4\"><DataPath>Объект.Организация</DataPath></InputField>\n\t\t\t\t\t</ChildItems>\n\t\t\t\t</UsualGroup>\n\t\t\t\t<UsualGroup name=\"ГруппаПраво\" id=\"5\">\n\t\t\t\t\t<ChildItems>\n\t\t\t\t\t\t<InputField name=\"Статус\" id=\"6\" />\n\t\t\t\t\t\t<UsualGroup name=\"ГруппаВалюта\" id=\"7\"><ChildItems><InputField name=\"Валюта\" id=\"8\" /></ChildItems></UsualGroup>\n\t\t\t\t\t</ChildItems>\n\t\t\t\t</UsualGroup>\n\t\t\t</ChildItems>\n\t\t</UsualGroup>\n\t\t<Pages name=\"ГруппаСтраницы\" id=\"9\">\n\t\t\t<ChildItems>\n\t\t\t\t<Page name=\"ГруппаПодвал\" id=\"12\" />\n\t\t<Page name=\"СтраницаОсновная\" id=\"10\"><ChildItems><InputField name=\"Комментарий\" id=\"11\" /></ChildItems></Page>\n\t\t\t<Page name=\"НоваяСтраница\" id=\"-1\"><ChildItems><UsualGroup name=\"ВложеннаяСтраница\" id=\"-1\" /></ChildItems></Page><Page name=\"ОбычнаяВСтраницах\" id=\"-1\" /><Page name=\"ЯвнаяСтраница\" id=\"-1\" /></ChildItems>\n\t\t</Pages>\n\t\t<CommandBar name=\"ПанельТаблицы\" id=\"13\" />\n\t</ChildItems>\n\t<Attributes>\n\t\t<Attribute name=\"Объект\" id=\"1\"><Type><v8:Type>cfg:DocumentObject.Заказ</v8:Type></Type></Attribute>\n\t</Attributes>\n</Form>"
+  },
+  {
+   "name": "родителя нет",
+   "tree": {
+    "add": [
+     {
+      "name": "Потерянная",
+      "kind": "group",
+      "parent": "НетТакой",
+      "before": null,
+      "seq": 1,
+      "props": {}
+     },
+     {
+      "name": "БезРодителя",
+      "kind": "field",
+      "parent": null,
+      "before": null,
+      "seq": 3,
+      "props": {}
+     }
+    ],
+    "move": [
+     {
+      "name": "Статус",
+      "parent": "Потерянная",
+      "before": null,
+      "seq": 2
+     },
+     {
+      "name": "НетТакого",
+      "parent": "ГруппаЛево",
+      "before": null,
+      "seq": 4
+     }
+    ]
+   },
+   "out": "<Form xmlns=\"http://v8.1c.ru/8.3/xcf/logform\" xmlns:v8=\"http://v8.1c.ru/8.1/data/core\" version=\"2.17\">\n\t<AutoCommandBar name=\"ФормаКоманднаяПанель\" id=\"-1\" />\n\t<ChildItems>\n\t\t<UsualGroup name=\"ГруппаШапка\" id=\"1\">\n\t\t\t<Group>Horizontal</Group>\n\t\t\t<ChildItems>\n\t\t\t\t<UsualGroup name=\"ГруппаЛево\" id=\"2\">\n\t\t\t\t\t<ChildItems>\n\t\t\t\t\t\t<InputField name=\"Номер\" id=\"3\"><DataPath>Объект.Номер</DataPath></InputField>\n\t\t\t\t\t\t<InputField name=\"Организация\" id=\"4\"><DataPath>Объект.Организация</DataPath></InputField>\n\t\t\t\t\t</ChildItems>\n\t\t\t\t</UsualGroup>\n\t\t\t\t<UsualGroup name=\"ГруппаПраво\" id=\"5\">\n\t\t\t\t\t<ChildItems>\n\t\t\t\t\t\t<UsualGroup name=\"ГруппаВалюта\" id=\"7\"><ChildItems><InputField name=\"Валюта\" id=\"8\" /></ChildItems></UsualGroup>\n\t\t\t\t\t</ChildItems>\n\t\t\t\t</UsualGroup>\n\t\t\t</ChildItems>\n\t\t</UsualGroup>\n\t\t<Pages name=\"ГруппаСтраницы\" id=\"9\">\n\t\t\t<ChildItems>\n\t\t\t\t<Page name=\"СтраницаОсновная\" id=\"10\"><ChildItems><InputField name=\"Комментарий\" id=\"11\" /></ChildItems></Page>\n\t\t\t</ChildItems>\n\t\t</Pages>\n\t\t<UsualGroup name=\"ГруппаПодвал\" id=\"12\" />\n\t\t<CommandBar name=\"ПанельТаблицы\" id=\"13\" />\n\t</ChildItems>\n\t<Attributes>\n\t\t<Attribute name=\"Объект\" id=\"1\"><Type><v8:Type>cfg:DocumentObject.Заказ</v8:Type></Type></Attribute>\n\t</Attributes>\n</Form>"
+  },
+  {
+   "name": "имя занято",
+   "tree": {
+    "add": [
+     {
+      "name": "Валюта",
+      "kind": "field",
+      "parent": "ГруппаЛево",
+      "before": "Номер",
+      "seq": 1,
+      "props": {}
+     },
+     {
+      "name": "Дубль",
+      "kind": "field",
+      "parent": "ГруппаПраво",
+      "before": null,
+      "seq": 2,
+      "props": {}
+     },
+     {
+      "name": "дубль",
+      "kind": "decoration",
+      "parent": "ГруппаЛево",
+      "before": null,
+      "seq": 5,
+      "props": {
+       "вид": "ВидДекорацииФормы.Надпись"
+      }
+     }
+    ]
+   },
+   "out": "<Form xmlns=\"http://v8.1c.ru/8.3/xcf/logform\" xmlns:v8=\"http://v8.1c.ru/8.1/data/core\" version=\"2.17\">\n\t<AutoCommandBar name=\"ФормаКоманднаяПанель\" id=\"-1\" />\n\t<ChildItems>\n\t\t<UsualGroup name=\"ГруппаШапка\" id=\"1\">\n\t\t\t<Group>Horizontal</Group>\n\t\t\t<ChildItems>\n\t\t\t\t<UsualGroup name=\"ГруппаЛево\" id=\"2\">\n\t\t\t\t\t<ChildItems>\n\t\t\t\t\t\t<InputField name=\"Валюта\" id=\"8\" /><InputField name=\"Номер\" id=\"3\"><DataPath>Объект.Номер</DataPath></InputField>\n\t\t\t\t\t\t<InputField name=\"Организация\" id=\"4\"><DataPath>Объект.Организация</DataPath></InputField>\n\t\t\t\t\t<LabelDecoration name=\"дубль\" id=\"-1\" /></ChildItems>\n\t\t\t\t</UsualGroup>\n\t\t\t\t<UsualGroup name=\"ГруппаПраво\" id=\"5\">\n\t\t\t\t\t<ChildItems>\n\t\t\t\t\t\t<InputField name=\"Статус\" id=\"6\" />\n\t\t\t\t\t\t<UsualGroup name=\"ГруппаВалюта\" id=\"7\"><ChildItems /></UsualGroup>\n\t\t\t\t\t</ChildItems>\n\t\t\t\t</UsualGroup>\n\t\t\t</ChildItems>\n\t\t</UsualGroup>\n\t\t<Pages name=\"ГруппаСтраницы\" id=\"9\">\n\t\t\t<ChildItems>\n\t\t\t\t<Page name=\"СтраницаОсновная\" id=\"10\"><ChildItems><InputField name=\"Комментарий\" id=\"11\" /></ChildItems></Page>\n\t\t\t</ChildItems>\n\t\t</Pages>\n\t\t<UsualGroup name=\"ГруппаПодвал\" id=\"12\" />\n\t\t<CommandBar name=\"ПанельТаблицы\" id=\"13\" />\n\t</ChildItems>\n\t<Attributes>\n\t\t<Attribute name=\"Объект\" id=\"1\"><Type><v8:Type>cfg:DocumentObject.Заказ</v8:Type></Type></Attribute>\n\t</Attributes>\n</Form>"
+  },
+  {
+   "name": "цикл родителей",
+   "tree": {
+    "add": [
+     {
+      "name": "А",
+      "kind": "group",
+      "parent": "Б",
+      "before": null,
+      "seq": 1,
+      "props": {}
+     },
+     {
+      "name": "Б",
+      "kind": "group",
+      "parent": "А",
+      "before": null,
+      "seq": 2,
+      "props": {}
+     }
+    ]
+   },
+   "out": "<Form xmlns=\"http://v8.1c.ru/8.3/xcf/logform\" xmlns:v8=\"http://v8.1c.ru/8.1/data/core\" version=\"2.17\">\n\t<AutoCommandBar name=\"ФормаКоманднаяПанель\" id=\"-1\" />\n\t<ChildItems>\n\t\t<UsualGroup name=\"ГруппаШапка\" id=\"1\">\n\t\t\t<Group>Horizontal</Group>\n\t\t\t<ChildItems>\n\t\t\t\t<UsualGroup name=\"ГруппаЛево\" id=\"2\">\n\t\t\t\t\t<ChildItems>\n\t\t\t\t\t\t<InputField name=\"Номер\" id=\"3\"><DataPath>Объект.Номер</DataPath></InputField>\n\t\t\t\t\t\t<InputField name=\"Организация\" id=\"4\"><DataPath>Объект.Организация</DataPath></InputField>\n\t\t\t\t\t</ChildItems>\n\t\t\t\t</UsualGroup>\n\t\t\t\t<UsualGroup name=\"ГруппаПраво\" id=\"5\">\n\t\t\t\t\t<ChildItems>\n\t\t\t\t\t\t<InputField name=\"Статус\" id=\"6\" />\n\t\t\t\t\t\t<UsualGroup name=\"ГруппаВалюта\" id=\"7\"><ChildItems><InputField name=\"Валюта\" id=\"8\" /></ChildItems></UsualGroup>\n\t\t\t\t\t</ChildItems>\n\t\t\t\t</UsualGroup>\n\t\t\t</ChildItems>\n\t\t</UsualGroup>\n\t\t<Pages name=\"ГруппаСтраницы\" id=\"9\">\n\t\t\t<ChildItems>\n\t\t\t\t<Page name=\"СтраницаОсновная\" id=\"10\"><ChildItems><InputField name=\"Комментарий\" id=\"11\" /></ChildItems></Page>\n\t\t\t</ChildItems>\n\t\t</Pages>\n\t\t<UsualGroup name=\"ГруппаПодвал\" id=\"12\" />\n\t\t<CommandBar name=\"ПанельТаблицы\" id=\"13\" />\n\t</ChildItems>\n\t<Attributes>\n\t\t<Attribute name=\"Объект\" id=\"1\"><Type><v8:Type>cfg:DocumentObject.Заказ</v8:Type></Type></Attribute>\n\t</Attributes>\n</Form>"
+  },
+  {
+   "name": "удалить и создать",
+   "tree": {
+    "delete": [
+     "Комментарий",
+     "НетТакого"
+    ],
+    "add": [
+     {
+      "name": "Комментарий",
+      "kind": "field",
+      "parent": "СтраницаОсновная",
+      "before": null,
+      "seq": 1,
+      "props": {
+       "путькданным": "Объект.Комментарий"
+      }
+     }
+    ]
+   },
+   "out": "<Form xmlns=\"http://v8.1c.ru/8.3/xcf/logform\" xmlns:v8=\"http://v8.1c.ru/8.1/data/core\" version=\"2.17\">\n\t<AutoCommandBar name=\"ФормаКоманднаяПанель\" id=\"-1\" />\n\t<ChildItems>\n\t\t<UsualGroup name=\"ГруппаШапка\" id=\"1\">\n\t\t\t<Group>Horizontal</Group>\n\t\t\t<ChildItems>\n\t\t\t\t<UsualGroup name=\"ГруппаЛево\" id=\"2\">\n\t\t\t\t\t<ChildItems>\n\t\t\t\t\t\t<InputField name=\"Номер\" id=\"3\"><DataPath>Объект.Номер</DataPath></InputField>\n\t\t\t\t\t\t<InputField name=\"Организация\" id=\"4\"><DataPath>Объект.Организация</DataPath></InputField>\n\t\t\t\t\t</ChildItems>\n\t\t\t\t</UsualGroup>\n\t\t\t\t<UsualGroup name=\"ГруппаПраво\" id=\"5\">\n\t\t\t\t\t<ChildItems>\n\t\t\t\t\t\t<InputField name=\"Статус\" id=\"6\" />\n\t\t\t\t\t\t<UsualGroup name=\"ГруппаВалюта\" id=\"7\"><ChildItems><InputField name=\"Валюта\" id=\"8\" /></ChildItems></UsualGroup>\n\t\t\t\t\t</ChildItems>\n\t\t\t\t</UsualGroup>\n\t\t\t</ChildItems>\n\t\t</UsualGroup>\n\t\t<Pages name=\"ГруппаСтраницы\" id=\"9\">\n\t\t\t<ChildItems>\n\t\t\t\t<Page name=\"СтраницаОсновная\" id=\"10\"><ChildItems><InputField name=\"Комментарий\" id=\"-1\"><DataPath>Объект.Комментарий</DataPath></InputField></ChildItems></Page>\n\t\t\t</ChildItems>\n\t\t</Pages>\n\t\t<UsualGroup name=\"ГруппаПодвал\" id=\"12\" />\n\t\t<CommandBar name=\"ПанельТаблицы\" id=\"13\" />\n\t</ChildItems>\n\t<Attributes>\n\t\t<Attribute name=\"Объект\" id=\"1\"><Type><v8:Type>cfg:DocumentObject.Заказ</v8:Type></Type></Attribute>\n\t</Attributes>\n</Form>"
+  },
+  {
+   "name": "кнопки",
+   "tree": {
+    "add": [
+     {
+      "name": "КомандаЗаполнить",
+      "kind": "button",
+      "parent": "ПанельТаблицы",
+      "before": null,
+      "seq": 1,
+      "props": {}
+     },
+     {
+      "name": "Гиперссылка",
+      "kind": "button",
+      "parent": "ГруппаПодвал",
+      "before": null,
+      "seq": 2,
+      "props": {
+       "вид": "ВидКнопкиФормы.Гиперссылка"
+      }
+     },
+     {
+      "name": "Обычная",
+      "kind": "button",
+      "parent": "ГруппаПодвал",
+      "before": null,
+      "seq": 3,
+      "props": {}
+     },
+     {
+      "name": "Подменю",
+      "kind": "group",
+      "parent": "ПанельТаблицы",
+      "before": null,
+      "seq": 4,
+      "props": {
+       "вид": "ВидГруппыФормы.Подменю"
+      }
+     },
+     {
+      "name": "ВПодменю",
+      "kind": "button",
+      "parent": "Подменю",
+      "before": null,
+      "seq": 5,
+      "props": {}
+     }
+    ]
+   },
+   "out": "<Form xmlns=\"http://v8.1c.ru/8.3/xcf/logform\" xmlns:v8=\"http://v8.1c.ru/8.1/data/core\" version=\"2.17\">\n\t<AutoCommandBar name=\"ФормаКоманднаяПанель\" id=\"-1\" />\n\t<ChildItems>\n\t\t<UsualGroup name=\"ГруппаШапка\" id=\"1\">\n\t\t\t<Group>Horizontal</Group>\n\t\t\t<ChildItems>\n\t\t\t\t<UsualGroup name=\"ГруппаЛево\" id=\"2\">\n\t\t\t\t\t<ChildItems>\n\t\t\t\t\t\t<InputField name=\"Номер\" id=\"3\"><DataPath>Объект.Номер</DataPath></InputField>\n\t\t\t\t\t\t<InputField name=\"Организация\" id=\"4\"><DataPath>Объект.Организация</DataPath></InputField>\n\t\t\t\t\t</ChildItems>\n\t\t\t\t</UsualGroup>\n\t\t\t\t<UsualGroup name=\"ГруппаПраво\" id=\"5\">\n\t\t\t\t\t<ChildItems>\n\t\t\t\t\t\t<InputField name=\"Статус\" id=\"6\" />\n\t\t\t\t\t\t<UsualGroup name=\"ГруппаВалюта\" id=\"7\"><ChildItems><InputField name=\"Валюта\" id=\"8\" /></ChildItems></UsualGroup>\n\t\t\t\t\t</ChildItems>\n\t\t\t\t</UsualGroup>\n\t\t\t</ChildItems>\n\t\t</UsualGroup>\n\t\t<Pages name=\"ГруппаСтраницы\" id=\"9\">\n\t\t\t<ChildItems>\n\t\t\t\t<Page name=\"СтраницаОсновная\" id=\"10\"><ChildItems><InputField name=\"Комментарий\" id=\"11\" /></ChildItems></Page>\n\t\t\t</ChildItems>\n\t\t</Pages>\n\t\t<UsualGroup name=\"ГруппаПодвал\" id=\"12\"><ChildItems><Button name=\"Гиперссылка\" id=\"-1\"><Type>Hyperlink</Type></Button><Button name=\"Обычная\" id=\"-1\"><Type>UsualButton</Type></Button></ChildItems></UsualGroup>\n\t\t<CommandBar name=\"ПанельТаблицы\" id=\"13\"><ChildItems><Button name=\"КомандаЗаполнить\" id=\"-1\"><Type>CommandBarButton</Type></Button><Popup name=\"Подменю\" id=\"-1\"><ChildItems><Button name=\"ВПодменю\" id=\"-1\"><Type>CommandBarButton</Type></Button></ChildItems></Popup></ChildItems></CommandBar>\n\t</ChildItems>\n\t<Attributes>\n\t\t<Attribute name=\"Объект\" id=\"1\"><Type><v8:Type>cfg:DocumentObject.Заказ</v8:Type></Type></Attribute>\n\t</Attributes>\n</Form>"
+  },
+  {
+   "name": "сосед в другом родителе",
+   "tree": {
+    "move": [
+     {
+      "name": "Статус",
+      "parent": "ГруппаЛево",
+      "before": "Валюта",
+      "seq": 1
+     },
+     {
+      "name": "Номер",
+      "parent": "ГруппаЛево",
+      "before": "Организация",
+      "seq": 2
+     }
+    ]
+   },
+   "out": "<Form xmlns=\"http://v8.1c.ru/8.3/xcf/logform\" xmlns:v8=\"http://v8.1c.ru/8.1/data/core\" version=\"2.17\">\n\t<AutoCommandBar name=\"ФормаКоманднаяПанель\" id=\"-1\" />\n\t<ChildItems>\n\t\t<UsualGroup name=\"ГруппаШапка\" id=\"1\">\n\t\t\t<Group>Horizontal</Group>\n\t\t\t<ChildItems>\n\t\t\t\t<UsualGroup name=\"ГруппаЛево\" id=\"2\">\n\t\t\t\t\t<ChildItems>\n\t\t\t\t\t\t<InputField name=\"Номер\" id=\"3\"><DataPath>Объект.Номер</DataPath></InputField>\n\t\t\t\t\t\t<InputField name=\"Организация\" id=\"4\"><DataPath>Объект.Организация</DataPath></InputField>\n\t\t\t\t\t<InputField name=\"Статус\" id=\"6\" />\n\t\t\t\t\t\t</ChildItems>\n\t\t\t\t</UsualGroup>\n\t\t\t\t<UsualGroup name=\"ГруппаПраво\" id=\"5\">\n\t\t\t\t\t<ChildItems>\n\t\t\t\t\t\t<UsualGroup name=\"ГруппаВалюта\" id=\"7\"><ChildItems><InputField name=\"Валюта\" id=\"8\" /></ChildItems></UsualGroup>\n\t\t\t\t\t</ChildItems>\n\t\t\t\t</UsualGroup>\n\t\t\t</ChildItems>\n\t\t</UsualGroup>\n\t\t<Pages name=\"ГруппаСтраницы\" id=\"9\">\n\t\t\t<ChildItems>\n\t\t\t\t<Page name=\"СтраницаОсновная\" id=\"10\"><ChildItems><InputField name=\"Комментарий\" id=\"11\" /></ChildItems></Page>\n\t\t\t</ChildItems>\n\t\t</Pages>\n\t\t<UsualGroup name=\"ГруппаПодвал\" id=\"12\" />\n\t\t<CommandBar name=\"ПанельТаблицы\" id=\"13\" />\n\t</ChildItems>\n\t<Attributes>\n\t\t<Attribute name=\"Объект\" id=\"1\"><Type><v8:Type>cfg:DocumentObject.Заказ</v8:Type></Type></Attribute>\n\t</Attributes>\n</Form>"
+  },
+  {
+   "name": "равный порядок",
+   "tree": {
+    "add": [
+     {
+      "name": "Поле1",
+      "kind": "field",
+      "parent": "ГруппаПодвал",
+      "before": null,
+      "seq": 1,
+      "props": {}
+     }
+    ],
+    "move": [
+     {
+      "name": "Номер",
+      "parent": "ГруппаПодвал",
+      "before": null,
+      "seq": 1
+     },
+     {
+      "name": "Поле1",
+      "parent": "ГруппаПодвал",
+      "before": null,
+      "seq": 1
+     }
+    ]
+   },
+   "out": "<Form xmlns=\"http://v8.1c.ru/8.3/xcf/logform\" xmlns:v8=\"http://v8.1c.ru/8.1/data/core\" version=\"2.17\">\n\t<AutoCommandBar name=\"ФормаКоманднаяПанель\" id=\"-1\" />\n\t<ChildItems>\n\t\t<UsualGroup name=\"ГруппаШапка\" id=\"1\">\n\t\t\t<Group>Horizontal</Group>\n\t\t\t<ChildItems>\n\t\t\t\t<UsualGroup name=\"ГруппаЛево\" id=\"2\">\n\t\t\t\t\t<ChildItems>\n\t\t\t\t\t\t<InputField name=\"Организация\" id=\"4\"><DataPath>Объект.Организация</DataPath></InputField>\n\t\t\t\t\t</ChildItems>\n\t\t\t\t</UsualGroup>\n\t\t\t\t<UsualGroup name=\"ГруппаПраво\" id=\"5\">\n\t\t\t\t\t<ChildItems>\n\t\t\t\t\t\t<InputField name=\"Статус\" id=\"6\" />\n\t\t\t\t\t\t<UsualGroup name=\"ГруппаВалюта\" id=\"7\"><ChildItems><InputField name=\"Валюта\" id=\"8\" /></ChildItems></UsualGroup>\n\t\t\t\t\t</ChildItems>\n\t\t\t\t</UsualGroup>\n\t\t\t</ChildItems>\n\t\t</UsualGroup>\n\t\t<Pages name=\"ГруппаСтраницы\" id=\"9\">\n\t\t\t<ChildItems>\n\t\t\t\t<Page name=\"СтраницаОсновная\" id=\"10\"><ChildItems><InputField name=\"Комментарий\" id=\"11\" /></ChildItems></Page>\n\t\t\t</ChildItems>\n\t\t</Pages>\n\t\t<UsualGroup name=\"ГруппаПодвал\" id=\"12\"><ChildItems><InputField name=\"Номер\" id=\"3\"><DataPath>Объект.Номер</DataPath></InputField>\n\t\t\t\t\t\t<InputField name=\"Поле1\" id=\"-1\" /></ChildItems></UsualGroup>\n\t\t<CommandBar name=\"ПанельТаблицы\" id=\"13\" />\n\t</ChildItems>\n\t<Attributes>\n\t\t<Attribute name=\"Объект\" id=\"1\"><Type><v8:Type>cfg:DocumentObject.Заказ</v8:Type></Type></Attribute>\n\t</Attributes>\n</Form>"
+  },
+  {
+   "name": "свойства и реквизиты",
+   "tree": {
+    "props": [
+     {
+      "name": "Номер",
+      "props": {
+       "положениезаголовка": "ПоложениеЗаголовкаЭлементаФормы.Нет"
+      }
+     },
+     {
+      "name": "НетТакого",
+      "props": {
+       "группировка": "Вертикальная"
+      }
+     }
+    ],
+    "attrs": [
+     {
+      "name": "НовыйРеквизит",
+      "types": [
+       "xs:string"
+      ],
+      "title": "Новый"
+     },
+     {
+      "name": "объект",
+      "types": [
+       "xs:boolean"
+      ]
+     },
+     {
+      "name": "Настройка",
+      "types": [],
+      "virtual": true
+     }
+    ]
+   },
+   "out": "<Form xmlns=\"http://v8.1c.ru/8.3/xcf/logform\" xmlns:v8=\"http://v8.1c.ru/8.1/data/core\" version=\"2.17\">\n\t<AutoCommandBar name=\"ФормаКоманднаяПанель\" id=\"-1\" />\n\t<ChildItems>\n\t\t<UsualGroup name=\"ГруппаШапка\" id=\"1\">\n\t\t\t<Group>Horizontal</Group>\n\t\t\t<ChildItems>\n\t\t\t\t<UsualGroup name=\"ГруппаЛево\" id=\"2\">\n\t\t\t\t\t<ChildItems>\n\t\t\t\t\t\t<InputField name=\"Номер\" id=\"3\"><DataPath>Объект.Номер</DataPath><TitleLocation>None</TitleLocation></InputField>\n\t\t\t\t\t\t<InputField name=\"Организация\" id=\"4\"><DataPath>Объект.Организация</DataPath></InputField>\n\t\t\t\t\t</ChildItems>\n\t\t\t\t</UsualGroup>\n\t\t\t\t<UsualGroup name=\"ГруппаПраво\" id=\"5\">\n\t\t\t\t\t<ChildItems>\n\t\t\t\t\t\t<InputField name=\"Статус\" id=\"6\" />\n\t\t\t\t\t\t<UsualGroup name=\"ГруппаВалюта\" id=\"7\"><ChildItems><InputField name=\"Валюта\" id=\"8\" /></ChildItems></UsualGroup>\n\t\t\t\t\t</ChildItems>\n\t\t\t\t</UsualGroup>\n\t\t\t</ChildItems>\n\t\t</UsualGroup>\n\t\t<Pages name=\"ГруппаСтраницы\" id=\"9\">\n\t\t\t<ChildItems>\n\t\t\t\t<Page name=\"СтраницаОсновная\" id=\"10\"><ChildItems><InputField name=\"Комментарий\" id=\"11\" /></ChildItems></Page>\n\t\t\t</ChildItems>\n\t\t</Pages>\n\t\t<UsualGroup name=\"ГруппаПодвал\" id=\"12\" />\n\t\t<CommandBar name=\"ПанельТаблицы\" id=\"13\" />\n\t</ChildItems>\n\t<Attributes>\n\t\t<Attribute name=\"Объект\" id=\"1\"><Type><v8:Type>cfg:DocumentObject.Заказ</v8:Type></Type></Attribute>\n\t<Attribute name=\"НовыйРеквизит\" id=\"-1\"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Новый</v8:content></v8:item></Title><Type><v8:Type>xs:string</v8:Type></Type></Attribute><Attribute name=\"Настройка\" id=\"-1\" virtual=\"true\"><Type /></Attribute></Attributes>\n</Form>"
+  }
+ ]
+}

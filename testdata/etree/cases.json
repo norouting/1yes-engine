@@ -1,0 +1,3413 @@
+{
+"parse": [
+{
+"name": "simple",
+"hex": "3c613e743c2f613e",
+"tree": [
+"a",
+[],
+"t",
+null,
+[]
+],
+"err": null
+},
+{
+"name": "decl",
+"hex": "3c3f786d6c2076657273696f6e3d22312e302220656e636f64696e673d225554462d38223f3e0d0a3c6120783d2231223e743c2f613e0d0a",
+"tree": [
+"a",
+[
+[
+"x",
+"1"
+]
+],
+"t",
+null,
+[]
+],
+"err": null
+},
+{
+"name": "cdata_end_in_text",
+"hex": "3c613e785d5d3e793c2f613e",
+"tree": null,
+"err": "not well-formed (invalid token): line 1, column 6"
+},
+{
+"name": "dashdash_comment",
+"hex": "3c613e3c212d2d2061202d2d2062202d2d3e3c2f613e",
+"tree": null,
+"err": "not well-formed (invalid token): line 1, column 12"
+},
+{
+"name": "comment_end_dash",
+"hex": "3c613e3c212d2d2078202d2d2d3e3c2f613e",
+"tree": null,
+"err": "not well-formed (invalid token): line 1, column 12"
+},
+{
+"name": "ws_before_decl",
+"hex": "203c3f786d6c2076657273696f6e3d27312e30273f3e3c612f3e",
+"tree": null,
+"err": "XML or text declaration not at start of entity: line 1, column 1"
+},
+{
+"name": "comment_before_decl",
+"hex": "3c212d2d782d2d3e3c3f786d6c2076657273696f6e3d27312e30273f3e3c612f3e",
+"tree": null,
+"err": "XML or text declaration not at start of entity: line 1, column 8"
+},
+{
+"name": "decl_no_version",
+"hex": "3c3f786d6c20656e636f64696e673d275554462d38273f3e3c612f3e",
+"tree": null,
+"err": "XML declaration not well-formed: line 1, column 6"
+},
+{
+"name": "decl_v11",
+"hex": "3c3f786d6c2076657273696f6e3d27312e31273f3e3c612f3e",
+"tree": [
+"a",
+[],
+null,
+null,
+[]
+],
+"err": null
+},
+{
+"name": "decl_version_x",
+"hex": "3c3f786d6c2076657273696f6e3d2278223f3e3c612f3e",
+"tree": [
+"a",
+[],
+null,
+null,
+[]
+],
+"err": null
+},
+{
+"name": "decl_no_ws",
+"hex": "3c3f786d6c2076657273696f6e3d27312e3027656e636f64696e673d275554462d38273f3e3c612f3e",
+"tree": null,
+"err": "XML declaration not well-formed: line 1, column 19"
+},
+{
+"name": "decl_end_ws",
+"hex": "3c3f786d6c2076657273696f6e3d27312e3027203f3e3c612f3e",
+"tree": [
+"a",
+[],
+null,
+null,
+[]
+],
+"err": null
+},
+{
+"name": "decl_upper_utf8",
+"hex": "3c3f786d6c2076657273696f6e3d22312e302220656e636f64696e673d225574662d38223f3e3c613ed0b93c2f613e",
+"tree": [
+"a",
+[],
+"й",
+null,
+[]
+],
+"err": null
+},
+{
+"name": "decl_latin1",
+"hex": "3c3f786d6c2076657273696f6e3d27312e302720656e636f64696e673d2749534f2d383835392d31273f3e3c613ed0b93c2f613e",
+"tree": [
+"a",
+[],
+"Ð¹",
+null,
+[]
+],
+"err": null
+},
+{
+"name": "decl_cp1251",
+"hex": "3c3f786d6c2076657273696f6e3d27312e302720656e636f64696e673d2777696e646f77732d31323531273f3e3c613ed0b93c2f613e",
+"tree": [
+"a",
+[],
+"Р№",
+null,
+[]
+],
+"err": null
+},
+{
+"name": "decl_utf16",
+"hex": "3c3f786d6c2076657273696f6e3d27312e302720656e636f64696e673d275554462d3136273f3e3c613ed0b93c2f613e",
+"tree": null,
+"err": "encoding specified in XML declaration is incorrect: line 1, column 30"
+},
+{
+"name": "decl_ascii",
+"hex": "3c3f786d6c2076657273696f6e3d22312e302220656e636f64696e673d2255532d4153434949223f3e3c613ed0b93c2f613e",
+"tree": null,
+"err": "not well-formed (invalid token): line 1, column 44"
+},
+{
+"name": "decl_ascii_ok",
+"hex": "3c3f786d6c2076657273696f6e3d22312e302220656e636f64696e673d2255532d4153434949223f3e3c613e783c2f613e",
+"tree": [
+"a",
+[],
+"x",
+null,
+[]
+],
+"err": null
+},
+{
+"name": "standalone",
+"hex": "3c3f786d6c2076657273696f6e3d27312e3027207374616e64616c6f6e653d27796573273f3e3c612f3e",
+"tree": [
+"a",
+[],
+null,
+null,
+[]
+],
+"err": null
+},
+{
+"name": "standalone_bad",
+"hex": "3c3f786d6c2076657273696f6e3d27312e3027207374616e64616c6f6e653d276d61796265273f3e3c612f3e",
+"tree": null,
+"err": "XML declaration not well-formed: line 1, column 32"
+},
+{
+"name": "multi_colon",
+"hex": "3c6120786d6c6e733a703d2775273e3c703a623a632f3e3c2f613e",
+"tree": null,
+"err": "not well-formed (invalid token): line 1, column 19"
+},
+{
+"name": "colon_start",
+"hex": "3c3a612f3e",
+"tree": null,
+"err": "not well-formed (invalid token): line 1, column 1"
+},
+{
+"name": "colon_end",
+"hex": "3c613a2f3e",
+"tree": null,
+"err": "not well-formed (invalid token): line 1, column 3"
+},
+{
+"name": "attr_multi_colon",
+"hex": "3c6120786d6c6e733a703d27752720703a783a793d2731272f3e",
+"tree": null,
+"err": "not well-formed (invalid token): line 1, column 18"
+},
+{
+"name": "unbound",
+"hex": "3c613e3c713a622f3e3c2f613e",
+"tree": null,
+"err": "unbound prefix: line 1, column 3"
+},
+{
+"name": "unbound_attr",
+"hex": "3c6120713a783d2731272f3e",
+"tree": null,
+"err": "unbound prefix: line 1, column 0"
+},
+{
+"name": "xmlns_prefix_elem",
+"hex": "3c786d6c6e733a612f3e",
+"tree": null,
+"err": "unbound prefix: line 1, column 0"
+},
+{
+"name": "dup_raw",
+"hex": "3c6120783d27312720783d2732272f3e",
+"tree": null,
+"err": "duplicate attribute: line 1, column 9"
+},
+{
+"name": "dup_attr_ns",
+"hex": "3c6120786d6c6e733a703d27752720786d6c6e733a713d27752720703a783d27312720713a783d2732272f3e",
+"tree": null,
+"err": "duplicate attribute: line 1, column 0"
+},
+{
+"name": "xmlns_dup",
+"hex": "3c6120786d6c6e733a703d27752720786d6c6e733a703d2776272f3e",
+"tree": null,
+"err": "duplicate attribute: line 1, column 15"
+},
+{
+"name": "attr_unprefixed_and_ns",
+"hex": "3c6120786d6c6e733a703d27752720783d27312720703a783d2732272f3e",
+"tree": [
+"a",
+[
+[
+"x",
+"1"
+],
+[
+"{u}x",
+"2"
+]
+],
+null,
+null,
+[]
+],
+"err": null
+},
+{
+"name": "attr_newline",
+"hex": "3c6120783d27310d0a3209330a34262331303b350d36272f3e",
+"tree": [
+"a",
+[
+[
+"x",
+"1 2 3 4\n5 6"
+]
+],
+null,
+null,
+[]
+],
+"err": null
+},
+{
+"name": "attr_charref_ws",
+"hex": "3c6120783d272623393b262331333b272f3e",
+"tree": [
+"a",
+[
+[
+"x",
+"\t\r"
+]
+],
+null,
+null,
+[]
+],
+"err": null
+},
+{
+"name": "attr_no_ws_between",
+"hex": "3c6120783d273127793d2732272f3e",
+"tree": null,
+"err": "not well-formed (invalid token): line 1, column 8"
+},
+{
+"name": "attr_no_quotes",
+"hex": "3c6120783d312f3e",
+"tree": null,
+"err": "not well-formed (invalid token): line 1, column 5"
+},
+{
+"name": "attr_ws_eq",
+"hex": "3c612078203d20273127202f3e",
+"tree": [
+"a",
+[
+[
+"x",
+"1"
+]
+],
+null,
+null,
+[]
+],
+"err": null
+},
+{
+"name": "lt_in_attr",
+"hex": "3c6120783d273c272f3e",
+"tree": null,
+"err": "not well-formed (invalid token): line 1, column 6"
+},
+{
+"name": "gt_in_attr",
+"hex": "3c6120783d273e272f3e",
+"tree": [
+"a",
+[
+[
+"x",
+">"
+]
+],
+null,
+null,
+[]
+],
+"err": null
+},
+{
+"name": "ent_in_attr",
+"hex": "3c6120783d27266c743b26616d703b262336353b26237834323b2671756f743b2661706f733b2667743b272f3e",
+"tree": [
+"a",
+[
+[
+"x",
+"<&AB\"'>"
+]
+],
+null,
+null,
+[]
+],
+"err": null
+},
+{
+"name": "cdata_in_attr",
+"hex": "3c6120783d273c215b43444154415b785d5d3e272f3e",
+"tree": null,
+"err": "not well-formed (invalid token): line 1, column 6"
+},
+{
+"name": "empty_attr",
+"hex": "3c6120783d27272f3e",
+"tree": [
+"a",
+[
+[
+"x",
+""
+]
+],
+null,
+null,
+[]
+],
+"err": null
+},
+{
+"name": "text_cr",
+"hex": "3c613e310d0a320d330a0d0a3c2f613e",
+"tree": [
+"a",
+[],
+"1\n2\n3\n\n",
+null,
+[]
+],
+"err": null
+},
+{
+"name": "cdata_cr",
+"hex": "3c613e3c215b43444154415b310d0a323c263e5d5d3e3c2f613e",
+"tree": [
+"a",
+[],
+"1\n2<&>",
+null,
+[]
+],
+"err": null
+},
+{
+"name": "empty_cdata",
+"hex": "3c613e3c215b43444154415b5d5d3e3c2f613e",
+"tree": [
+"a",
+[],
+null,
+null,
+[]
+],
+"err": null
+},
+{
+"name": "cdata_mixed",
+"hex": "3c613e783c215b43444154415b795d5d3e7a3c622f3e743c215b43444154415b755d5d3e3c2f613e",
+"tree": [
+"a",
+[],
+"xyz",
+null,
+[
+[
+"b",
+[],
+null,
+"tu",
+[]
+]
+]
+],
+"err": null
+},
+{
+"name": "junk_after",
+"hex": "3c612f3e78",
+"tree": null,
+"err": "junk after document element: line 1, column 4"
+},
+{
+"name": "ws_after",
+"hex": "3c612f3e200a",
+"tree": [
+"a",
+[],
+null,
+null,
+[]
+],
+"err": null
+},
+{
+"name": "comment_after",
+"hex": "3c612f3e3c212d2d782d2d3e3c3f7020783f3e20",
+"tree": [
+"a",
+[],
+null,
+null,
+[]
+],
+"err": null
+},
+{
+"name": "text_before",
+"hex": "783c612f3e",
+"tree": null,
+"err": "not well-formed (invalid token): line 1, column 1"
+},
+{
+"name": "two_roots",
+"hex": "3c612f3e3c622f3e",
+"tree": null,
+"err": "junk after document element: line 1, column 4"
+},
+{
+"name": "nul_ref",
+"hex": "3c613e2623303b3c2f613e",
+"tree": null,
+"err": "reference to invalid character number: line 1, column 3"
+},
+{
+"name": "fffe_ref",
+"hex": "3c613e262378464646453b3c2f613e",
+"tree": null,
+"err": "reference to invalid character number: line 1, column 3"
+},
+{
+"name": "charref_hex_upper",
+"hex": "3c613e26235834313b3c2f613e",
+"tree": null,
+"err": "not well-formed (invalid token): line 1, column 5"
+},
+{
+"name": "charref_big",
+"hex": "3c613e2623783131303030303b3c2f613e",
+"tree": null,
+"err": "reference to invalid character number: line 1, column 3"
+},
+{
+"name": "charref_surr",
+"hex": "3c613e262378443830303b3c2f613e",
+"tree": null,
+"err": "reference to invalid character number: line 1, column 3"
+},
+{
+"name": "charref_ctrl",
+"hex": "3c613e2623393b262378313b3c2f613e",
+"tree": null,
+"err": "reference to invalid character number: line 1, column 7"
+},
+{
+"name": "charref_ok",
+"hex": "3c613e2623313034393b2623783433393b26237831463630303b3c2f613e",
+"tree": [
+"a",
+[],
+"Йй😀",
+null,
+[]
+],
+"err": null
+},
+{
+"name": "ctrl_char",
+"hex": "3c613e013c2f613e",
+"tree": null,
+"err": "not well-formed (invalid token): line 1, column 3"
+},
+{
+"name": "undefined_ent",
+"hex": "3c613e266e6273703b3c2f613e",
+"tree": null,
+"err": "undefined entity: line 1, column 3"
+},
+{
+"name": "amp_bare",
+"hex": "3c613e263c2f613e",
+"tree": null,
+"err": "not well-formed (invalid token): line 1, column 4"
+},
+{
+"name": "amp_noname",
+"hex": "3c613e263b3c2f613e",
+"tree": null,
+"err": "not well-formed (invalid token): line 1, column 4"
+},
+{
+"name": "amp_unterminated",
+"hex": "3c613e26616d703c2f613e",
+"tree": null,
+"err": "not well-formed (invalid token): line 1, column 7"
+},
+{
+"name": "doctype_ent",
+"hex": "3c21444f43545950452061205b3c21454e544954592065202776273e5d3e3c613e26653b3c2f613e",
+"tree": [
+"a",
+[],
+"v",
+null,
+[]
+],
+"err": null
+},
+{
+"name": "doctype_simple",
+"hex": "3c21444f435459504520613e3c613e783c2f613e",
+"tree": [
+"a",
+[],
+"x",
+null,
+[]
+],
+"err": null
+},
+{
+"name": "doctype_after_root",
+"hex": "3c612f3e3c21444f435459504520613e",
+"tree": null,
+"err": "junk after document element: line 1, column 4"
+},
+{
+"name": "doctype_twice",
+"hex": "3c21444f435459504520613e3c21444f435459504520613e3c612f3e",
+"tree": null,
+"err": "syntax error: line 1, column 12"
+},
+{
+"name": "pi_xml_later",
+"hex": "3c613e3c3f786d6c2076657273696f6e3d27312e30273f3e3c2f613e",
+"tree": null,
+"err": "XML or text declaration not at start of entity: line 1, column 3"
+},
+{
+"name": "pi_target_xml_upper",
+"hex": "3c613e3c3f584d4c20783f3e3c2f613e",
+"tree": null,
+"err": "not well-formed (invalid token): line 1, column 8"
+},
+{
+"name": "pi_in_content",
+"hex": "3c613e783c3f7020646174613f3e793c2f613e",
+"tree": [
+"a",
+[],
+"xy",
+null,
+[]
+],
+"err": null
+},
+{
+"name": "pi_noname",
+"hex": "3c613e3c3f20783f3e3c2f613e",
+"tree": null,
+"err": "not well-formed (invalid token): line 1, column 5"
+},
+{
+"name": "pi_target_colon",
+"hex": "3c613e3c3f613a6220783f3e3c2f613e",
+"tree": null,
+"err": "not well-formed (invalid token): line 1, column 6"
+},
+{
+"name": "pi_target_xmlfoo",
+"hex": "3c613e3c3f786d6c2d7374796c65736865657420783f3e3c2f613e",
+"tree": [
+"a",
+[],
+null,
+null,
+[]
+],
+"err": null
+},
+{
+"name": "decl_then_ws_comment",
+"hex": "3c3f786d6c2076657273696f6e3d27312e30273f3e0a3c212d2d2063202d2d3e0a3c612f3e",
+"tree": [
+"a",
+[],
+null,
+null,
+[]
+],
+"err": null
+},
+{
+"name": "name_cyr",
+"hex": "3cd0b020d0b13d2731272f3e",
+"tree": [
+"а",
+[
+[
+"б",
+"1"
+]
+],
+null,
+null,
+[]
+],
+"err": null
+},
+{
+"name": "name_digit_start",
+"hex": "3c31612f3e",
+"tree": null,
+"err": "not well-formed (invalid token): line 1, column 1"
+},
+{
+"name": "name_dot_dash",
+"hex": "3c612e622d635f642f3e",
+"tree": [
+"a.b-c_d",
+[],
+null,
+null,
+[]
+],
+"err": null
+},
+{
+"name": "name_combining",
+"hex": "3c61cc812f3e",
+"tree": [
+"á",
+[],
+null,
+null,
+[]
+],
+"err": null
+},
+{
+"name": "name_start_combining",
+"hex": "3ccc81612f3e",
+"tree": null,
+"err": "not well-formed (invalid token): line 1, column 1"
+},
+{
+"name": "name_emoji",
+"hex": "3c61f09f98802f3e",
+"tree": null,
+"err": "not well-formed (invalid token): line 1, column 2"
+},
+{
+"name": "name_new_letter",
+"hex": "3ce0a1b02f3e",
+"tree": null,
+"err": "not well-formed (invalid token): line 1, column 1"
+},
+{
+"name": "xmlns_empty_prefix",
+"hex": "3c6120786d6c6e733a703d27272f3e",
+"tree": null,
+"err": "must not undeclare prefix: line 1, column 0"
+},
+{
+"name": "xmlns_default_undecl",
+"hex": "3c6120786d6c6e733d2775273e3c6220786d6c6e733d27273e3c632f3e3c2f623e3c642f3e3c2f613e",
+"tree": [
+"{u}a",
+[],
+null,
+null,
+[
+[
+"b",
+[],
+null,
+null,
+[
+[
+"c",
+[],
+null,
+null,
+[]
+]
+]
+],
+[
+"{u}d",
+[],
+null,
+null,
+[]
+]
+]
+],
+"err": null
+},
+{
+"name": "xml_lang",
+"hex": "3c6120786d6c3a6c616e673d277275272f3e",
+"tree": [
+"a",
+[
+[
+"{http://www.w3.org/XML/1998/namespace}lang",
+"ru"
+]
+],
+null,
+null,
+[]
+],
+"err": null
+},
+{
+"name": "xmlns_xml_rebind",
+"hex": "3c6120786d6c6e733a786d6c3d27687474703a2f2f6f74686572272f3e",
+"tree": null,
+"err": "reserved prefix (xml) must not be undeclared or bound to another namespace name: line 1, column 0"
+},
+{
+"name": "xmlns_xml_same",
+"hex": "3c6120786d6c6e733a786d6c3d27687474703a2f2f7777772e77332e6f72672f584d4c2f313939382f6e616d6573706163652720786d6c3a783d2731272f3e",
+"tree": [
+"a",
+[
+[
+"{http://www.w3.org/XML/1998/namespace}x",
+"1"
+]
+],
+null,
+null,
+[]
+],
+"err": null
+},
+{
+"name": "xmlns_xmlns",
+"hex": "3c6120786d6c6e733a786d6c6e733d2775272f3e",
+"tree": null,
+"err": "reserved prefix (xmlns) must not be declared or undeclared: line 1, column 0"
+},
+{
+"name": "bind_xml_uri",
+"hex": "3c6120786d6c6e733a703d27687474703a2f2f7777772e77332e6f72672f584d4c2f313939382f6e616d657370616365272f3e",
+"tree": null,
+"err": "prefix must not be bound to one of the reserved namespace names: line 1, column 0"
+},
+{
+"name": "default_xml_uri",
+"hex": "3c6120786d6c6e733d27687474703a2f2f7777772e77332e6f72672f584d4c2f313939382f6e616d657370616365272f3e",
+"tree": null,
+"err": "prefix must not be bound to one of the reserved namespace names: line 1, column 0"
+},
+{
+"name": "xmlns_ns_uri",
+"hex": "3c6120786d6c6e733a703d27687474703a2f2f7777772e77332e6f72672f323030302f786d6c6e732f272f3e",
+"tree": null,
+"err": "prefix must not be bound to one of the reserved namespace names: line 1, column 0"
+},
+{
+"name": "attr_xmlns_ns",
+"hex": "3c6120786d6c6e733d27752720783d2731272f3e",
+"tree": [
+"{u}a",
+[
+[
+"x",
+"1"
+]
+],
+null,
+null,
+[]
+],
+"err": null
+},
+{
+"name": "ns_scope",
+"hex": "3c703a6120786d6c6e733a703d2775273e3c703a6220786d6c6e733a703d2776272f3e3c703a632f3e3c2f703a613e",
+"tree": [
+"{u}a",
+[],
+null,
+null,
+[
+[
+"{v}b",
+[],
+null,
+null,
+[]
+],
+[
+"{u}c",
+[],
+null,
+null,
+[]
+]
+]
+],
+"err": null
+},
+{
+"name": "comment_text_concat",
+"hex": "3c613e783c212d2d632d2d3e793c3f7069207a3f3e773c2f613e",
+"tree": [
+"a",
+[],
+"xyw",
+null,
+[]
+],
+"err": null
+},
+{
+"name": "nested_text_tail",
+"hex": "3c613e743c623e753c2f623e763c632f3e773c2f613e",
+"tree": [
+"a",
+[],
+"t",
+null,
+[
+[
+"b",
+[],
+"u",
+"v",
+[]
+],
+[
+"c",
+[],
+null,
+"w",
+[]
+]
+]
+],
+"err": null
+},
+{
+"name": "end_ws",
+"hex": "3c613e3c2f61203e",
+"tree": [
+"a",
+[],
+null,
+null,
+[]
+],
+"err": null
+},
+{
+"name": "end_tag_mismatch",
+"hex": "3c613e3c2f623e",
+"tree": null,
+"err": "mismatched tag: line 1, column 5"
+},
+{
+"name": "end_tag_mismatch_ns",
+"hex": "3c703a6120786d6c6e733a703d2775273e3c2f713a613e",
+"tree": null,
+"err": "mismatched tag: line 1, column 19"
+},
+{
+"name": "end_tag_same_uri_diff_prefix",
+"hex": "3c703a6120786d6c6e733a703d27752720786d6c6e733a713d2775273e3c2f713a613e",
+"tree": null,
+"err": "mismatched tag: line 1, column 31"
+},
+{
+"name": "unclosed",
+"hex": "3c613e3c623e3c2f623e",
+"tree": null,
+"err": "no element found: line 1, column 10"
+},
+{
+"name": "lone_lt",
+"hex": "3c613e3c20623c2f613e",
+"tree": null,
+"err": "not well-formed (invalid token): line 1, column 4"
+},
+{
+"name": "gt_text",
+"hex": "3c613e5d5d3c2f613e",
+"tree": [
+"a",
+[],
+"]]",
+null,
+[]
+],
+"err": null
+},
+{
+"name": "gt_text2",
+"hex": "3c613e5d3e3c2f613e",
+"tree": [
+"a",
+[],
+"]>",
+null,
+[]
+],
+"err": null
+},
+{
+"name": "tab_in_text",
+"hex": "3c613e093c2f613e",
+"tree": [
+"a",
+[],
+"\t",
+null,
+[]
+],
+"err": null
+},
+{
+"name": "bom",
+"hex": "efbbbf3c612f3e",
+"tree": [
+"a",
+[],
+null,
+null,
+[]
+],
+"err": null
+},
+{
+"name": "bom_decl",
+"hex": "efbbbf3c3f786d6c2076657273696f6e3d27312e30273f3e3c612f3e",
+"tree": [
+"a",
+[],
+null,
+null,
+[]
+],
+"err": null
+},
+{
+"name": "u2028",
+"hex": "3c613ee280a8c285efbbbf3c2f613e",
+"tree": [
+"a",
+[],
+" ﻿",
+null,
+[]
+],
+"err": null
+},
+{
+"name": "uffff",
+"hex": "3c613eefbfbf3c2f613e",
+"tree": null,
+"err": "not well-formed (invalid token): line 1, column 3"
+},
+{
+"name": "empty",
+"hex": "",
+"tree": null,
+"err": "no element found: line 1, column 0"
+},
+{
+"name": "only_ws",
+"hex": "2020",
+"tree": null,
+"err": "no element found: line 1, column 2"
+},
+{
+"name": "bad_utf8",
+"hex": "3c613eff3c2f613e",
+"tree": null,
+"err": "not well-formed (invalid token): line 1, column 3"
+},
+{
+"name": "meta_like",
+"hex": "3c3f786d6c2076657273696f6e3d22312e302220656e636f64696e673d225554462d38223f3e0d0a3c4d657461446174614f626a65637420786d6c6e733d22687474703a2f2f76382e31632e72752f382e332f4d44436c61737365732220786d6c6e733a76383d22687474703a2f2f76382e31632e72752f382e312f646174612f636f72652220786d6c6e733a7873693d22687474703a2f2f7777772e77332e6f72672f323030312f584d4c536368656d612d696e7374616e6365222076657273696f6e3d22322e3137223e0d0a093c446f63756d656e7420757569643d2231223e0d0a09093c50726f706572746965733e0d0a0909093c4e616d653ed097d0b0d0bad0b0d0b73c2f4e616d653e0d0a0909093c53796e6f6e796d3e0d0a090909093c76383a6974656d3e0d0a09090909093c76383a6c616e673e72753c2f76383a6c616e673e0d0a09090909093c76383a636f6e74656e743ed097d0b0d0bad0b0d0b72026616d703b20c2abd0bad0bbd0b8d0b5d0bdd182d0b0c2bb0d0ad0b2d182d0bed180d0b0d18f3c2f76383a636f6e74656e743e0d0a090909093c2f76383a6974656d3e0d0a0909093c2f53796e6f6e796d3e0d0a0909093c46696c6c56616c7565207873693a747970653d2278733a626f6f6c65616e223e747275653c2f46696c6c56616c75653e0d0a0909093c46696c6c56616c7565207873693a6e696c3d2274727565222f3e0d0a09093c2f50726f706572746965733e0d0a093c2f446f63756d656e743e0d0a3c2f4d657461446174614f626a6563743e",
+"tree": [
+"{http://v8.1c.ru/8.3/MDClasses}MetaDataObject",
+[
+[
+"version",
+"2.17"
+]
+],
+"\n\t",
+null,
+[
+[
+"{http://v8.1c.ru/8.3/MDClasses}Document",
+[
+[
+"uuid",
+"1"
+]
+],
+"\n\t\t",
+"\n",
+[
+[
+"{http://v8.1c.ru/8.3/MDClasses}Properties",
+[],
+"\n\t\t\t",
+"\n\t",
+[
+[
+"{http://v8.1c.ru/8.3/MDClasses}Name",
+[],
+"Заказ",
+"\n\t\t\t",
+[]
+],
+[
+"{http://v8.1c.ru/8.3/MDClasses}Synonym",
+[],
+"\n\t\t\t\t",
+"\n\t\t\t",
+[
+[
+"{http://v8.1c.ru/8.1/data/core}item",
+[],
+"\n\t\t\t\t\t",
+"\n\t\t\t",
+[
+[
+"{http://v8.1c.ru/8.1/data/core}lang",
+[],
+"ru",
+"\n\t\t\t\t\t",
+[]
+],
+[
+"{http://v8.1c.ru/8.1/data/core}content",
+[],
+"Заказ & «клиента»\nвторая",
+"\n\t\t\t\t",
+[]
+]
+]
+]
+]
+],
+[
+"{http://v8.1c.ru/8.3/MDClasses}FillValue",
+[
+[
+"{http://www.w3.org/2001/XMLSchema-instance}type",
+"xs:boolean"
+]
+],
+"true",
+"\n\t\t\t",
+[]
+],
+[
+"{http://v8.1c.ru/8.3/MDClasses}FillValue",
+[
+[
+"{http://www.w3.org/2001/XMLSchema-instance}nil",
+"true"
+]
+],
+null,
+"\n\t\t",
+[]
+]
+]
+]
+]
+]
+]
+],
+"err": null
+}
+],
+"xmls": [
+"3c7220786d6c6e733a783d27582720786d6c6e733a793d2759273e3c613e313c2f613e3c783a613e323c2f783a613e3c623e3c613e333c2f613e3c783a612f3e3c633e3c783a613e343c2f783a613e3c2f633e3c2f623e3c793a613e353c2f793a613e3c612f3e7461696c3c2f723e",
+"3c3f786d6c2076657273696f6e3d22312e302220656e636f64696e673d225554462d38223f3e0d0a3c4d657461446174614f626a65637420786d6c6e733d22687474703a2f2f76382e31632e72752f382e332f4d44436c61737365732220786d6c6e733a76383d22687474703a2f2f76382e31632e72752f382e312f646174612f636f72652220786d6c6e733a7873693d22687474703a2f2f7777772e77332e6f72672f323030312f584d4c536368656d612d696e7374616e6365222076657273696f6e3d22322e3137223e0d0a093c446f63756d656e7420757569643d2231223e0d0a09093c50726f706572746965733e0d0a0909093c4e616d653ed097d0b0d0bad0b0d0b73c2f4e616d653e0d0a0909093c53796e6f6e796d3e0d0a090909093c76383a6974656d3e0d0a09090909093c76383a6c616e673e72753c2f76383a6c616e673e0d0a09090909093c76383a636f6e74656e743ed097d0b0d0bad0b0d0b72026616d703b20c2abd0bad0bbd0b8d0b5d0bdd182d0b0c2bb0d0ad0b2d182d0bed180d0b0d18f3c2f76383a636f6e74656e743e0d0a090909093c2f76383a6974656d3e0d0a0909093c2f53796e6f6e796d3e0d0a0909093c46696c6c56616c7565207873693a747970653d2278733a626f6f6c65616e223e747275653c2f46696c6c56616c75653e0d0a0909093c46696c6c56616c7565207873693a6e696c3d2274727565222f3e0d0a09093c2f50726f706572746965733e0d0a093c2f446f63756d656e743e0d0a3c2f4d657461446174614f626a6563743e"
+],
+"find": [
+{
+"xml": 0,
+"at": 0,
+"path": "a",
+"find": 1,
+"findall": [
+1,
+9
+],
+"findtext": "1"
+},
+{
+"xml": 0,
+"at": 0,
+"path": "{X}a",
+"find": 2,
+"findall": [
+2
+],
+"findtext": "2"
+},
+{
+"xml": 0,
+"at": 0,
+"path": "{*}a",
+"find": 1,
+"findall": [
+1,
+2,
+8,
+9
+],
+"findtext": "1"
+},
+{
+"xml": 0,
+"at": 0,
+"path": "{}a",
+"find": 1,
+"findall": [
+1,
+9
+],
+"findtext": "1"
+},
+{
+"xml": 0,
+"at": 0,
+"path": "{}*",
+"find": 1,
+"findall": [
+1,
+3,
+9
+],
+"findtext": "1"
+},
+{
+"xml": 0,
+"at": 0,
+"path": "{X}*",
+"find": 2,
+"findall": [
+2
+],
+"findtext": "2"
+},
+{
+"xml": 0,
+"at": 0,
+"path": "{*}*",
+"find": 1,
+"findall": [
+1,
+2,
+3,
+8,
+9
+],
+"findtext": "1"
+},
+{
+"xml": 0,
+"at": 0,
+"path": "*",
+"find": 1,
+"findall": [
+1,
+2,
+3,
+8,
+9
+],
+"findtext": "1"
+},
+{
+"xml": 0,
+"at": 0,
+"path": ".",
+"find": 0,
+"findall": [
+0
+],
+"findtext": ""
+},
+{
+"xml": 0,
+"at": 0,
+"path": "./a",
+"find": 1,
+"findall": [
+1,
+9
+],
+"findtext": "1"
+},
+{
+"xml": 0,
+"at": 0,
+"path": "b/a",
+"find": 4,
+"findall": [
+4
+],
+"findtext": "3"
+},
+{
+"xml": 0,
+"at": 0,
+"path": "b/*",
+"find": 4,
+"findall": [
+4,
+5,
+6
+],
+"findtext": "3"
+},
+{
+"xml": 0,
+"at": 0,
+"path": "*/a",
+"find": 4,
+"findall": [
+4
+],
+"findtext": "3"
+},
+{
+"xml": 0,
+"at": 0,
+"path": "*/{*}a",
+"find": 4,
+"findall": [
+4,
+5
+],
+"findtext": "3"
+},
+{
+"xml": 0,
+"at": 0,
+"path": ".//a",
+"find": 1,
+"findall": [
+1,
+4,
+9
+],
+"findtext": "1"
+},
+{
+"xml": 0,
+"at": 0,
+"path": ".//{X}a",
+"find": 2,
+"findall": [
+2,
+5,
+7
+],
+"findtext": "2"
+},
+{
+"xml": 0,
+"at": 0,
+"path": ".//{*}a",
+"find": 1,
+"findall": [
+1,
+2,
+4,
+5,
+7,
+8,
+9
+],
+"findtext": "1"
+},
+{
+"xml": 0,
+"at": 0,
+"path": ".//*",
+"find": 1,
+"findall": [
+1,
+2,
+3,
+4,
+5,
+6,
+7,
+8,
+9
+],
+"findtext": "1"
+},
+{
+"xml": 0,
+"at": 0,
+"path": "b//{X}a",
+"find": 5,
+"findall": [
+5,
+7
+],
+"findtext": ""
+},
+{
+"xml": 0,
+"at": 0,
+"path": "b/c/..",
+"find": 3,
+"findall": [
+3
+],
+"findtext": ""
+},
+{
+"xml": 0,
+"at": 0,
+"path": "b/..",
+"find": 0,
+"findall": [
+0
+],
+"findtext": ""
+},
+{
+"xml": 0,
+"at": 0,
+"path": "..",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 0,
+"path": "b/c/../a",
+"find": 4,
+"findall": [
+4
+],
+"findtext": "3"
+},
+{
+"xml": 0,
+"at": 0,
+"path": "{*}b/{*}c/{*}a",
+"find": 7,
+"findall": [
+7
+],
+"findtext": "4"
+},
+{
+"xml": 0,
+"at": 0,
+"path": "a/",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 0,
+"path": "b/",
+"find": 4,
+"findall": [
+4,
+5,
+6
+],
+"findtext": "3"
+},
+{
+"xml": 0,
+"at": 0,
+"path": "nothing",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 0,
+"path": "{*}nothing/x",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 0,
+"path": "./b/./c",
+"find": 6,
+"findall": [
+6
+],
+"findtext": ""
+},
+{
+"xml": 0,
+"at": 0,
+"path": ".//{http://v8.1c.ru/8.1/data/core}content",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 0,
+"path": "{*}Document/{*}Properties/{*}Name",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 0,
+"path": "{*}Properties/{*}FillValue",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 1,
+"path": "a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 1,
+"path": "{X}a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 1,
+"path": "{*}a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 1,
+"path": "{}a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 1,
+"path": "{}*",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 1,
+"path": "{X}*",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 1,
+"path": "{*}*",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 1,
+"path": "*",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 1,
+"path": ".",
+"find": 1,
+"findall": [
+1
+],
+"findtext": "1"
+},
+{
+"xml": 0,
+"at": 1,
+"path": "./a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 1,
+"path": "b/a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 1,
+"path": "b/*",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 1,
+"path": "*/a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 1,
+"path": "*/{*}a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 1,
+"path": ".//a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 1,
+"path": ".//{X}a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 1,
+"path": ".//{*}a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 1,
+"path": ".//*",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 1,
+"path": "b//{X}a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 1,
+"path": "b/c/..",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 1,
+"path": "b/..",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 1,
+"path": "..",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 1,
+"path": "b/c/../a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 1,
+"path": "{*}b/{*}c/{*}a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 1,
+"path": "a/",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 1,
+"path": "b/",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 1,
+"path": "nothing",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 1,
+"path": "{*}nothing/x",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 1,
+"path": "./b/./c",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 1,
+"path": ".//{http://v8.1c.ru/8.1/data/core}content",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 1,
+"path": "{*}Document/{*}Properties/{*}Name",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 1,
+"path": "{*}Properties/{*}FillValue",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 2,
+"path": "a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 2,
+"path": "{X}a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 2,
+"path": "{*}a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 2,
+"path": "{}a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 2,
+"path": "{}*",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 2,
+"path": "{X}*",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 2,
+"path": "{*}*",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 2,
+"path": "*",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 2,
+"path": ".",
+"find": 2,
+"findall": [
+2
+],
+"findtext": "2"
+},
+{
+"xml": 0,
+"at": 2,
+"path": "./a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 2,
+"path": "b/a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 2,
+"path": "b/*",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 2,
+"path": "*/a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 2,
+"path": "*/{*}a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 2,
+"path": ".//a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 2,
+"path": ".//{X}a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 2,
+"path": ".//{*}a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 2,
+"path": ".//*",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 2,
+"path": "b//{X}a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 2,
+"path": "b/c/..",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 2,
+"path": "b/..",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 2,
+"path": "..",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 2,
+"path": "b/c/../a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 2,
+"path": "{*}b/{*}c/{*}a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 2,
+"path": "a/",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 2,
+"path": "b/",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 2,
+"path": "nothing",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 2,
+"path": "{*}nothing/x",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 2,
+"path": "./b/./c",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 2,
+"path": ".//{http://v8.1c.ru/8.1/data/core}content",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 2,
+"path": "{*}Document/{*}Properties/{*}Name",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 2,
+"path": "{*}Properties/{*}FillValue",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 3,
+"path": "a",
+"find": 4,
+"findall": [
+4
+],
+"findtext": "3"
+},
+{
+"xml": 0,
+"at": 3,
+"path": "{X}a",
+"find": 5,
+"findall": [
+5
+],
+"findtext": ""
+},
+{
+"xml": 0,
+"at": 3,
+"path": "{*}a",
+"find": 4,
+"findall": [
+4,
+5
+],
+"findtext": "3"
+},
+{
+"xml": 0,
+"at": 3,
+"path": "{}a",
+"find": 4,
+"findall": [
+4
+],
+"findtext": "3"
+},
+{
+"xml": 0,
+"at": 3,
+"path": "{}*",
+"find": 4,
+"findall": [
+4,
+6
+],
+"findtext": "3"
+},
+{
+"xml": 0,
+"at": 3,
+"path": "{X}*",
+"find": 5,
+"findall": [
+5
+],
+"findtext": ""
+},
+{
+"xml": 0,
+"at": 3,
+"path": "{*}*",
+"find": 4,
+"findall": [
+4,
+5,
+6
+],
+"findtext": "3"
+},
+{
+"xml": 0,
+"at": 3,
+"path": "*",
+"find": 4,
+"findall": [
+4,
+5,
+6
+],
+"findtext": "3"
+},
+{
+"xml": 0,
+"at": 3,
+"path": ".",
+"find": 3,
+"findall": [
+3
+],
+"findtext": ""
+},
+{
+"xml": 0,
+"at": 3,
+"path": "./a",
+"find": 4,
+"findall": [
+4
+],
+"findtext": "3"
+},
+{
+"xml": 0,
+"at": 3,
+"path": "b/a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 3,
+"path": "b/*",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 3,
+"path": "*/a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 3,
+"path": "*/{*}a",
+"find": 7,
+"findall": [
+7
+],
+"findtext": "4"
+},
+{
+"xml": 0,
+"at": 3,
+"path": ".//a",
+"find": 4,
+"findall": [
+4
+],
+"findtext": "3"
+},
+{
+"xml": 0,
+"at": 3,
+"path": ".//{X}a",
+"find": 5,
+"findall": [
+5,
+7
+],
+"findtext": ""
+},
+{
+"xml": 0,
+"at": 3,
+"path": ".//{*}a",
+"find": 4,
+"findall": [
+4,
+5,
+7
+],
+"findtext": "3"
+},
+{
+"xml": 0,
+"at": 3,
+"path": ".//*",
+"find": 4,
+"findall": [
+4,
+5,
+6,
+7
+],
+"findtext": "3"
+},
+{
+"xml": 0,
+"at": 3,
+"path": "b//{X}a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 3,
+"path": "b/c/..",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 3,
+"path": "b/..",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 3,
+"path": "..",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 3,
+"path": "b/c/../a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 3,
+"path": "{*}b/{*}c/{*}a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 3,
+"path": "a/",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 3,
+"path": "b/",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 3,
+"path": "nothing",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 3,
+"path": "{*}nothing/x",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 3,
+"path": "./b/./c",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 3,
+"path": ".//{http://v8.1c.ru/8.1/data/core}content",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 3,
+"path": "{*}Document/{*}Properties/{*}Name",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 0,
+"at": 3,
+"path": "{*}Properties/{*}FillValue",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 0,
+"path": "a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 0,
+"path": "{X}a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 0,
+"path": "{*}a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 0,
+"path": "{}a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 0,
+"path": "{}*",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 0,
+"path": "{X}*",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 0,
+"path": "{*}*",
+"find": 1,
+"findall": [
+1
+],
+"findtext": "\n\t\t"
+},
+{
+"xml": 1,
+"at": 0,
+"path": "*",
+"find": 1,
+"findall": [
+1
+],
+"findtext": "\n\t\t"
+},
+{
+"xml": 1,
+"at": 0,
+"path": ".",
+"find": 0,
+"findall": [
+0
+],
+"findtext": "\n\t"
+},
+{
+"xml": 1,
+"at": 0,
+"path": "./a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 0,
+"path": "b/a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 0,
+"path": "b/*",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 0,
+"path": "*/a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 0,
+"path": "*/{*}a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 0,
+"path": ".//a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 0,
+"path": ".//{X}a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 0,
+"path": ".//{*}a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 0,
+"path": ".//*",
+"find": 1,
+"findall": [
+1,
+2,
+3,
+4,
+5,
+6,
+7,
+8,
+9
+],
+"findtext": "\n\t\t"
+},
+{
+"xml": 1,
+"at": 0,
+"path": "b//{X}a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 0,
+"path": "b/c/..",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 0,
+"path": "b/..",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 0,
+"path": "..",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 0,
+"path": "b/c/../a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 0,
+"path": "{*}b/{*}c/{*}a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 0,
+"path": "a/",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 0,
+"path": "b/",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 0,
+"path": "nothing",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 0,
+"path": "{*}nothing/x",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 0,
+"path": "./b/./c",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 0,
+"path": ".//{http://v8.1c.ru/8.1/data/core}content",
+"find": 7,
+"findall": [
+7
+],
+"findtext": "Заказ & «клиента»\nвторая"
+},
+{
+"xml": 1,
+"at": 0,
+"path": "{*}Document/{*}Properties/{*}Name",
+"find": 3,
+"findall": [
+3
+],
+"findtext": "Заказ"
+},
+{
+"xml": 1,
+"at": 0,
+"path": "{*}Properties/{*}FillValue",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 1,
+"path": "a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 1,
+"path": "{X}a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 1,
+"path": "{*}a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 1,
+"path": "{}a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 1,
+"path": "{}*",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 1,
+"path": "{X}*",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 1,
+"path": "{*}*",
+"find": 2,
+"findall": [
+2
+],
+"findtext": "\n\t\t\t"
+},
+{
+"xml": 1,
+"at": 1,
+"path": "*",
+"find": 2,
+"findall": [
+2
+],
+"findtext": "\n\t\t\t"
+},
+{
+"xml": 1,
+"at": 1,
+"path": ".",
+"find": 1,
+"findall": [
+1
+],
+"findtext": "\n\t\t"
+},
+{
+"xml": 1,
+"at": 1,
+"path": "./a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 1,
+"path": "b/a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 1,
+"path": "b/*",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 1,
+"path": "*/a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 1,
+"path": "*/{*}a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 1,
+"path": ".//a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 1,
+"path": ".//{X}a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 1,
+"path": ".//{*}a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 1,
+"path": ".//*",
+"find": 2,
+"findall": [
+2,
+3,
+4,
+5,
+6,
+7,
+8,
+9
+],
+"findtext": "\n\t\t\t"
+},
+{
+"xml": 1,
+"at": 1,
+"path": "b//{X}a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 1,
+"path": "b/c/..",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 1,
+"path": "b/..",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 1,
+"path": "..",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 1,
+"path": "b/c/../a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 1,
+"path": "{*}b/{*}c/{*}a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 1,
+"path": "a/",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 1,
+"path": "b/",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 1,
+"path": "nothing",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 1,
+"path": "{*}nothing/x",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 1,
+"path": "./b/./c",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 1,
+"path": ".//{http://v8.1c.ru/8.1/data/core}content",
+"find": 7,
+"findall": [
+7
+],
+"findtext": "Заказ & «клиента»\nвторая"
+},
+{
+"xml": 1,
+"at": 1,
+"path": "{*}Document/{*}Properties/{*}Name",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 1,
+"path": "{*}Properties/{*}FillValue",
+"find": 8,
+"findall": [
+8,
+9
+],
+"findtext": "true"
+},
+{
+"xml": 1,
+"at": 2,
+"path": "a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 2,
+"path": "{X}a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 2,
+"path": "{*}a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 2,
+"path": "{}a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 2,
+"path": "{}*",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 2,
+"path": "{X}*",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 2,
+"path": "{*}*",
+"find": 3,
+"findall": [
+3,
+4,
+8,
+9
+],
+"findtext": "Заказ"
+},
+{
+"xml": 1,
+"at": 2,
+"path": "*",
+"find": 3,
+"findall": [
+3,
+4,
+8,
+9
+],
+"findtext": "Заказ"
+},
+{
+"xml": 1,
+"at": 2,
+"path": ".",
+"find": 2,
+"findall": [
+2
+],
+"findtext": "\n\t\t\t"
+},
+{
+"xml": 1,
+"at": 2,
+"path": "./a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 2,
+"path": "b/a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 2,
+"path": "b/*",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 2,
+"path": "*/a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 2,
+"path": "*/{*}a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 2,
+"path": ".//a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 2,
+"path": ".//{X}a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 2,
+"path": ".//{*}a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 2,
+"path": ".//*",
+"find": 3,
+"findall": [
+3,
+4,
+5,
+6,
+7,
+8,
+9
+],
+"findtext": "Заказ"
+},
+{
+"xml": 1,
+"at": 2,
+"path": "b//{X}a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 2,
+"path": "b/c/..",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 2,
+"path": "b/..",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 2,
+"path": "..",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 2,
+"path": "b/c/../a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 2,
+"path": "{*}b/{*}c/{*}a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 2,
+"path": "a/",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 2,
+"path": "b/",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 2,
+"path": "nothing",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 2,
+"path": "{*}nothing/x",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 2,
+"path": "./b/./c",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 2,
+"path": ".//{http://v8.1c.ru/8.1/data/core}content",
+"find": 7,
+"findall": [
+7
+],
+"findtext": "Заказ & «клиента»\nвторая"
+},
+{
+"xml": 1,
+"at": 2,
+"path": "{*}Document/{*}Properties/{*}Name",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 2,
+"path": "{*}Properties/{*}FillValue",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 3,
+"path": "a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 3,
+"path": "{X}a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 3,
+"path": "{*}a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 3,
+"path": "{}a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 3,
+"path": "{}*",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 3,
+"path": "{X}*",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 3,
+"path": "{*}*",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 3,
+"path": "*",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 3,
+"path": ".",
+"find": 3,
+"findall": [
+3
+],
+"findtext": "Заказ"
+},
+{
+"xml": 1,
+"at": 3,
+"path": "./a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 3,
+"path": "b/a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 3,
+"path": "b/*",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 3,
+"path": "*/a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 3,
+"path": "*/{*}a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 3,
+"path": ".//a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 3,
+"path": ".//{X}a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 3,
+"path": ".//{*}a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 3,
+"path": ".//*",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 3,
+"path": "b//{X}a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 3,
+"path": "b/c/..",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 3,
+"path": "b/..",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 3,
+"path": "..",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 3,
+"path": "b/c/../a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 3,
+"path": "{*}b/{*}c/{*}a",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 3,
+"path": "a/",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 3,
+"path": "b/",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 3,
+"path": "nothing",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 3,
+"path": "{*}nothing/x",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 3,
+"path": "./b/./c",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 3,
+"path": ".//{http://v8.1c.ru/8.1/data/core}content",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 3,
+"path": "{*}Document/{*}Properties/{*}Name",
+"find": null,
+"findall": [],
+"findtext": null
+},
+{
+"xml": 1,
+"at": 3,
+"path": "{*}Properties/{*}FillValue",
+"find": null,
+"findall": [],
+"findtext": null
+}
+]
+}

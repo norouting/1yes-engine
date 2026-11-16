@@ -1,0 +1,2157 @@
+[
+{
+"name": "Схема",
+"text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<DataCompositionSchema xmlns=\"http://v8.1c.ru/8.1/data-composition-system/schema\" xmlns:dcscom=\"http://v8.1c.ru/8.1/data-composition-system/common\" xmlns:dcscor=\"http://v8.1c.ru/8.1/data-composition-system/core\" xmlns:dcsset=\"http://v8.1c.ru/8.1/data-composition-system/settings\" xmlns:v8=\"http://v8.1c.ru/8.1/data/core\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n<dataSource><name>ИсточникДанных1</name><dataSourceType>Local</dataSourceType></dataSource>\n<dataSet xsi:type=\"DataSetQuery\"><name>Основной</name>\n <field xsi:type=\"DataSetFieldField\"><dataPath>Валюта</dataPath><field>Валюта</field>\n  <title xsi:type=\"v8:LocalStringType\"><v8:item><v8:lang>en</v8:lang><v8:content>Currency</v8:content></v8:item>\n  <v8:item><v8:lang>ru</v8:lang><v8:content>Валюта док.</v8:content></v8:item></title>\n  <appearance><dcscor:item xsi:type=\"dcsset:SettingsParameterValue\"><dcscor:parameter>Формат</dcscor:parameter>\n  <dcscor:value xsi:type=\"xs:string\">ЧДЦ=2</dcscor:value></dcscor:item>\n  <dcscor:item><dcscor:use>false</dcscor:use><dcscor:parameter>Ширина</dcscor:parameter><dcscor:value>5</dcscor:value>\n  </dcscor:item></appearance></field>\n <field xsi:type=\"DataSetFieldField\"><dataPath>Сумма</dataPath><field>Сумма</field>\n  <valueType><v8:Type>xs:decimal</v8:Type></valueType></field>\n <field xsi:type=\"DataSetFieldField\"><dataPath>Флаг</dataPath><field>Ф</field></field>\n <field xsi:type=\"DataSetFieldFolder\"><dataPath>Папка</dataPath></field>\n <dataSource>ИсточникДанных1</dataSource>\n <query>ВЫБРАТЬ К.ВалютаУпр КАК Валюта, 1 КАК Сумма, ИСТИНА КАК Ф ИЗ Константы КАК К {ГДЕ К.ВалютаУпр КАК Вал}</query>\n</dataSet>\n<dataSet xsi:type=\"DataSetUnion\"><name>Объединение</name>\n <field xsi:type=\"DataSetFieldField\"><dataPath>Х</dataPath><field>Х</field></field>\n <item xsi:type=\"DataSetQuery\"><name>Ч1</name><field xsi:type=\"DataSetFieldField\"><dataPath>Х</dataPath><field>Х</field>\n  <valueType><v8:Type>xs:string</v8:Type></valueType></field><query>ВЫБРАТЬ \"а\" КАК Х</query></item>\n <item xsi:type=\"DataSetObject\"><name>Ч2</name><field xsi:type=\"DataSetFieldField\"><dataPath>Х</dataPath><field>Х</field>\n  <valueType><v8:Type>d5p1:CatalogRef.Валюты</v8:Type></valueType></field><objectName>Таб</objectName></item>\n</dataSet>\n<dataSetLink><sourceDataSet>Основной</sourceDataSet><destinationDataSet>Объединение</destinationDataSet>\n <sourceExpression>Валюта</sourceExpression><destinationExpression>Х</destinationExpression>\n <parameter>П</parameter><parameterListAllowed>false</parameterListAllowed>\n <startExpression>&amp;Начало</startExpression><linkConditionExpression>Сумма &gt; 0</linkConditionExpression>\n</dataSetLink>\n<calculatedField><dataPath>Расчет</dataPath><expression>ВЫБОР КОГДА Сумма &gt; 0 ТОГДА Сумма ИНАЧЕ 0 КОНЕЦ</expression>\n <title xsi:type=\"xs:string\">Расчёт</title><valueType><v8:Type>xs:decimal</v8:Type></valueType></calculatedField>\n<calculatedField><dataPath>Сумма</dataPath><expression>СУММА(Сумма)</expression></calculatedField>\n<totalField><dataPath>Сумма</dataPath><expression>Сумма(Сумма)</expression></totalField>\n<totalField><dataPath>Пусто</dataPath></totalField>\n<parameter><name>Период</name><title xsi:type=\"xs:string\">Период отчёта</title>\n <valueType><v8:Type>v8:StandardPeriod</v8:Type></valueType><value xsi:type=\"v8:StandardPeriod\">\n <v8:variant xsi:type=\"v8:StandardPeriodVariant\">ThisMonth</v8:variant></value><useRestriction>false</useRestriction>\n <use>Always</use></parameter>\n<parameter><name>Валюта</name><valueType><v8:Type>cfg:CatalogRef.Валюты</v8:Type></valueType>\n <value xsi:nil=\"true\"/><useRestriction>true</useRestriction><valueListAllowed>true</valueListAllowed>\n <availableValue><value xsi:type=\"xs:string\">RUB</value><presentation xsi:type=\"xs:string\">Рубль</presentation>\n </availableValue><availableValue><value>USD</value></availableValue></parameter>\n<parameter><name>П</name></parameter>\n<settingsVariant><dcsset:name>Основной</dcsset:name>\n <dcsset:presentation xsi:type=\"v8:LocalStringType\"><v8:item><v8:lang>ru</v8:lang><v8:content>Основной вариант</v8:content>\n </v8:item></dcsset:presentation>\n <dcsset:settings>\n  <dcsset:selection><dcsset:item xsi:type=\"dcsset:SelectedItemField\"><dcsset:field>Валюта</dcsset:field></dcsset:item>\n   <dcsset:item xsi:type=\"dcsset:SelectedItemAuto\"/><dcsset:item xsi:type=\"dcsset:SelectedItemFolder\">\n   <dcsset:item xsi:type=\"dcsset:SelectedItemField\"><dcsset:field>Сумма</dcsset:field></dcsset:item>\n   <dcsset:item xsi:type=\"dcsset:SelectedItemAuto\"/></dcsset:item>\n   <dcsset:item xsi:type=\"dcsset:SelectedItemField\"><dcsset:use>false</dcsset:use><dcsset:field>Х</dcsset:field>\n   </dcsset:item><dcsset:userSettingID>sel-1</dcsset:userSettingID>\n   <dcsset:viewMode>Normal</dcsset:viewMode></dcsset:selection>\n  <dcsset:filter>\n   <dcsset:item xsi:type=\"dcsset:FilterItemComparison\"><dcsset:left xsi:type=\"dcscor:Field\">Валюта</dcsset:left>\n    <dcsset:comparisonType>InList</dcsset:comparisonType><dcsset:right xsi:type=\"dcscor:Field\">Х</dcsset:right>\n    <dcsset:userSettingID>f-1</dcsset:userSettingID><dcsset:viewMode>QuickAccess</dcsset:viewMode></dcsset:item>\n   <dcsset:item xsi:type=\"dcsset:FilterItemGroup\"><dcsset:groupType>OrGroup</dcsset:groupType>\n    <dcsset:item xsi:type=\"dcsset:FilterItemComparison\"><dcsset:use>false</dcsset:use>\n     <dcsset:left xsi:type=\"dcscor:Field\">Сумма.Ссылка</dcsset:left><dcsset:userSettingID>f-2</dcsset:userSettingID>\n     <dcsset:presentation xsi:type=\"xs:string\">Сумма больше</dcsset:presentation></dcsset:item>\n    <dcsset:userSettingID>g-1</dcsset:userSettingID><dcsset:application>Hierarchy</dcsset:application></dcsset:item>\n   <dcsset:userSettingID>flt</dcsset:userSettingID></dcsset:filter>\n  <dcsset:order><dcsset:item xsi:type=\"dcsset:OrderItemField\"><dcsset:field>Сумма</dcsset:field>\n   <dcsset:orderType>Desc</dcsset:orderType><dcsset:userSettingID>o-in</dcsset:userSettingID></dcsset:item>\n   <dcsset:userSettingID>ord</dcsset:userSettingID></dcsset:order>\n  <dcsset:conditionalAppearance><dcsset:item><dcsset:userSettingID>ca-1</dcsset:userSettingID>\n   <dcsset:presentation xsi:type=\"xs:string\">Красным</dcsset:presentation>\n   <dcsset:filter><dcsset:item><dcsset:userSettingID>ca-f</dcsset:userSettingID></dcsset:item></dcsset:filter>\n   </dcsset:item><dcsset:userSettingID>ca</dcsset:userSettingID></dcsset:conditionalAppearance>\n  <dcsset:outputParameters><dcscor:item xsi:type=\"dcsset:SettingsParameterValue\">\n   <dcscor:parameter>Заголовок</dcscor:parameter><dcscor:value xsi:type=\"xs:string\">Отчёт</dcscor:value>\n   <dcsset:userSettingID>out-1</dcsset:userSettingID></dcscor:item></dcsset:outputParameters>\n  <dcsset:dataParameters><dcscor:item xsi:type=\"dcsset:SettingsParameterValue\"><dcscor:parameter>Период</dcscor:parameter>\n   <dcscor:value xsi:type=\"v8:StandardPeriod\"><v8:variant>LastMonth</v8:variant></dcscor:value>\n   <dcsset:userSettingID>p-1</dcsset:userSettingID><dcsset:userSettingPresentation xsi:type=\"xs:string\">Период</dcsset:userSettingPresentation>\n   </dcscor:item><dcscor:item><dcscor:use>false</dcscor:use><dcscor:parameter>Валюта</dcscor:parameter>\n   <dcsset:userSettingID>p-2</dcsset:userSettingID></dcscor:item>\n   <dcscor:item><dcscor:parameter>Нет</dcscor:parameter><dcsset:userSettingID>p-3</dcsset:userSettingID>\n   <dcsset:viewMode>Inaccessible</dcsset:viewMode></dcscor:item></dcsset:dataParameters>\n  <dcsset:item xsi:type=\"dcsset:StructureItemGroup\"><dcsset:groupItems>\n   <dcsset:item xsi:type=\"dcsset:GroupItemField\"><dcsset:field>Валюта</dcsset:field></dcsset:item>\n   <dcsset:item xsi:type=\"dcsset:GroupItemField\"><dcsset:use>false</dcsset:use><dcsset:field>Х</dcsset:field></dcsset:item>\n   </dcsset:groupItems><dcsset:userSettingID>s-1</dcsset:userSettingID>\n   <dcsset:filter><dcsset:userSettingID>s-f</dcsset:userSettingID></dcsset:filter>\n   <dcsset:order><dcsset:item xsi:type=\"dcsset:OrderItemAuto\"/></dcsset:order>\n   <dcsset:selection><dcsset:item xsi:type=\"dcsset:SelectedItemAuto\"/></dcsset:selection>\n   <dcsset:outputParameters><dcscor:item><dcscor:parameter>Title</dcscor:parameter>\n   <dcscor:value xsi:type=\"v8:LocalStringType\"><v8:item><v8:lang>ru</v8:lang><v8:content>Группа</v8:content></v8:item>\n   </dcscor:value></dcscor:item></dcsset:outputParameters>\n   <dcsset:item xsi:type=\"dcsset:StructureItemGroup\"><dcsset:userSettingID>s-2</dcsset:userSettingID></dcsset:item>\n   <dcsset:itemsUserSettingID>s-items</dcsset:itemsUserSettingID></dcsset:item>\n  <dcsset:item xsi:type=\"dcsset:StructureItemTable\"><dcsset:userSettingID>t-1</dcsset:userSettingID>\n   <dcsset:row><dcsset:userSettingID>t-r</dcsset:userSettingID><dcsset:item><dcsset:userSettingID>t-r2</dcsset:userSettingID>\n   </dcsset:item></dcsset:row><dcsset:column><dcsset:groupItems><dcsset:item xsi:type=\"dcsset:GroupItemField\">\n   <dcsset:field>Сумма</dcsset:field></dcsset:item></dcsset:groupItems></dcsset:column>\n   <dcsset:rowsUserSettingID>t-rows</dcsset:rowsUserSettingID></dcsset:item>\n  <dcsset:item xsi:type=\"dcsset:StructureItemChart\"><dcsset:point><dcsset:userSettingID>c-p</dcsset:userSettingID>\n   </dcsset:point><dcsset:series/><dcsset:seriesUserSettingID>c-s</dcsset:seriesUserSettingID></dcsset:item>\n  <dcsset:item xsi:type=\"dcsset:StructureItemNestedObject\"><dcsset:userSettingID>n-1</dcsset:userSettingID>\n   <dcsset:settings><dcsset:filter><dcsset:userSettingID>n-f</dcsset:userSettingID></dcsset:filter></dcsset:settings>\n   <dcsset:item xsi:type=\"dcsset:StructureItemGroup\"/></dcsset:item>\n  <dcsset:itemsUserSettingID>items</dcsset:itemsUserSettingID>\n  <dcsset:itemsViewMode>Inaccessible</dcsset:itemsViewMode>\n  <dcsset:additionalProperties><dcsset:userSettingID>extra</dcsset:userSettingID></dcsset:additionalProperties>\n </dcsset:settings></settingsVariant>\n<settingsVariant><dcsset:name>Пустой</dcsset:name></settingsVariant>\n<settingsVariant><dcsset:name>Второй</dcsset:name><dcsset:presentation>Второй</dcsset:presentation>\n <dcsset:settings><dcsset:item xsi:type=\"dcsset:StructureItemGroup\"><dcsset:use>false</dcsset:use></dcsset:item>\n <dcsset:item xsi:type=\"dcsset:StructureItemTable\"/></dcsset:settings></settingsVariant>\n</DataCompositionSchema>\n",
+"want": {
+"ok": {
+"name": "Схема",
+"variants": [
+{
+"name": "Основной",
+"title": "Основной вариант",
+"settings": [
+12151,
+"1f2200b03c2b292d"
+]
+},
+{
+"name": "Пустой",
+"title": "",
+"settings": null
+},
+{
+"name": "Второй",
+"title": "Второй",
+"settings": [
+478,
+"1a908e4794376747"
+]
+}
+],
+"params": [
+[
+"период",
+{
+"name": "Период",
+"title": "Период отчёта",
+"types": [
+"v8:StandardPeriod"
+],
+"value": [
+292,
+"0b170eb7b7fa5247"
+],
+"list": false,
+"avail": null,
+"restricted": false,
+"always": true,
+"expr": ""
+}
+],
+[
+"валюта",
+{
+"name": "Валюта",
+"title": "Валюта",
+"types": [
+"cfg:CatalogRef.Валюты"
+],
+"value": [
+134,
+"fcda884aa0a56660"
+],
+"list": true,
+"avail": [
+[
+[
+141,
+"6b4057a0624c1249"
+],
+"Рубль"
+],
+[
+[
+78,
+"515caf4b948d2da7"
+],
+""
+]
+],
+"restricted": true,
+"always": false,
+"expr": ""
+}
+],
+[
+"п",
+{
+"name": "П",
+"title": "П",
+"types": [],
+"value": null,
+"list": false,
+"avail": null,
+"restricted": false,
+"always": false,
+"expr": ""
+}
+]
+],
+"fields": [
+[
+"валюта",
+{
+"path": "Валюта",
+"title": "Валюта док.",
+"types": [
+"cfg:CatalogRef.Валюты"
+],
+"avail": null
+}
+],
+[
+"сумма",
+{
+"path": "Сумма",
+"title": "",
+"types": [
+"xs:decimal"
+],
+"avail": null
+}
+],
+[
+"флаг",
+{
+"path": "Флаг",
+"title": "",
+"types": [
+"xs:boolean"
+],
+"avail": null
+}
+],
+[
+"папка",
+{
+"path": "Папка",
+"title": "",
+"types": [],
+"avail": null
+}
+],
+[
+"х",
+{
+"path": "Х",
+"title": "",
+"types": [
+"xs:string",
+"cfg:CatalogRef.Валюты"
+],
+"avail": null
+}
+],
+[
+"расчет",
+{
+"path": "Расчет",
+"title": "Расчёт",
+"types": [
+"xs:decimal"
+],
+"avail": null
+}
+]
+],
+"totals": [
+[
+"сумма",
+"Сумма(Сумма)"
+],
+[
+"пусто",
+""
+]
+],
+"appearance": [
+[
+"валюта",
+[
+[
+"Формат",
+"ЧДЦ=2"
+]
+]
+]
+],
+"sets": [
+{
+"name": "Основной",
+"kind": "query",
+"query": "ВЫБРАТЬ К.ВалютаУпр КАК Валюта, 1 КАК Сумма, ИСТИНА КАК Ф ИЗ Константы КАК К {ГДЕ К.ВалютаУпр КАК Вал}",
+"object": "",
+"fields": [
+[
+"Валюта",
+"Валюта"
+],
+[
+"Сумма",
+"Сумма"
+],
+[
+"Флаг",
+"Ф"
+]
+],
+"items": []
+},
+{
+"name": "Объединение",
+"kind": "union",
+"query": "",
+"object": "",
+"fields": [
+[
+"Х",
+"Х"
+]
+],
+"items": [
+{
+"name": "Ч1",
+"kind": "query",
+"query": "ВЫБРАТЬ \"а\" КАК Х",
+"object": "",
+"fields": [
+[
+"Х",
+"Х"
+]
+],
+"items": []
+},
+{
+"name": "Ч2",
+"kind": "object",
+"query": "",
+"object": "Таб",
+"fields": [
+[
+"Х",
+"Х"
+]
+],
+"items": []
+}
+]
+}
+],
+"links": [
+{
+"src": "Основной",
+"dst": "Объединение",
+"src_expr": "Валюта",
+"dst_expr": "Х",
+"param": "П",
+"list": false,
+"start": "&Начало",
+"cond": "Сумма > 0"
+}
+],
+"calc": [
+[
+"расчет",
+{
+"path": "Расчет",
+"expr": "ВЫБОР КОГДА Сумма > 0 ТОГДА Сумма ИНАЧЕ 0 КОНЕЦ",
+"types": [
+"xs:decimal"
+]
+},
+"?(Сумма > 0, Сумма, 0)"
+],
+[
+"сумма",
+{
+"path": "Сумма",
+"expr": "СУММА(Сумма)",
+"types": []
+},
+null
+]
+],
+"link_bsl": [
+[
+"ПараметрКомпоновки__Начало",
+"Сумма > 0"
+]
+],
+"query_params": [
+[
+"валюта",
+[
+"cfg:CatalogRef.Валюты"
+]
+],
+[
+"период",
+[
+"v8:StandardPeriod"
+]
+]
+],
+"lookups": [
+[
+"валюта",
+"Валюта док.",
+[
+"cfg:CatalogRef.Валюты"
+],
+{
+"path": "Валюта",
+"title": "Валюта док.",
+"types": [
+"cfg:CatalogRef.Валюты"
+],
+"avail": null
+}
+],
+[
+"сумма",
+"сумма",
+[
+"xs:decimal"
+],
+{
+"path": "Сумма",
+"title": "Сумма",
+"types": [
+"xs:decimal"
+],
+"avail": null
+}
+],
+[
+"флаг",
+"флаг",
+[
+"xs:boolean"
+],
+{
+"path": "Флаг",
+"title": "Флаг",
+"types": [
+"xs:boolean"
+],
+"avail": null
+}
+],
+[
+"папка",
+"папка",
+[],
+{
+"path": "Папка",
+"title": "Папка",
+"types": [],
+"avail": null
+}
+],
+[
+"х",
+"х",
+[
+"xs:string",
+"cfg:CatalogRef.Валюты"
+],
+{
+"path": "Х",
+"title": "Х",
+"types": [
+"xs:string",
+"cfg:CatalogRef.Валюты"
+],
+"avail": null
+}
+],
+[
+"расчет",
+"Расчёт",
+[
+"xs:decimal"
+],
+{
+"path": "Расчет",
+"title": "Расчёт",
+"types": [
+"xs:decimal"
+],
+"avail": null
+}
+],
+[
+"валюта.ссылка",
+"Валюта док..ссылка",
+[],
+{
+"path": "валюта.ссылка",
+"title": "Валюта док..ссылка",
+"types": [],
+"avail": null
+}
+],
+[
+"сумма.ссылка",
+"сумма.ссылка",
+[],
+{
+"path": "сумма.ссылка",
+"title": "сумма.ссылка",
+"types": [],
+"avail": null
+}
+],
+[
+"флаг.ссылка",
+"флаг.ссылка",
+[],
+{
+"path": "флаг.ссылка",
+"title": "флаг.ссылка",
+"types": [],
+"avail": null
+}
+],
+[
+"папка.ссылка",
+"папка.ссылка",
+[],
+{
+"path": "папка.ссылка",
+"title": "папка.ссылка",
+"types": [],
+"avail": null
+}
+],
+[
+"х.ссылка",
+"х.ссылка",
+[],
+{
+"path": "х.ссылка",
+"title": "х.ссылка",
+"types": [],
+"avail": null
+}
+],
+[
+"расчет.ссылка",
+"Расчёт.ссылка",
+[],
+{
+"path": "расчет.ссылка",
+"title": "Расчёт.ссылка",
+"types": [],
+"avail": null
+}
+],
+[
+"нетполя",
+"нетполя",
+[],
+null
+],
+[
+"нетполя.поле",
+"нетполя.поле",
+[],
+null
+],
+[
+"",
+"",
+[],
+null
+]
+],
+"settings": [
+{
+"parsed": {
+"params": [
+{
+"kind": "param",
+"id": "p-1",
+"view": "quick",
+"pres": "Период",
+"use": true,
+"name": "Период",
+"value": [
+214,
+"7c14ad68b5e1c3f2"
+],
+"title": "Период отчёта",
+"types": [
+"v8:StandardPeriod"
+],
+"always": true,
+"restricted": false,
+"extra": 0,
+"avail": null
+},
+{
+"kind": "param",
+"id": "p-2",
+"view": "quick",
+"pres": "",
+"use": false,
+"name": "Валюта",
+"value": null,
+"title": "Валюта",
+"types": [
+"cfg:CatalogRef.Валюты"
+],
+"always": false,
+"restricted": true,
+"extra": 0,
+"avail": [
+[
+[
+141,
+"6b4057a0624c1249"
+],
+"Рубль"
+],
+[
+[
+78,
+"515caf4b948d2da7"
+],
+""
+]
+]
+},
+{
+"kind": "param",
+"id": "p-3",
+"view": "inaccessible",
+"pres": "",
+"use": true,
+"name": "Нет",
+"value": null,
+"title": "Нет",
+"types": [],
+"always": false,
+"restricted": false,
+"extra": 0,
+"avail": null
+}
+],
+"filter": {
+"kind": "filter",
+"id": "flt",
+"view": "quick",
+"pres": "",
+"use": true,
+"items": [
+{
+"kind": "fitem",
+"id": "f-1",
+"view": "quick",
+"pres": "",
+"use": true,
+"left": "Валюта",
+"cmp": "InList",
+"right": [
+148,
+"548dfa4283561d56"
+],
+"presentation": "",
+"app": "Items",
+"title": "Валюта док.",
+"types": [
+"cfg:CatalogRef.Валюты"
+],
+"avail": null
+},
+{
+"kind": "fgroup",
+"id": "g-1",
+"view": "quick",
+"pres": "",
+"use": true,
+"group": "OrGroup",
+"items": [
+{
+"kind": "fitem",
+"id": "f-2",
+"view": "quick",
+"pres": "",
+"use": false,
+"left": "Сумма.Ссылка",
+"cmp": "Equal",
+"right": null,
+"presentation": "Сумма больше",
+"app": "Items",
+"title": "Сумма.Ссылка",
+"types": [],
+"avail": null
+}
+],
+"presentation": "",
+"app": "Hierarchy"
+}
+],
+"extra": 0
+},
+"order": {
+"kind": "order",
+"id": "ord",
+"view": "quick",
+"pres": "",
+"use": true,
+"inner": 1
+},
+"selection": {
+"kind": "selection",
+"id": "sel-1",
+"view": "normal",
+"pres": "",
+"use": true,
+"inner": 0,
+"items": [
+{
+"type": "field",
+"use": true,
+"at": 0,
+"path": "Валюта",
+"title": ""
+},
+{
+"type": "auto",
+"use": true,
+"at": 1
+},
+{
+"type": "folder",
+"use": true,
+"at": 2,
+"path": "",
+"title": "",
+"items": [
+{
+"type": "field",
+"use": true,
+"at": 0,
+"path": "Сумма",
+"title": ""
+},
+{
+"type": "auto",
+"use": true,
+"at": 1
+}
+]
+},
+{
+"type": "field",
+"use": false,
+"at": 3,
+"path": "Х",
+"title": ""
+}
+]
+},
+"ca": {
+"kind": "ca",
+"id": "ca",
+"view": "quick",
+"pres": "",
+"use": true,
+"items": [
+{
+"kind": "caitem",
+"id": "ca-1",
+"view": "quick",
+"pres": "",
+"use": true,
+"presentation": "Красным"
+}
+],
+"extra": 1
+},
+"output": [
+{
+"kind": "outparam",
+"id": "out-1",
+"view": "quick",
+"pres": "",
+"use": true,
+"name": "Заголовок",
+"value": [
+144,
+"a026aa3f05c763fd"
+],
+"extra": 0
+}
+],
+"structure": [
+{
+"kind": "struct",
+"id": "s-1",
+"view": "quick",
+"pres": "",
+"use": true,
+"type": "StructureItemGroup",
+"name": "",
+"at": 0,
+"group": [
+{
+"type": "field",
+"use": true,
+"at": 0,
+"path": "Валюта",
+"group": "Items"
+},
+{
+"type": "field",
+"use": false,
+"at": 1,
+"path": "Х",
+"group": "Items"
+}
+],
+"filter": {
+"kind": "filter",
+"id": "s-f",
+"view": "quick",
+"pres": "",
+"use": true,
+"items": [],
+"extra": 0
+},
+"order": {
+"kind": "order",
+"id": "",
+"view": "quick",
+"pres": "",
+"use": true,
+"inner": 0
+},
+"selection": {
+"kind": "selection",
+"id": "",
+"view": "quick",
+"pres": "",
+"use": true,
+"inner": 0,
+"items": [
+{
+"type": "auto",
+"use": true,
+"at": 0
+}
+]
+},
+"ca": null,
+"output": [
+{
+"kind": "outparam",
+"id": "",
+"view": "quick",
+"pres": "",
+"use": true,
+"name": "Title",
+"value": [
+323,
+"2fce92383847432d"
+],
+"extra": 0
+}
+],
+"title": "Группа",
+"items": [
+{
+"kind": "struct",
+"id": "s-2",
+"view": "quick",
+"pres": "",
+"use": true,
+"type": "StructureItemGroup",
+"name": "",
+"at": 0,
+"group": [],
+"filter": null,
+"order": null,
+"selection": null,
+"ca": null,
+"output": [],
+"title": "",
+"items": [],
+"items_us": {
+"kind": "items",
+"id": "",
+"use": true,
+"pres": "",
+"view": "quick"
+},
+"extra": 0
+}
+],
+"items_us": {
+"kind": "items",
+"id": "s-items",
+"use": true,
+"pres": "",
+"view": "quick"
+},
+"extra": 0
+},
+{
+"kind": "struct",
+"id": "t-1",
+"view": "quick",
+"pres": "",
+"use": true,
+"type": "StructureItemTable",
+"name": "",
+"at": 1,
+"group": [],
+"filter": null,
+"order": null,
+"selection": null,
+"ca": null,
+"output": [],
+"title": "",
+"items": [],
+"items_us": {
+"kind": "items",
+"id": "",
+"use": true,
+"pres": "",
+"view": "quick"
+},
+"extra": 0,
+"rows": [
+{
+"kind": "struct",
+"id": "t-r",
+"view": "quick",
+"pres": "",
+"use": true,
+"type": "TableGroup",
+"name": "",
+"at": 0,
+"group": [],
+"filter": null,
+"order": null,
+"selection": null,
+"ca": null,
+"output": [],
+"title": "",
+"items": [
+{
+"kind": "struct",
+"id": "t-r2",
+"view": "quick",
+"pres": "",
+"use": true,
+"type": "TableGroup",
+"name": "",
+"at": 0,
+"group": [],
+"filter": null,
+"order": null,
+"selection": null,
+"ca": null,
+"output": [],
+"title": "",
+"items": [],
+"items_us": {
+"kind": "items",
+"id": "",
+"use": true,
+"pres": "",
+"view": "quick"
+},
+"extra": 0
+}
+],
+"items_us": {
+"kind": "items",
+"id": "",
+"use": true,
+"pres": "",
+"view": "quick"
+},
+"extra": 0
+}
+],
+"rows_us": {
+"kind": "items",
+"id": "t-rows",
+"use": true,
+"pres": "",
+"view": "quick"
+},
+"columns": [
+{
+"kind": "struct",
+"id": "",
+"view": "quick",
+"pres": "",
+"use": true,
+"type": "TableGroup",
+"name": "",
+"at": 0,
+"group": [
+{
+"type": "field",
+"use": true,
+"at": 0,
+"path": "Сумма",
+"group": "Items"
+}
+],
+"filter": null,
+"order": null,
+"selection": null,
+"ca": null,
+"output": [],
+"title": "",
+"items": [],
+"items_us": {
+"kind": "items",
+"id": "",
+"use": true,
+"pres": "",
+"view": "quick"
+},
+"extra": 0
+}
+],
+"columns_us": {
+"kind": "items",
+"id": "",
+"use": true,
+"pres": "",
+"view": "quick"
+}
+},
+{
+"kind": "struct",
+"id": "",
+"view": "quick",
+"pres": "",
+"use": true,
+"type": "StructureItemChart",
+"name": "",
+"at": 2,
+"group": [],
+"filter": null,
+"order": null,
+"selection": null,
+"ca": null,
+"output": [],
+"title": "",
+"items": [],
+"items_us": {
+"kind": "items",
+"id": "",
+"use": true,
+"pres": "",
+"view": "quick"
+},
+"extra": 0,
+"series": [
+{
+"kind": "struct",
+"id": "",
+"view": "quick",
+"pres": "",
+"use": true,
+"type": "ChartGroup",
+"name": "",
+"at": 0,
+"group": [],
+"filter": null,
+"order": null,
+"selection": null,
+"ca": null,
+"output": [],
+"title": "",
+"items": [],
+"items_us": {
+"kind": "items",
+"id": "",
+"use": true,
+"pres": "",
+"view": "quick"
+},
+"extra": 0
+}
+],
+"series_us": {
+"kind": "items",
+"id": "c-s",
+"use": true,
+"pres": "",
+"view": "quick"
+},
+"points": [
+{
+"kind": "struct",
+"id": "c-p",
+"view": "quick",
+"pres": "",
+"use": true,
+"type": "ChartGroup",
+"name": "",
+"at": 0,
+"group": [],
+"filter": null,
+"order": null,
+"selection": null,
+"ca": null,
+"output": [],
+"title": "",
+"items": [],
+"items_us": {
+"kind": "items",
+"id": "",
+"use": true,
+"pres": "",
+"view": "quick"
+},
+"extra": 0
+}
+],
+"points_us": {
+"kind": "items",
+"id": "",
+"use": true,
+"pres": "",
+"view": "quick"
+}
+},
+{
+"kind": "struct",
+"id": "n-1",
+"view": "quick",
+"pres": "",
+"use": true,
+"type": "StructureItemNestedObject",
+"name": "",
+"at": 3,
+"group": [],
+"filter": null,
+"order": null,
+"selection": null,
+"ca": null,
+"output": [],
+"title": "",
+"items": [],
+"items_us": {
+"kind": "items",
+"id": "",
+"use": true,
+"pres": "",
+"view": "quick"
+},
+"extra": 1
+}
+],
+"items_us": {
+"kind": "items",
+"id": "items",
+"use": true,
+"pres": "",
+"view": "inaccessible"
+},
+"extra": 1
+},
+"user_items": [
+[
+null,
+{
+"kind": "param",
+"id": "p-1",
+"view": "quick",
+"pres": "Период",
+"use": true,
+"name": "Период",
+"value": [
+214,
+"7c14ad68b5e1c3f2"
+],
+"title": "Период отчёта",
+"types": [
+"v8:StandardPeriod"
+],
+"always": true,
+"restricted": false,
+"extra": 0,
+"avail": null
+}
+],
+[
+null,
+{
+"kind": "filter",
+"id": "flt",
+"view": "quick",
+"pres": "",
+"use": true,
+"items": [
+{
+"kind": "fitem",
+"id": "f-1",
+"view": "quick",
+"pres": "",
+"use": true,
+"left": "Валюта",
+"cmp": "InList",
+"right": [
+148,
+"548dfa4283561d56"
+],
+"presentation": "",
+"app": "Items",
+"title": "Валюта док.",
+"types": [
+"cfg:CatalogRef.Валюты"
+],
+"avail": null
+},
+{
+"kind": "fgroup",
+"id": "g-1",
+"view": "quick",
+"pres": "",
+"use": true,
+"group": "OrGroup",
+"items": [
+{
+"kind": "fitem",
+"id": "f-2",
+"view": "quick",
+"pres": "",
+"use": false,
+"left": "Сумма.Ссылка",
+"cmp": "Equal",
+"right": null,
+"presentation": "Сумма больше",
+"app": "Items",
+"title": "Сумма.Ссылка",
+"types": [],
+"avail": null
+}
+],
+"presentation": "",
+"app": "Hierarchy"
+}
+],
+"extra": 0
+}
+],
+[
+null,
+{
+"kind": "fitem",
+"id": "f-1",
+"view": "quick",
+"pres": "",
+"use": true,
+"left": "Валюта",
+"cmp": "InList",
+"right": [
+148,
+"548dfa4283561d56"
+],
+"presentation": "",
+"app": "Items",
+"title": "Валюта док.",
+"types": [
+"cfg:CatalogRef.Валюты"
+],
+"avail": null
+}
+],
+[
+null,
+{
+"kind": "fgroup",
+"id": "g-1",
+"view": "quick",
+"pres": "",
+"use": true,
+"group": "OrGroup",
+"items": [
+{
+"kind": "fitem",
+"id": "f-2",
+"view": "quick",
+"pres": "",
+"use": false,
+"left": "Сумма.Ссылка",
+"cmp": "Equal",
+"right": null,
+"presentation": "Сумма больше",
+"app": "Items",
+"title": "Сумма.Ссылка",
+"types": [],
+"avail": null
+}
+],
+"presentation": "",
+"app": "Hierarchy"
+}
+],
+[
+null,
+{
+"kind": "fitem",
+"id": "f-2",
+"view": "quick",
+"pres": "",
+"use": false,
+"left": "Сумма.Ссылка",
+"cmp": "Equal",
+"right": null,
+"presentation": "Сумма больше",
+"app": "Items",
+"title": "Сумма.Ссылка",
+"types": [],
+"avail": null
+}
+],
+[
+null,
+{
+"kind": "order",
+"id": "ord",
+"view": "quick",
+"pres": "",
+"use": true,
+"inner": 1
+}
+],
+[
+null,
+{
+"kind": "inner",
+"id": "?",
+"view": "quick"
+}
+],
+[
+null,
+{
+"kind": "selection",
+"id": "sel-1",
+"view": "normal",
+"pres": "",
+"use": true,
+"inner": 0,
+"items": [
+{
+"type": "field",
+"use": true,
+"at": 0,
+"path": "Валюта",
+"title": ""
+},
+{
+"type": "auto",
+"use": true,
+"at": 1
+},
+{
+"type": "folder",
+"use": true,
+"at": 2,
+"path": "",
+"title": "",
+"items": [
+{
+"type": "field",
+"use": true,
+"at": 0,
+"path": "Сумма",
+"title": ""
+},
+{
+"type": "auto",
+"use": true,
+"at": 1
+}
+]
+},
+{
+"type": "field",
+"use": false,
+"at": 3,
+"path": "Х",
+"title": ""
+}
+]
+}
+],
+[
+null,
+{
+"kind": "ca",
+"id": "ca",
+"view": "quick",
+"pres": "",
+"use": true,
+"items": [
+{
+"kind": "caitem",
+"id": "ca-1",
+"view": "quick",
+"pres": "",
+"use": true,
+"presentation": "Красным"
+}
+],
+"extra": 1
+}
+],
+[
+null,
+{
+"kind": "caitem",
+"id": "ca-1",
+"view": "quick",
+"pres": "",
+"use": true,
+"presentation": "Красным"
+}
+],
+[
+null,
+{
+"kind": "outparam",
+"id": "out-1",
+"view": "quick",
+"pres": "",
+"use": true,
+"name": "Заголовок",
+"value": [
+144,
+"a026aa3f05c763fd"
+],
+"extra": 0
+}
+],
+[
+null,
+{
+"kind": "struct",
+"id": "s-1",
+"view": "quick",
+"pres": "",
+"use": true,
+"type": "StructureItemGroup",
+"name": "",
+"at": 0,
+"group": [
+{
+"type": "field",
+"use": true,
+"at": 0,
+"path": "Валюта",
+"group": "Items"
+},
+{
+"type": "field",
+"use": false,
+"at": 1,
+"path": "Х",
+"group": "Items"
+}
+],
+"filter": {
+"kind": "filter",
+"id": "s-f",
+"view": "quick",
+"pres": "",
+"use": true,
+"items": [],
+"extra": 0
+},
+"order": {
+"kind": "order",
+"id": "",
+"view": "quick",
+"pres": "",
+"use": true,
+"inner": 0
+},
+"selection": {
+"kind": "selection",
+"id": "",
+"view": "quick",
+"pres": "",
+"use": true,
+"inner": 0,
+"items": [
+{
+"type": "auto",
+"use": true,
+"at": 0
+}
+]
+},
+"ca": null,
+"output": [
+{
+"kind": "outparam",
+"id": "",
+"view": "quick",
+"pres": "",
+"use": true,
+"name": "Title",
+"value": [
+323,
+"2fce92383847432d"
+],
+"extra": 0
+}
+],
+"title": "Группа",
+"items": [
+{
+"kind": "struct",
+"id": "s-2",
+"view": "quick",
+"pres": "",
+"use": true,
+"type": "StructureItemGroup",
+"name": "",
+"at": 0,
+"group": [],
+"filter": null,
+"order": null,
+"selection": null,
+"ca": null,
+"output": [],
+"title": "",
+"items": [],
+"items_us": {
+"kind": "items",
+"id": "",
+"use": true,
+"pres": "",
+"view": "quick"
+},
+"extra": 0
+}
+],
+"items_us": {
+"kind": "items",
+"id": "s-items",
+"use": true,
+"pres": "",
+"view": "quick"
+},
+"extra": 0
+}
+],
+[
+null,
+{
+"kind": "filter",
+"id": "s-f",
+"view": "quick",
+"pres": "",
+"use": true,
+"items": [],
+"extra": 0
+}
+],
+[
+null,
+{
+"kind": "items",
+"id": "s-items",
+"use": true,
+"pres": "",
+"view": "quick"
+}
+],
+[
+null,
+{
+"kind": "struct",
+"id": "s-2",
+"view": "quick",
+"pres": "",
+"use": true,
+"type": "StructureItemGroup",
+"name": "",
+"at": 0,
+"group": [],
+"filter": null,
+"order": null,
+"selection": null,
+"ca": null,
+"output": [],
+"title": "",
+"items": [],
+"items_us": {
+"kind": "items",
+"id": "",
+"use": true,
+"pres": "",
+"view": "quick"
+},
+"extra": 0
+}
+],
+[
+null,
+{
+"kind": "struct",
+"id": "t-1",
+"view": "quick",
+"pres": "",
+"use": true,
+"type": "StructureItemTable",
+"name": "",
+"at": 1,
+"group": [],
+"filter": null,
+"order": null,
+"selection": null,
+"ca": null,
+"output": [],
+"title": "",
+"items": [],
+"items_us": {
+"kind": "items",
+"id": "",
+"use": true,
+"pres": "",
+"view": "quick"
+},
+"extra": 0,
+"rows": [
+{
+"kind": "struct",
+"id": "t-r",
+"view": "quick",
+"pres": "",
+"use": true,
+"type": "TableGroup",
+"name": "",
+"at": 0,
+"group": [],
+"filter": null,
+"order": null,
+"selection": null,
+"ca": null,
+"output": [],
+"title": "",
+"items": [
+{
+"kind": "struct",
+"id": "t-r2",
+"view": "quick",
+"pres": "",
+"use": true,
+"type": "TableGroup",
+"name": "",
+"at": 0,
+"group": [],
+"filter": null,
+"order": null,
+"selection": null,
+"ca": null,
+"output": [],
+"title": "",
+"items": [],
+"items_us": {
+"kind": "items",
+"id": "",
+"use": true,
+"pres": "",
+"view": "quick"
+},
+"extra": 0
+}
+],
+"items_us": {
+"kind": "items",
+"id": "",
+"use": true,
+"pres": "",
+"view": "quick"
+},
+"extra": 0
+}
+],
+"rows_us": {
+"kind": "items",
+"id": "t-rows",
+"use": true,
+"pres": "",
+"view": "quick"
+},
+"columns": [
+{
+"kind": "struct",
+"id": "",
+"view": "quick",
+"pres": "",
+"use": true,
+"type": "TableGroup",
+"name": "",
+"at": 0,
+"group": [
+{
+"type": "field",
+"use": true,
+"at": 0,
+"path": "Сумма",
+"group": "Items"
+}
+],
+"filter": null,
+"order": null,
+"selection": null,
+"ca": null,
+"output": [],
+"title": "",
+"items": [],
+"items_us": {
+"kind": "items",
+"id": "",
+"use": true,
+"pres": "",
+"view": "quick"
+},
+"extra": 0
+}
+],
+"columns_us": {
+"kind": "items",
+"id": "",
+"use": true,
+"pres": "",
+"view": "quick"
+}
+}
+],
+[
+null,
+{
+"kind": "items",
+"id": "t-rows",
+"use": true,
+"pres": "",
+"view": "quick"
+}
+],
+[
+null,
+{
+"kind": "struct",
+"id": "t-r",
+"view": "quick",
+"pres": "",
+"use": true,
+"type": "TableGroup",
+"name": "",
+"at": 0,
+"group": [],
+"filter": null,
+"order": null,
+"selection": null,
+"ca": null,
+"output": [],
+"title": "",
+"items": [
+{
+"kind": "struct",
+"id": "t-r2",
+"view": "quick",
+"pres": "",
+"use": true,
+"type": "TableGroup",
+"name": "",
+"at": 0,
+"group": [],
+"filter": null,
+"order": null,
+"selection": null,
+"ca": null,
+"output": [],
+"title": "",
+"items": [],
+"items_us": {
+"kind": "items",
+"id": "",
+"use": true,
+"pres": "",
+"view": "quick"
+},
+"extra": 0
+}
+],
+"items_us": {
+"kind": "items",
+"id": "",
+"use": true,
+"pres": "",
+"view": "quick"
+},
+"extra": 0
+}
+],
+[
+null,
+{
+"kind": "struct",
+"id": "t-r2",
+"view": "quick",
+"pres": "",
+"use": true,
+"type": "TableGroup",
+"name": "",
+"at": 0,
+"group": [],
+"filter": null,
+"order": null,
+"selection": null,
+"ca": null,
+"output": [],
+"title": "",
+"items": [],
+"items_us": {
+"kind": "items",
+"id": "",
+"use": true,
+"pres": "",
+"view": "quick"
+},
+"extra": 0
+}
+],
+[
+null,
+{
+"kind": "items",
+"id": "c-s",
+"use": true,
+"pres": "",
+"view": "quick"
+}
+],
+[
+null,
+{
+"kind": "struct",
+"id": "c-p",
+"view": "quick",
+"pres": "",
+"use": true,
+"type": "ChartGroup",
+"name": "",
+"at": 0,
+"group": [],
+"filter": null,
+"order": null,
+"selection": null,
+"ca": null,
+"output": [],
+"title": "",
+"items": [],
+"items_us": {
+"kind": "items",
+"id": "",
+"use": true,
+"pres": "",
+"view": "quick"
+},
+"extra": 0
+}
+],
+[
+null,
+{
+"kind": "struct",
+"id": "n-1",
+"view": "quick",
+"pres": "",
+"use": true,
+"type": "StructureItemNestedObject",
+"name": "",
+"at": 3,
+"group": [],
+"filter": null,
+"order": null,
+"selection": null,
+"ca": null,
+"output": [],
+"title": "",
+"items": [],
+"items_us": {
+"kind": "items",
+"id": "",
+"use": true,
+"pres": "",
+"view": "quick"
+},
+"extra": 1
+}
+]
+],
+"titles": [
+"Период",
+"Отбор",
+"Валюта док.",
+"Группа",
+"Сумма больше",
+"Сортировка",
+"",
+"Поля",
+"",
+"",
+"",
+"Группировка",
+"Отбор",
+"",
+"Группировка",
+"Группировка",
+"",
+"Группировка",
+"Группировка",
+"",
+"Группировка",
+"Группировка"
+],
+"own": [
+[
+[
+{
+"kind": "filter",
+"id": "s-f",
+"view": "quick",
+"pres": "",
+"use": true,
+"items": [],
+"extra": 0
+},
+true
+],
+[
+{
+"kind": "order",
+"id": "",
+"view": "quick",
+"pres": "",
+"use": true,
+"inner": 0
+},
+true
+],
+[
+{
+"kind": "selection",
+"id": "",
+"view": "quick",
+"pres": "",
+"use": true,
+"inner": 0,
+"items": [
+{
+"type": "auto",
+"use": true,
+"at": 0
+}
+]
+},
+true
+],
+[
+{
+"kind": "outparam",
+"id": "",
+"view": "quick",
+"pres": "",
+"use": true,
+"name": "Title",
+"value": [
+323,
+"2fce92383847432d"
+],
+"extra": 0
+},
+false
+]
+],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[]
+],
+"comp": {
+"selection": [
+"Валюта",
+"auto",
+"Сумма"
+],
+"fields": [],
+"items": [
+{
+"selection": [
+"auto"
+],
+"fields": [
+"Валюта"
+],
+"items": [
+{
+"selection": [],
+"fields": [],
+"items": [],
+"other": false
+}
+],
+"other": false
+}
+],
+"other": true
+}
+},
+{
+"parsed": {
+"params": [],
+"filter": null,
+"order": null,
+"selection": null,
+"ca": null,
+"output": [],
+"structure": [],
+"items_us": {
+"kind": "items",
+"id": "",
+"use": true,
+"pres": "",
+"view": "quick"
+},
+"extra": 0
+},
+"user_items": [],
+"titles": [],
+"own": [],
+"comp": {
+"selection": [],
+"fields": [],
+"items": [],
+"other": false
+}
+},
+{
+"parsed": {
+"params": [],
+"filter": null,
+"order": null,
+"selection": null,
+"ca": null,
+"output": [],
+"structure": [
+{
+"kind": "struct",
+"id": "",
+"view": "quick",
+"pres": "",
+"use": false,
+"type": "StructureItemGroup",
+"name": "",
+"at": 0,
+"group": [],
+"filter": null,
+"order": null,
+"selection": null,
+"ca": null,
+"output": [],
+"title": "",
+"items": [],
+"items_us": {
+"kind": "items",
+"id": "",
+"use": true,
+"pres": "",
+"view": "quick"
+},
+"extra": 0
+},
+{
+"kind": "struct",
+"id": "",
+"view": "quick",
+"pres": "",
+"use": true,
+"type": "StructureItemTable",
+"name": "",
+"at": 1,
+"group": [],
+"filter": null,
+"order": null,
+"selection": null,
+"ca": null,
+"output": [],
+"title": "",
+"items": [],
+"items_us": {
+"kind": "items",
+"id": "",
+"use": true,
+"pres": "",
+"view": "quick"
+},
+"extra": 0,
+"rows": [],
+"rows_us": {
+"kind": "items",
+"id": "",
+"use": true,
+"pres": "",
+"view": "quick"
+},
+"columns": [],
+"columns_us": {
+"kind": "items",
+"id": "",
+"use": true,
+"pres": "",
+"view": "quick"
+}
+}
+],
+"items_us": {
+"kind": "items",
+"id": "",
+"use": true,
+"pres": "",
+"view": "quick"
+},
+"extra": 0
+},
+"user_items": [],
+"titles": [],
+"own": [
+[],
+[]
+],
+"comp": {
+"selection": [],
+"fields": [],
+"items": [],
+"other": true
+}
+}
+]
+}
+}
+},
+{
+"name": "Пустая",
+"text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<DataCompositionSchema xmlns=\"http://v8.1c.ru/8.1/data-composition-system/schema\" xmlns:dcscom=\"http://v8.1c.ru/8.1/data-composition-system/common\" xmlns:dcscor=\"http://v8.1c.ru/8.1/data-composition-system/core\" xmlns:dcsset=\"http://v8.1c.ru/8.1/data-composition-system/settings\" xmlns:v8=\"http://v8.1c.ru/8.1/data/core\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n</DataCompositionSchema>",
+"want": {
+"ok": {
+"name": "Пустая",
+"variants": [],
+"params": [],
+"fields": [],
+"totals": [],
+"appearance": [],
+"sets": [],
+"links": [],
+"calc": [],
+"link_bsl": [],
+"query_params": [],
+"lookups": [
+[
+"нетполя",
+"нетполя",
+[],
+null
+],
+[
+"нетполя.поле",
+"нетполя.поле",
+[],
+null
+],
+[
+"",
+"",
+[],
+null
+]
+],
+"settings": []
+}
+}
+},
+{
+"name": "Битая",
+"text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<DataCompositionSchema xmlns=\"http://v8.1c.ru/8.1/data-composition-system/schema\" xmlns:dcscom=\"http://v8.1c.ru/8.1/data-composition-system/common\" xmlns:dcscor=\"http://v8.1c.ru/8.1/data-composition-system/core\" xmlns:dcsset=\"http://v8.1c.ru/8.1/data-composition-system/settings\" xmlns:v8=\"http://v8.1c.ru/8.1/data/core\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n<x>",
+"want": {
+"error": [
+"ParseError",
+"no element found: line 3, column 3"
+]
+}
+},
+{
+"name": "Без",
+"text": "<DataCompositionSchema/>",
+"want": {
+"ok": {
+"name": "Без",
+"variants": [],
+"params": [],
+"fields": [],
+"totals": [],
+"appearance": [],
+"sets": [],
+"links": [],
+"calc": [],
+"link_bsl": [],
+"query_params": [],
+"lookups": [
+[
+"нетполя",
+"нетполя",
+[],
+null
+],
+[
+"нетполя.поле",
+"нетполя.поле",
+[],
+null
+],
+[
+"",
+"",
+[],
+null
+]
+],
+"settings": []
+}
+}
+}
+]

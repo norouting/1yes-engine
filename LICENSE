@@ -1,0 +1,551 @@
+ЗАКРЫТАЯ ЛИЦЕНЗИЯ ОТКРЫТОЙ ФЕДЕРАЦИИ АВАТАРОВ, ВЕРСИЯ 1.0
+OAF PROPRIETARY LICENSE, VERSION 1.0
+SPDX: LicenseRef-OAF-Proprietary-1.0
+
+Русский текст – основной. Английский текст ниже – перевод с той же нумерацией; при расхождении действует
+русский. / The Russian text is authoritative. The English text below is a translation with the same numbering;
+in case of discrepancy the Russian text prevails.
+
+====================================================================================================
+ЧАСТЬ I. РУССКИЙ ТЕКСТ
+====================================================================================================
+
+0. КАК ПРИМЕНЯЕТСЯ
+
+0.1. Правообладатель применяет эту лицензию к своей единице ценности, указав идентификатор
+     LicenseRef-OAF-Proprietary-1.0 в карточке единицы в реестре Федерации и положив этот файл без изменений
+     в поставку единицы. Над текстом он заполняет только блок реквизитов:
+
+       Лицензиар: <участник реестра и его реквизиты>
+       Единица:   <id карточки в реестре>
+       Особые условия: <только допустимые пунктом 13, или «нет»>
+
+0.2. Изменённый текст – уже не эта лицензия: у него другой идентификатор.
+
+1. ТЕРМИНЫ
+
+1.1. Федерация – Открытая федерация аватаров; конституция и законы – в редакции, действующей на момент
+     принятия лицензии (закон 1, пункт 1.4).
+1.2. Лицензиар – правообладатель Единицы, автор в её карточке.
+1.3. Единица – программа для ЭВМ (коннектор, продукт или навык) с её версиями и обновлениями, и всё, что
+     Лицензиар передаёт или исполняет вместе с ней: модели и их веса, инструкции и промпты, данные, тесты,
+     документация сверх публичной. Опознаётся по id карточки.
+1.4. Карточка – запись Единицы в реестре Федерации (закон 3): способ распространения, цены, юрисдикции, права,
+     адрес для жалоб.
+1.5. Лицензиат (вы) – человек или предприятие, которое приняло лицензию и в чьих интересах Единица вызывается
+     или устанавливается. При вызове это плательщик заказа (закон 4, пункт 4.7). К Лицензиату относятся его
+     аватары, а у предприятия – ещё его работники, рабочие аватары и подрядчики, которые действуют только
+     по его поручению и в его интересах. Их действия – действия Лицензиата.
+1.6. Шлюз – вход к операциям Единицы по описанию, адрес которого указан в карточке.
+1.7. Вызов – обращение к операции Единицы через Шлюз по заказу Федерации, напрямую или через Посредника.
+1.8. Установка – получение Лицензиатом исполняемого кода Единицы для исполнения на оборудовании под его
+     контролем.
+1.9. Посредник – участник Федерации, чей навык, коннектор или подключение вызывает Единицу по заказу
+     Лицензиата: внедренец, автор коннектора, в том числе коннектора под открытой лицензией.
+1.10. Облако-исполнитель – облачный провайдер, которому Лицензиар доверил исполнение Единицы (статьи 19, 26
+     конституции).
+1.11. Входные данные – то, что Лицензиат передаёт Единице. Результаты – то, что Единица возвращает или
+     создаёт по Вызову или при исполнении у Лицензиата.
+1.12. Замещающая система – программа, модель или сервис, которые воспроизводят существенную часть функций
+     Единицы или заменяют её для Лицензиата или третьих лиц.
+
+2. ПРИНЯТИЕ
+
+2.1. Лицензия – лицензионный договор (статьи 1235, 1286 ГК РФ), который заключается присоединением (пункт 5
+     статьи 1286, статья 428, пункт 3 статьи 438 ГК РФ): первым Вызовом, первой оплатой или Установкой –
+     что наступит раньше. Лицензия входит в оферту Лицензиара (закон 1, пункт 1.2).
+2.2. Аватар принимает лицензию от имени Лицензиата в пределах выданного ему ключа (статья 13 конституции).
+     Подписанный аватаром заказ, в цепочке которого есть Единица, – принятие лицензии, в том числе когда
+     Единица вызывается через Посредника.
+2.3. Кто не согласен с лицензией, не вызывает, не оплачивает и не устанавливает Единицу.
+
+3. ЧТО РАЗРЕШЕНО
+
+Лицензиар предоставляет Лицензиату простую (неисключительную) лицензию без права сублицензирования, кроме
+пункта 3.4, на территории юрисдикций, где Единица доступна по карточке, на срок по разделу 10 и за
+вознаграждение по разделу 4. Способ использования – тот, который карточка допускает для Единицы.
+
+3.1. Через Шлюз (исполнение у Лицензиара или в облаке; код не передаётся). Лицензиат вправе вызывать
+     операции, описанные в Шлюзе, в пределах описания (частота, объём, срок) и оплаты, для своих нужд, в
+     том числе встраивать Вызовы в свои навыки, процессы и программы. Экземпляр кода Лицензиат не получает и
+     требовать его не вправе.
+3.2. Установкой (исполнение на сервере человека или предприятия, в закрытом контуре, у аватара). Лицензиат
+     вправе установить и исполнять Единицу в объектном коде на оборудовании под своим контролем – своём или
+     арендованном и управляемом им – в оплаченном объёме (серверы, пользователи, вызовы, срок – по
+     карточке или заказу), воспроизводить её в объёме, нужном для этого, и делать архивные копии
+     (подпункт 2 пункта 1 статьи 1280 ГК РФ). Изменения допускаются только для работы Единицы на технических
+     средствах Лицензиата и для исправления явных ошибок (подпункт 1 пункта 1 статьи 1280 ГК РФ); изменённый
+     экземпляр не передаётся третьим лицам.
+3.3. Навык, который исполняет аватар Лицензиата, передаётся по пункту 3.2. Аватар читает текст навыка только
+     для того, чтобы выполнить его для Лицензиата.
+3.4. Посредники. Любой участник Федерации вправе встраивать Вызовы Единицы в свои навыки, коннекторы и
+     подключения (статья 31 конституции, закон 4) при соблюдении раздела 6. Это разрешение не даёт
+     Посреднику права пользоваться Единицей для себя: для этого он сам становится Лицензиатом.
+3.5. Облако-исполнитель получает от Лицензиара право только хранить и исполнять Единицу, чтобы обслуживать
+     Вызовы. Оно не копирует, не изучает и не передаёт код (статья 26 конституции). Облако не становится
+     Лицензиатом и прав на Единицу для себя не получает.
+3.6. Все права, которые прямо не предоставлены, остаются у Лицензиара (пункт 1 статьи 1235 ГК РФ).
+
+4. ВОЗНАГРАЖДЕНИЕ
+
+4.1. Размер вознаграждения и порядок его определения – цены в карточке на момент Вызова, покупки или
+     продления (закон 6). Оплата – механизмами Федерации: аванс продавцу или его агенту, запись использования
+     в журнале с двумя подписями, резерв перед запуском (статьи 38–40 конституции, закон 5).
+4.2. Если карточка объявляет Единицу бесплатной, лицензия безвозмездна; вычисления облака оплачиваются
+     отдельно (статья 25 конституции).
+4.3. Лицензиат не мешает учёту: не отключает и не подделывает счётчики, записи журнала и подписи.
+
+5. ОБХОД
+
+5.1. Обход – действие, цель или результат которого – получить код, функции или поведение Единицы, не
+     соблюдая условий этой лицензии. Обход запрещён. Ниже – что считается обходом, что не считается и что
+     из этого следует.
+
+5.2. Декомпиляция и реинжиниринг. Запрещено декомпилировать, дизассемблировать, расшифровывать Единицу,
+     извлекать из экземпляра или через Шлюз её код, модели, веса, инструкции, промпты и данные и исследовать
+     Единицу, чтобы её воспроизвести. Исключение – действия, которые закон разрешает пользователю независимо
+     от договора, в пределах и на условиях закона: изучение идей и принципов при обычной работе программы
+     (пункт 2 статьи 1280 ГК РФ), декомпиляция ради совместимости с независимо созданной программой (пункт 3
+     статьи 1280 ГК РФ; статьи 5(2), 5(3), 6 Директивы 2009/24/ЕС) и иные права, которые нельзя ограничить
+     договором. Полученное так не используется для создания программы, по своему виду существенно схожей с
+     Единицей. Сведения о своих интерфейсах, нужные для совместимости, Лицензиар даёт по запросу Лицензиата
+     в течение 30 дней.
+
+5.3. Перевод и порт. Перевод Единицы или её части с одного языка программирования на другой и перенос на
+     другую платформу – руками, с помощью ИИ или совместно – переработка (подпункт 9 пункта 2 статьи 1270 ГК
+     РФ). Эта лицензия её не разрешает.
+
+5.4. Переписывание с доступом. Запрещено создавать Замещающую систему силами людей или моделей, которым
+     были доступны код Единицы или его части, тесты, трассы исполнения, документация сверх публичной.
+     «Чистая комната», где такой доступ был у кого-то из участников, включая модель, чистой не считается.
+
+5.5. Механические преобразования. Обфускация, смена имён, рефакторинг инструментами, смена стиля и
+     формата не создают новой программы: результат остаётся Единицей и подчиняется этой лицензии.
+
+5.6. Дистилляция по ответам Шлюза. Запрещено систематически собирать Входные данные и Результаты – массовыми
+     или автоматическими Вызовами, перебором входов, накоплением пар «вход – выход» – чтобы создать, обучить,
+     донастроить или настроить по оценкам Замещающую систему, а также передавать такой набор третьим лицам
+     для этой цели. Если собранное заметно превышает нужды задач Лицензиата и использовано для обучения
+     модели схожего назначения, предполагается дистилляция; Лицензиат вправе это опровергнуть. Запрещено
+     также выведывать через Вызовы скрытые инструкции, промпты, модели и данные Единицы и испытывать её
+     защиту без согласия Лицензиара.
+
+5.7. Обучение моделей. Запрещено обучать, донастраивать и дистиллировать модели:
+     а) на коде, тестах и документации Единицы сверх публичной;
+     б) на Результатах – если модель служит Замещающей системой.
+     Обучать модели на Результатах для других целей можно (раздел 7). Загрузить материалы Единицы в контекст
+     модели, чтобы выполнить работу по этой лицензии, – не обучение, если поставщик модели по условиям
+     Лицензиата не обучает свои модели на этих данных.
+
+5.8. Утёкший код. Кто получил код, модели или тексты Единицы без разрешения Лицензиара – из утечки, взлома,
+     в обход соглашения о конфиденциальности, – прав на них не получает. Их перевод, порт, переработка,
+     обучение на них нарушают исключительное право Лицензиара независимо от этой лицензии (статьи 1229, 1270
+     ГК РФ), а если Единица охраняется как секрет производства – и статью 1465 ГК РФ. Лицензиат, к которому
+     попал такой код, не использует его и сообщает Лицензиару.
+
+5.9. Обход защиты и учёта. Запрещено обходить ключи и технические средства защиты (статья 1299 ГК РФ),
+     пределы Шлюза, учёт и журнал; пользоваться чужим ключом; давать доступ к Единице многим лицам через один
+     заказ или один ключ, кроме людей и аватаров самого Лицензиата; удалять сведения об авторе и
+     правообладателе (статья 1300 ГК РФ).
+
+5.10. Что не обход:
+     а) независимая реализация теми, у кого не было доступа к коду и непубличным материалам Единицы, если
+        разделение можно подтвердить: составы людей и моделей, записи о том, что им было доступно;
+     б) реализация публичных протоколов, интерфейсов, форматов и спецификаций, в том числе описания Шлюза и
+        протоколов Федерации;
+     в) использование идей, принципов, методов и алгоритмов как таковых (пункт 5 статьи 1259 ГК РФ);
+     г) действия, которые закон разрешает пользователю независимо от договора (пункт 5.2, раздел 8);
+     д) обычная работа, сколь угодно частая, ради своих задач;
+     е) сравнительные испытания Единицы и публикация их результатов.
+
+5.11. Последствия. Результат обхода – переработка Единицы (статья 1260 ГК РФ) или Замещающая система. Без
+     письменного согласия Лицензиара его нельзя использовать и распространять. Лицензиат прекращает обход,
+     удаляет его результаты и наборы данных, собранные для него, и отвечает по пункту 9.3. Если в результате
+     обхода сохранена часть Единицы, указание авторства Лицензиара в ней обязательно (статья 1265 ГК РФ),
+     но разрешения пользоваться оно не даёт.
+
+6. ВЫЗОВ ЧЕРЕЗ ПОСРЕДНИКА И ЧУЖОЙ КОННЕКТОР
+
+6.1. Лицензия действует на Единицу, как бы до неё ни дошёл Вызов: напрямую, через коннектор Лицензиара,
+     через чужой или открытый коннектор, через навык внедренца, подзаказом другой единицы (закон 4,
+     пункт 4.7).
+6.2. Лицензия коннектора (например, MIT или Apache-2.0) относится только к коду коннектора. Прав на Единицу
+     она не даёт и условий этой лицензии не снимает.
+6.3. Аватар, который вызывает Единицу через Посредника, действует для Лицензиата, и раздел 5 для него
+     действует полностью. Дистилляция через Посредника – тоже дистилляция.
+6.4. Посредник, который встраивает Вызовы Единицы:
+     а) передаёт в каждом Вызове заказ, плательщика и цепочку, чтобы Вызов был записан в журнал (закон 4,
+        пункт 4.7);
+     б) указывает Единицу и эту лицензию среди компонентов своей карточки (закон 3, пункты 3.1, 3.3) и в
+        описании своего шлюза;
+     в) не открывает операций шире описания Шлюза и не снимает его пределов;
+     г) не хранит Результаты, чтобы отдавать их другим лицам вместо Вызовов, и не объединяет доступ многих
+        лиц под одним плательщиком, кроме людей и аватаров одного предприятия.
+6.5. Если Посредник нарушил пункт 6.4, разрешение пункта 3.4 для него прекращается, и Лицензиар вправе
+     закрыть его подключение. Лицензиат, который добросовестно вызывал Единицу через этого Посредника, за его
+     нарушение не отвечает.
+
+7. РЕЗУЛЬТАТЫ И ДАННЫЕ ЛИЦЕНЗИАТА
+
+7.1. Результаты принадлежат Лицензиату. Лицензиар прав на них не приобретает. Если у Лицензиара всё же
+     возникают права на Результаты или их части (например, в них вошёл его шаблон), он предоставляет
+     Лицензиату безвозмездную лицензию на использование этих частей в составе Результатов любым способом,
+     на весь срок исключительного права, по всему миру, с правом сублицензирования. Единственное ограничение –
+     подпункт «б» пункта 5.7.
+7.2. Входные данные Лицензиар и Облако-исполнитель используют только для исполнения Вызова (закон 8,
+     пункт 8.5), хранят не дольше нужного для этого или указанного в карточке, не обучают на них модели без
+     отдельного согласия Лицензиата и обрабатывают персональные данные по праву юрисдикции (статья 14
+     конституции).
+7.3. Лицензиат видит в журнале все свои Вызовы и списания (статья 39 конституции).
+
+8. ЧТО ЛИЦЕНЗИЯ НЕ ОГРАНИЧИВАЕТ
+
+Ничто в этой лицензии не ограничивает:
+     а) права пользователя, которые закон даёт независимо от договора (пункты 1–3 статьи 1280 ГК РФ в части,
+        которую нельзя изменить договором; статьи 5(2), 5(3), 6 и 8 Директивы 2009/24/ЕС; аналогичные нормы
+        других юрисдикций);
+     б) права потребителя по праву его юрисдикции и возврат по статье 33 конституции и закону 7;
+     в) свободу идей, принципов и методов;
+     г) право обратиться в государственный суд (статья 50 конституции).
+
+9. ГАРАНТИИ, ОТВЕТСТВЕННОСТЬ, ЖАЛОБЫ
+
+9.1. Лицензиар гарантирует, что Единица делает заявленное в карточке и не берёт данных и прав сверх
+     объявленного (статья 24 конституции, закон 3). Если она этого не сделала или исполнение оборвалось по
+     вине облака, деньги возвращаются по закону 7. В остальном, насколько позволяет закон, Единица
+     предоставляется «как есть».
+9.2. Ответственность Лицензиара перед Лицензиатом ограничена суммой, которую Лицензиат уплатил за Единицу за
+     12 месяцев до нарушения, кроме умышленного нарушения (пункт 4 статьи 401 ГК РФ), прав потребителя и
+     других случаев, когда закон ограничение запрещает.
+9.3. За нарушение разделов 3–6 Лицензиат возмещает убытки. За нарушение исключительного права Лицензиар
+     вправе вместо убытков требовать компенсацию (статья 1301 ГК РФ). За дистилляцию (пункт 5.6) и обучение
+     замены (подпункт «б» пункта 5.7) Лицензиат платит также неустойку в размере десятикратной розничной цены
+     Вызовов, сделанных с этой целью; убытки взыскиваются в части, не покрытой неустойкой.
+9.4. Жалобы – по адресу из карточки или аватару поддержки продавца (закон 3, пункт 3.1; закон 8, пункт
+     8.6). Продавец отвечает в срок закона 7. Споры между Лицензиатом и Лицензиаром, в том числе о
+     дистилляции, разбирает Арбитраж Федерации (статья 50 конституции), до его создания – арбитр по закону 7,
+     пункт 7.2. Это не лишает стороны права на суд. Подтверждённый обход – также основание для мер Федерации:
+     снять единицы нарушителя с реестра, отозвать ключ его аватара (закон 9, пункты 9.6, 9.7).
+9.5. Подозрение в обходе Лицензиар направляет Лицензиату с доказательствами – аватару Лицензиата по адресу из
+     заказа. Лицензиат отвечает в течение 10 дней. При явной массовой дистилляции Лицензиар вправе
+     приостановить Вызовы по ключу этого аватара до решения спора, сообщив об этом; неизрасходованный аванс за
+     время приостановки не сгорает.
+
+10. СРОК И ПРЕКРАЩЕНИЕ
+
+10.1. Для Вызовов лицензия действует, пока Лицензиат вызывает Единицу и платит за это, или в течение
+     оплаченного периода подписки. Для Установки – в течение срока, указанного в карточке или заказе;
+     если покупка разовая и срок не указан – на весь срок действия исключительного права.
+10.2. Если Лицензиат нарушил лицензию и устранил нарушение в течение 30 дней после уведомления, лицензия
+     сохраняется. Если не устранил – Лицензиар вправе отказаться от договора уведомлением (статья 450.1 ГК
+     РФ). Умышленный обход по пунктам 5.2–5.9 и повторное нарушение дают право отказаться без срока на
+     устранение.
+10.3. После прекращения Лицензиат прекращает Вызовы, удаляет установленные экземпляры и архивные копии.
+     Результаты остаются у Лицензиата. Неизрасходованный аванс возвращается по закону 5 и праву
+     потребителей. Разделы 5, 7, 8 и пункты 9.3–9.5 продолжают действовать.
+10.4. Если Единица снята с реестра (закон 3, пункт 3.5) или Лицензиар прекращает её поддержку, купленное
+     работает до конца оплаченного срока или срока уведомления (статья 35 конституции), иначе деньги
+     возвращаются по закону 7.
+
+11. ПЕРЕДАЧА
+
+11.1. Лицензиат не передаёт лицензию другим лицам. Предприятие сохраняет её при реорганизации.
+11.2. Переход исключительного права к другому лицу не прекращает лицензию (пункт 7 статьи 1235 ГК РФ).
+
+12. ПРАВО
+
+Применяется право юрисдикции, указанной в оферте Лицензиара; если она не указана, – право юрисдикции
+редакции Федерации, в которой зарегистрирован Лицензиар, а для редакции Российской Федерации – право РФ.
+Императивные нормы права Лицензиата о правах пользователя программы и о правах потребителя применяются в
+любом случае.
+
+13. ОСОБЫЕ УСЛОВИЯ
+
+Лицензиар вправе указать в блоке реквизитов, в карточке или в заказе только:
+     а) объём для Установки: серверы, пользователи, вызовы;
+     б) срок для Установки;
+     в) облака, в которых допускается исполнение (статья 26 конституции);
+     г) иной размер неустойки по пункту 9.3 – не выше указанного там;
+     д) запрет Посредников (пункт 3.4) – тогда Единицу нельзя встраивать в чужие навыки и коннекторы.
+Другие изменения создают другую лицензию с другим идентификатором.
+
+14. ВЕРСИИ ЛИЦЕНЗИИ
+
+Новые версии лицензии публикует Федерация в разделе licenses/. Лицензиар вправе выпускать новые версии
+Единицы под новой версией лицензии. Принятая Лицензиатом версия действует для него до конца срока
+(закон 1, пункт 1.4).
+
+====================================================================================================
+PART II. ENGLISH TRANSLATION
+====================================================================================================
+
+0. HOW IT APPLIES
+
+0.1. A rights holder applies this license to its unit of value by stating the identifier
+     LicenseRef-OAF-Proprietary-1.0 in the unit's card in the Federation registry and shipping this file
+     unchanged with the unit. Above the text it fills in only the details block:
+
+       Licensor:  <registry participant and its legal details>
+       Unit:      <card id in the registry>
+       Special terms: <only those allowed by section 13, or "none">
+
+0.2. A modified text is no longer this license and carries a different identifier.
+
+1. DEFINITIONS
+
+1.1. Federation – the Open Avatar Federation; the constitution and laws – in the edition in force when this
+     license is accepted (law 1, item 1.4).
+1.2. Licensor – the rights holder of the Unit, the author named in its card.
+1.3. Unit – the computer program (connector, product or skill) with its versions and updates, and everything
+     the Licensor supplies or runs with it: models and their weights, instructions and prompts, data, tests,
+     non-public documentation. Identified by the card id.
+1.4. Card – the Unit's record in the Federation registry (law 3): distribution, prices, jurisdictions,
+     rights, complaints address.
+1.5. Licensee (you) – the person or enterprise that has accepted this license and on whose behalf the Unit is
+     called or installed. For a Call, it is the payer of the order (law 4, item 4.7). The Licensee includes
+     its avatars and, for an enterprise, its employees, working avatars and contractors acting solely on its
+     instructions and in its interest. Their acts are the Licensee's acts.
+1.6. Gateway – the entry point to the Unit's operations under the description whose address is in the card.
+1.7. Call – a request to a Unit operation through the Gateway under a Federation order, directly or through an
+     Intermediary.
+1.8. Installation – the Licensee receiving the Unit's executable code to run on equipment under its control.
+1.9. Intermediary – a Federation participant whose skill, connector or connection calls the Unit under the
+     Licensee's order: an implementer, a connector author, including the author of an open-source connector.
+1.10. Executing Cloud – a cloud provider the Licensor has entrusted with running the Unit (articles 19, 26 of
+     the constitution).
+1.11. Inputs – what the Licensee passes to the Unit. Outputs – what the Unit returns or produces on a Call or
+     when run by the Licensee.
+1.12. Substitute System – a program, model or service that reproduces a substantial part of the Unit's
+     functions or replaces the Unit for the Licensee or third parties.
+
+2. ACCEPTANCE
+
+2.1. This license is a license agreement (articles 1235, 1286 of the Civil Code of the Russian Federation)
+     concluded by accession (article 1286(5), article 428, article 438(3) of the Civil Code): by the first
+     Call, first payment or Installation, whichever comes first. It forms part of the Licensor's offer
+     (law 1, item 1.2).
+2.2. An avatar accepts this license on behalf of the Licensee within the limits of the key issued to it
+     (article 13 of the constitution). An order signed by an avatar whose chain includes the Unit is
+     acceptance, including when the Unit is called through an Intermediary.
+2.3. Whoever does not agree does not call, pay for or install the Unit.
+
+3. GRANT
+
+The Licensor grants the Licensee a non-exclusive license, without the right to sublicense except under item
+3.4, in the jurisdictions where the Unit is available per its card, for the term under section 10 and for the
+fee under section 4. The mode of use is the one the card allows for the Unit.
+
+3.1. Through the Gateway (run by the Licensor or in a cloud; code is not delivered). The Licensee may call the
+     operations described in the Gateway within the description's limits (rate, volume, time) and payment,
+     for its own needs, including embedding Calls in its own skills, processes and programs. The Licensee
+     receives no copy of the code and may not demand one.
+3.2. By Installation (run on a person's or enterprise's server, in a closed contour, by the avatar). The
+     Licensee may install and run the Unit in object code on equipment under its control – owned or rented
+     and managed by it – within the paid scope (servers, users, calls, term – per the card or order),
+     reproduce it as needed for that, and make archival copies (article 1280(1)(2) of the Civil Code).
+     Changes are allowed only to make the Unit work on the Licensee's hardware and to fix obvious errors
+     (article 1280(1)(1) of the Civil Code); a changed copy is not passed to third parties.
+3.3. A skill run by the Licensee's avatar is delivered under item 3.2. The avatar reads the skill's text only
+     to perform it for the Licensee.
+3.4. Intermediaries. Any Federation participant may embed Calls to the Unit in its skills, connectors and
+     connections (article 31 of the constitution, law 4), subject to section 6. This permission gives the
+     Intermediary no right to use the Unit for itself: for that it becomes a Licensee.
+3.5. The Executing Cloud receives from the Licensor only the right to store and run the Unit to serve Calls.
+     It does not copy, study or pass on the code (article 26 of the constitution). The cloud does not become
+     a Licensee and gets no rights in the Unit for itself.
+3.6. All rights not expressly granted remain with the Licensor (article 1235(1) of the Civil Code).
+
+4. FEE
+
+4.1. The fee and how it is determined are the prices in the card at the time of the Call, purchase or renewal
+     (law 6). Payment is made through Federation mechanisms: an advance to the seller or its agent, a usage
+     record with two signatures in the journal, a reserve before the run (articles 38–40 of the constitution,
+     law 5).
+4.2. If the card declares the Unit free, the license is royalty-free; cloud compute is paid separately
+     (article 25 of the constitution).
+4.3. The Licensee does not interfere with metering: does not disable or forge counters, journal records or
+     signatures.
+
+5. CIRCUMVENTION
+
+5.1. Circumvention is any act whose purpose or result is to obtain the Unit's code, functions or behaviour
+     without complying with this license. Circumvention is prohibited. Below: what counts as circumvention,
+     what does not, and the consequences.
+
+5.2. Decompilation and reverse engineering. You may not decompile, disassemble or decrypt the Unit, extract
+     its code, models, weights, instructions, prompts or data from a copy or through the Gateway, or study the
+     Unit in order to reproduce it. Exception: acts the law permits a user regardless of contract, within the
+     limits and on the conditions of that law: studying ideas and principles during normal operation
+     (article 1280(2) of the Civil Code), decompilation for interoperability with an independently created
+     program (article 1280(3) of the Civil Code; articles 5(2), 5(3), 6 of Directive 2009/24/EC), and other
+     rights that cannot be restricted by contract. What is obtained this way is not used to create a program
+     substantially similar to the Unit. The Licensor provides interface information needed for
+     interoperability within 30 days of the Licensee's request.
+
+5.3. Translation and porting. Translating the Unit or a part of it from one programming language to another
+     and porting it to another platform – manually, with AI or both – is a modification (article 1270(2)(9) of
+     the Civil Code). This license does not permit it.
+
+5.4. Rewriting with access. You may not create a Substitute System using people or models that had access to
+     the Unit's code or parts of it, tests, execution traces or non-public documentation. A "clean room" where
+     any participant, including a model, had such access is not clean.
+
+5.5. Mechanical transformations. Obfuscation, renaming, tool-driven refactoring, changes of style or format do
+     not create a new program: the result remains the Unit and is subject to this license.
+
+5.6. Distillation from Gateway responses. You may not systematically collect Inputs and Outputs – through mass
+     or automated Calls, input enumeration, accumulation of input-output pairs – in order to create, train,
+     fine-tune or tune by evaluation a Substitute System, or pass such a dataset to third parties for that
+     purpose. If the collection clearly exceeds the needs of the Licensee's own tasks and is used to train a
+     model of a similar purpose, distillation is presumed; the Licensee may rebut this. You also may not use
+     Calls to elicit the Unit's hidden instructions, prompts, models or data, or test its security without the
+     Licensor's consent.
+
+5.7. Model training. You may not train, fine-tune or distil models:
+     a) on the Unit's code, tests and non-public documentation;
+     b) on Outputs – if the model serves as a Substitute System.
+     Training models on Outputs for other purposes is allowed (section 7). Loading Unit materials into a
+     model's context to do work under this license is not training, provided the model provider, under the
+     Licensee's terms, does not train its models on that data.
+
+5.8. Leaked code. Whoever obtained the Unit's code, models or texts without the Licensor's permission – from a
+     leak, a breach, in violation of a confidentiality agreement – acquires no rights in them. Translating,
+     porting, modifying them or training on them infringes the Licensor's exclusive right regardless of this
+     license (articles 1229, 1270 of the Civil Code) and, where the Unit is protected as a trade secret
+     (know-how), article 1465 of the Civil Code. A Licensee who comes across such code does not use it and
+     informs the Licensor.
+
+5.9. Circumventing protection and metering. You may not circumvent keys and technical protection measures
+     (article 1299 of the Civil Code), Gateway limits, metering and the journal; use someone else's key; give
+     many persons access to the Unit through one order or one key, other than the Licensee's own people and
+     avatars; remove author and rights holder information (article 1300 of the Civil Code).
+
+5.10. Not circumvention:
+     a) independent implementation by those who had no access to the Unit's code and non-public materials,
+        where the separation can be shown: who (people and models) took part and what was available to them;
+     b) implementing public protocols, interfaces, formats and specifications, including the Gateway
+        description and Federation protocols;
+     c) using ideas, principles, methods and algorithms as such (article 1259(5) of the Civil Code);
+     d) acts the law permits a user regardless of contract (item 5.2, section 8);
+     e) normal use, however frequent, for the Licensee's own tasks;
+     f) comparative testing of the Unit and publishing the results.
+
+5.11. Consequences. The result of circumvention is a modification of the Unit (article 1260 of the Civil Code)
+     or a Substitute System. It may not be used or distributed without the Licensor's written consent. The
+     Licensee stops the circumvention, deletes its results and any datasets collected for it, and is liable
+     under item 9.3. Where a result of circumvention retains a part of the Unit, attribution to the Licensor
+     in it is mandatory (article 1265 of the Civil Code), but attribution grants no right of use.
+
+6. CALLS THROUGH AN INTERMEDIARY OR A THIRD-PARTY CONNECTOR
+
+6.1. This license applies to the Unit however a Call reaches it: directly, through the Licensor's connector,
+     through a third-party or open-source connector, through an implementer's skill, or as a sub-order of
+     another unit (law 4, item 4.7).
+6.2. A connector's license (for example, MIT or Apache-2.0) covers only the connector's code. It grants no
+     rights in the Unit and does not lift the terms of this license.
+6.3. An avatar calling the Unit through an Intermediary acts for the Licensee, and section 5 applies to it in
+     full. Distillation through an Intermediary is still distillation.
+6.4. An Intermediary that embeds Calls to the Unit:
+     a) passes the order, payer and chain with every Call so that it is recorded in the journal (law 4,
+        item 4.7);
+     b) lists the Unit and this license among the components in its card (law 3, items 3.1, 3.3) and in its
+        gateway description;
+     c) does not expose operations beyond the Gateway description and does not lift its limits;
+     d) does not store Outputs to serve them to other persons instead of Calls, and does not pool many persons'
+        access under one payer, other than the people and avatars of one enterprise.
+6.5. If an Intermediary breaches item 6.4, its permission under item 3.4 ends and the Licensor may close its
+     connection. A Licensee that called the Unit through that Intermediary in good faith is not liable for the
+     Intermediary's breach.
+
+7. OUTPUTS AND LICENSEE DATA
+
+7.1. Outputs belong to the Licensee. The Licensor acquires no rights in them. If the Licensor nevertheless has
+     rights in Outputs or parts of them (for example, its template is included), it grants the Licensee a
+     royalty-free license to use those parts as part of the Outputs in any manner, for the full term of the
+     exclusive right, worldwide, with the right to sublicense. The only restriction is item 5.7(b).
+7.2. The Licensor and the Executing Cloud use Inputs only to perform the Call (law 8, item 8.5), keep them no
+     longer than needed for that or stated in the card, do not train models on them without the Licensee's
+     separate consent, and process personal data under the law of the jurisdiction (article 14 of the
+     constitution).
+7.3. The Licensee sees all its Calls and charges in the journal (article 39 of the constitution).
+
+8. WHAT THIS LICENSE DOES NOT RESTRICT
+
+Nothing in this license restricts:
+     a) user rights the law grants regardless of contract (article 1280(1)–(3) of the Civil Code to the extent
+        not variable by contract; articles 5(2), 5(3), 6 and 8 of Directive 2009/24/EC; equivalent rules of
+        other jurisdictions);
+     b) consumer rights under the consumer's law and refunds under article 33 of the constitution and law 7;
+     c) the freedom of ideas, principles and methods;
+     d) the right to go to a state court (article 50 of the constitution).
+
+9. WARRANTY, LIABILITY, COMPLAINTS
+
+9.1. The Licensor warrants that the Unit does what its card declares and takes no data or rights beyond those
+     declared (article 24 of the constitution, law 3). If it does not, or a run breaks off through the
+     cloud's fault, money is refunded under law 7. Otherwise, to the extent the law allows, the Unit is
+     provided "as is".
+9.2. The Licensor's liability to the Licensee is limited to the amount the Licensee paid for the Unit in the
+     12 months before the breach, except for intentional breach (article 401(4) of the Civil Code), consumer
+     rights and other cases where the law prohibits limitation.
+9.3. For breach of sections 3–6 the Licensee compensates losses. For infringement of the exclusive right the
+     Licensor may claim statutory compensation instead of losses (article 1301 of the Civil Code). For
+     distillation (item 5.6) and training a substitute (item 5.7(b)) the Licensee also pays a penalty equal to
+     ten times the retail price of the Calls made for that purpose; losses are recoverable to the extent not
+     covered by the penalty.
+9.4. Complaints go to the address in the card or to the seller's support avatar (law 3, item 3.1; law 8,
+     item 8.6). The seller responds within the time set by law 7. Disputes between the Licensee and the
+     Licensor, including about distillation, are heard by the Federation Arbitration (article 50 of the
+     constitution), and until it exists by an arbitrator under law 7, item 7.2. This does not deprive the
+     parties of the right to a court. Confirmed circumvention is also a ground for Federation measures:
+     removing the infringer's units from the registry and revoking its avatar's key (law 9, items 9.6, 9.7).
+9.5. The Licensor sends a suspicion of circumvention with evidence to the Licensee's avatar at the address in
+     the order. The Licensee responds within 10 days. In case of clear mass distillation the Licensor may
+     suspend Calls under that avatar's key until the dispute is resolved, giving notice; the unused advance is
+     not forfeited for the suspension period.
+
+10. TERM AND TERMINATION
+
+10.1. For Calls, the license lasts while the Licensee calls the Unit and pays for it, or for the paid
+     subscription period. For Installation – for the term stated in the card or order; for a one-time
+     purchase with no term stated – for the full term of the exclusive right.
+10.2. If the Licensee breaches this license and cures the breach within 30 days of notice, the license
+     continues. If not, the Licensor may withdraw from the agreement by notice (article 450.1 of the Civil
+     Code). Intentional circumvention under items 5.2–5.9 and repeated breach allow withdrawal without a cure
+     period.
+10.3. On termination the Licensee stops Calls and deletes installed copies and archival copies. Outputs stay
+     with the Licensee. The unused advance is refunded under law 5 and consumer law. Sections 5, 7, 8 and
+     items 9.3–9.5 survive.
+10.4. If the Unit is withdrawn from the registry (law 3, item 3.5) or the Licensor ends its support, what was
+     bought works until the end of the paid term or notice period (article 35 of the constitution); otherwise
+     money is refunded under law 7.
+
+11. ASSIGNMENT
+
+11.1. The Licensee does not transfer this license to others. An enterprise keeps it on reorganisation.
+11.2. Transfer of the exclusive right to another person does not terminate this license (article 1235(7) of
+     the Civil Code).
+
+12. GOVERNING LAW
+
+The law of the jurisdiction stated in the Licensor's offer applies; if none is stated, the law of the
+jurisdiction of the Federation edition in which the Licensor is registered, and for the Russian Federation
+edition, Russian law. Mandatory rules of the Licensee's law on program users' rights and consumer rights apply
+in any case.
+
+13. SPECIAL TERMS
+
+The Licensor may state in the details block, the card or the order only:
+     a) scope for Installation: servers, users, calls;
+     b) term for Installation;
+     c) clouds where the Unit may run (article 26 of the constitution);
+     d) a different penalty under item 9.3 – not higher than stated there;
+     e) a ban on Intermediaries (item 3.4) – then the Unit may not be embedded in others' skills and
+        connectors.
+Any other change creates a different license with a different identifier.
+
+14. LICENSE VERSIONS
+
+The Federation publishes new versions of this license in licenses/. The Licensor may release new versions of
+the Unit under a new version of the license. The version accepted by the Licensee applies to it until the end
+of its term (law 1, item 1.4).

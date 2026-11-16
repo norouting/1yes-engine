@@ -1,0 +1,306 @@
+// SPDX-License-Identifier: LicenseRef-OAF-Proprietary-1.0
+
+// Код сгенерирован TestXMLSchemaGen (ENGINE_XML_SCHEMA_GEN=1) по вендорским корпусам conform/corpus.json; руками не
+// править.
+package main
+
+// xmlBoolKeys и xmlNumKeys – листовые свойства XML формы и объекта (ключ xmlLeaves), у которых во всех файлах
+// вендорских корпусов значение – только true и false или только число.
+const xmlBoolKeys = `
+form:Attribute/AutoFillAvailableFields form:Attribute/AutoSaveUserSettings form:Attribute/Common
+form:Attribute/DynamicDataRead form:Attribute/GetInvisibleFieldPresentations form:Attribute/MainAttribute
+form:Attribute/ManualQuery form:Attribute/SavedData form:Attribute/Value form:Attribute/alignElementsOfTimeScale
+form:Attribute/autoFullInterval form:Attribute/autoMaxValue form:Attribute/autoMinColumnWidth
+form:Attribute/autoMinRowHeight form:Attribute/autoMinValue form:Attribute/autoOrder form:Attribute/autoText
+form:Attribute/autoTransposition form:Attribute/availableAsField form:Attribute/chartIsInit
+form:Attribute/colorPriority form:Attribute/condition form:Attribute/dataTable form:Attribute/displayCurrentDate
+form:Attribute/displayTimeScaleWrapHeaders form:Attribute/displayWrapHeaders form:Attribute/drawEmpty
+form:Attribute/dtHorLines form:Attribute/dtKeys form:Attribute/dtVerLines form:Attribute/elementsIsInit
+form:Attribute/empty form:Attribute/gaugeLabelsArcDirection form:Attribute/group form:Attribute/hideBaseVal
+form:Attribute/isAutoPointName form:Attribute/isAutoSeriesName form:Attribute/isDataSourceMode
+form:Attribute/isExpand form:Attribute/isGradient form:Attribute/isIndicator form:Attribute/isLight
+form:Attribute/isOutline form:Attribute/isPointsDesign form:Attribute/isRandomizedNewValues
+form:Attribute/isSeriesDesign form:Attribute/isShowLegend form:Attribute/isShowPointsScale
+form:Attribute/isShowScale form:Attribute/isShowScaleVL form:Attribute/isShowSeriesScale form:Attribute/isShowTitle
+form:Attribute/isShowValuesScale form:Attribute/isTransposed form:Attribute/isTransposition form:Attribute/isTrnspCh
+form:Attribute/isTrnspLeg form:Attribute/isTrnspTtl form:Attribute/legendIsInit form:Attribute/legendScrollEnable
+form:Attribute/order form:Attribute/show form:Attribute/showPereodicalLabels form:Attribute/strIsChanged
+form:Attribute/templateMode form:Attribute/testMode form:Attribute/titleIsInit form:Attribute/transparent
+form:Attribute/transparentLabelsBkg form:Attribute/useRestriction form:Attribute/useValuesReverseBehavior
+form:Attribute/valueListAllowed form:Attribute/verticalScrollEnable form:AutoCommandBar/Autofill
+form:Button/AutoMaxHeight form:Button/AutoMaxWidth form:Button/Check form:Button/CommandUniqueness
+form:Button/Common form:Button/DefaultButton form:Button/DefaultItem form:Button/Enabled
+form:Button/HorizontalStretch form:Button/LoadTransparent form:Button/SkipOnInput form:Button/Value
+form:Button/VerticalStretch form:Button/Visible form:ButtonGroup/EnableContentChange form:ButtonGroup/Enabled
+form:ButtonGroup/HorizontalStretch form:ButtonGroup/ReadOnly form:ButtonGroup/VerticalStretch
+form:ButtonGroup/Visible form:CalendarField/AutoMaxHeight form:CalendarField/AutoMaxWidth
+form:CalendarField/HorizontalStretch form:CalendarField/ShowCurrentDate form:CalendarField/ShowMonthsPanel
+form:CalendarField/SkipOnInput form:ChartField/AutoMaxHeight form:ChartField/AutoMaxWidth form:ChartField/Enabled
+form:ChartField/HorizontalStretch form:ChartField/VerticalStretch form:ChartField/Visible
+form:CheckBoxField/AutoCellHeight form:CheckBoxField/AutoEditMode form:CheckBoxField/CellHyperlink
+form:CheckBoxField/Common form:CheckBoxField/DefaultItem form:CheckBoxField/Enabled
+form:CheckBoxField/EqualItemsWidth form:CheckBoxField/LoadTransparent form:CheckBoxField/ReadOnly
+form:CheckBoxField/ShowInFooter form:CheckBoxField/ShowInHeader form:CheckBoxField/SkipOnInput
+form:CheckBoxField/ThreeState form:CheckBoxField/Value form:CheckBoxField/Visible form:Column/Common
+form:Column/Value form:ColumnGroup/Common form:ColumnGroup/EnableContentChange form:ColumnGroup/Enabled
+form:ColumnGroup/HorizontalStretch form:ColumnGroup/LoadTransparent form:ColumnGroup/ReadOnly
+form:ColumnGroup/ShowInHeader form:ColumnGroup/ShowTitle form:ColumnGroup/VerticalStretch form:ColumnGroup/Visible
+form:Command/Common form:Command/LoadTransparent form:Command/ModifiesSavedData form:Command/Value
+form:CommandBar/EnableContentChange form:CommandBar/Enabled form:CommandBar/HorizontalStretch
+form:CommandBar/VerticalStretch form:CommandBar/Visible form:ContextMenu/Autofill form:ExtendedTooltip/AutoMaxHeight
+form:ExtendedTooltip/AutoMaxWidth form:ExtendedTooltip/Enabled form:ExtendedTooltip/HorizontalStretch
+form:ExtendedTooltip/Hyperlink form:ExtendedTooltip/VerticalStretch form:ExtendedTooltip/Visible
+form:FormattedDocumentField/AutoEditMode form:FormattedDocumentField/AutoMaxHeight
+form:FormattedDocumentField/AutoMaxWidth form:FormattedDocumentField/DefaultItem form:FormattedDocumentField/Enabled
+form:FormattedDocumentField/HorizontalStretch form:FormattedDocumentField/ReadOnly
+form:FormattedDocumentField/SkipOnInput form:FormattedDocumentField/VerticalStretch
+form:FormattedDocumentField/Visible form:GanttChartField/DefaultItem form:GanttChartField/HorizontalStretch
+form:GanttChartField/VerticalStretch form:GraphicalSchemaField/DefaultItem form:GraphicalSchemaField/Edit
+form:GraphicalSchemaField/ReadOnly form:HTMLDocumentField/AutoMaxHeight form:HTMLDocumentField/AutoMaxWidth
+form:HTMLDocumentField/DefaultItem form:HTMLDocumentField/Enabled form:HTMLDocumentField/HorizontalStretch
+form:HTMLDocumentField/ReadOnly form:HTMLDocumentField/SkipOnInput form:HTMLDocumentField/VerticalStretch
+form:HTMLDocumentField/Visible form:InputField/AllowInputEmptyMultipleValues form:InputField/AutoCellHeight
+form:InputField/AutoChoiceIncomplete form:InputField/AutoEditMode form:InputField/AutoMarkIncomplete
+form:InputField/AutoMaxHeight form:InputField/AutoMaxWidth form:InputField/CellHyperlink
+form:InputField/ChoiceButton form:InputField/ChoiceListButton form:InputField/ChooseType form:InputField/ClearButton
+form:InputField/Common form:InputField/CreateButton form:InputField/DefaultItem form:InputField/DropListButton
+form:InputField/Enabled form:InputField/ExtendedEdit form:InputField/ExtendedEditMultipleValues
+form:InputField/HorizontalStretch form:InputField/ListChoiceMode form:InputField/LoadTransparent
+form:InputField/MarkNegatives form:InputField/MarkRequiredComplete form:InputField/MultiLine
+form:InputField/OpenButton form:InputField/PasswordMode form:InputField/QuickChoice form:InputField/ReadOnly
+form:InputField/ShowCheckBoxesInDropList form:InputField/ShowInFooter form:InputField/ShowInHeader
+form:InputField/SkipOnInput form:InputField/SpinButton form:InputField/TextEdit form:InputField/TypeDomainEnabled
+form:InputField/Value form:InputField/VerticalStretch form:InputField/Visible form:InputField/Wrap
+form:LabelDecoration/AutoMaxHeight form:LabelDecoration/AutoMaxWidth form:LabelDecoration/Common
+form:LabelDecoration/Enabled form:LabelDecoration/HorizontalStretch form:LabelDecoration/Hyperlink
+form:LabelDecoration/SkipOnInput form:LabelDecoration/Value form:LabelDecoration/VerticalStretch
+form:LabelDecoration/Visible form:LabelField/AutoCellHeight form:LabelField/AutoEditMode
+form:LabelField/AutoMaxHeight form:LabelField/AutoMaxWidth form:LabelField/CellHyperlink form:LabelField/Common
+form:LabelField/DefaultItem form:LabelField/Enabled form:LabelField/Hiperlink form:LabelField/HorizontalStretch
+form:LabelField/LoadTransparent form:LabelField/MarkNegatives form:LabelField/PasswordMode form:LabelField/ReadOnly
+form:LabelField/ShowInFooter form:LabelField/ShowInHeader form:LabelField/SkipOnInput form:LabelField/Value
+form:LabelField/VerticalStretch form:LabelField/Visible form:PDFDocumentField/ReadOnly form:Page/Common
+form:Page/EnableContentChange form:Page/Enabled form:Page/HorizontalStretch form:Page/LoadTransparent
+form:Page/ReadOnly form:Page/ScrollOnCompress form:Page/ShowTitle form:Page/Value form:Page/VerticalStretch
+form:Page/Visible form:Pages/Common form:Pages/EnableContentChange form:Pages/Enabled form:Pages/HorizontalStretch
+form:Pages/ReadOnly form:Pages/VerticalStretch form:Pages/Visible form:PictureDecoration/AutoMaxHeight
+form:PictureDecoration/AutoMaxWidth form:PictureDecoration/EnableDrag form:PictureDecoration/EnableStartDrag
+form:PictureDecoration/Enabled form:PictureDecoration/HorizontalStretch form:PictureDecoration/Hyperlink
+form:PictureDecoration/LoadTransparent form:PictureDecoration/SkipOnInput form:PictureDecoration/VerticalStretch
+form:PictureDecoration/Visible form:PictureDecoration/Zoomable form:PictureField/AutoCellHeight
+form:PictureField/AutoEditMode form:PictureField/AutoMaxHeight form:PictureField/AutoMaxWidth
+form:PictureField/CellHyperlink form:PictureField/Common form:PictureField/DefaultItem form:PictureField/EnableDrag
+form:PictureField/Enabled form:PictureField/HorizontalStretch form:PictureField/Hyperlink
+form:PictureField/LoadTransparent form:PictureField/ReadOnly form:PictureField/ShowInFooter
+form:PictureField/ShowInHeader form:PictureField/SkipOnInput form:PictureField/VerticalStretch
+form:PictureField/Visible form:PictureField/Zoomable form:Popup/Common form:Popup/EnableContentChange
+form:Popup/Enabled form:Popup/HorizontalStretch form:Popup/LoadTransparent form:Popup/ReadOnly
+form:Popup/VerticalStretch form:Popup/Visible form:ProgressBarField/AutoMaxHeight form:ProgressBarField/AutoMaxWidth
+form:ProgressBarField/HorizontalStretch form:ProgressBarField/ReadOnly form:ProgressBarField/ShowPercent
+form:ProgressBarField/Visible form:RadioButtonField/AutoEditMode form:RadioButtonField/Common
+form:RadioButtonField/DefaultItem form:RadioButtonField/Enabled form:RadioButtonField/EqualColumnsWidth
+form:RadioButtonField/MarkRequiredComplete form:RadioButtonField/ReadOnly form:RadioButtonField/SkipOnInput
+form:RadioButtonField/Visible form:SearchControlAddition/AutoMaxWidth form:SearchControlAddition/Enabled
+form:SearchStringAddition/AutoMaxWidth form:SearchStringAddition/Enabled form:SearchStringAddition/HorizontalStretch
+form:SearchStringAddition/Visible form:SpreadSheetDocumentField/AutoMaxHeight
+form:SpreadSheetDocumentField/AutoMaxWidth form:SpreadSheetDocumentField/Common
+form:SpreadSheetDocumentField/DefaultItem form:SpreadSheetDocumentField/Edit
+form:SpreadSheetDocumentField/EnableDrag form:SpreadSheetDocumentField/EnableStartDrag
+form:SpreadSheetDocumentField/Enabled form:SpreadSheetDocumentField/HorizontalScrollBar
+form:SpreadSheetDocumentField/HorizontalStretch form:SpreadSheetDocumentField/Protection
+form:SpreadSheetDocumentField/ReadOnly form:SpreadSheetDocumentField/ShowCellNames
+form:SpreadSheetDocumentField/ShowGrid form:SpreadSheetDocumentField/ShowGroups
+form:SpreadSheetDocumentField/ShowHeaders form:SpreadSheetDocumentField/ShowRowAndColumnNames
+form:SpreadSheetDocumentField/SkipOnInput form:SpreadSheetDocumentField/VerticalScrollBar
+form:SpreadSheetDocumentField/VerticalStretch form:SpreadSheetDocumentField/Visible
+form:Table/AllowGettingCurrentRowURL form:Table/AllowRootChoice form:Table/AutoAddIncomplete
+form:Table/AutoInsertNewRow form:Table/AutoMarkIncomplete form:Table/AutoMaxCardHeight form:Table/AutoMaxHeight
+form:Table/AutoMaxRowsCount form:Table/AutoMaxWidth form:Table/AutoRefresh form:Table/Autofill
+form:Table/ChangeRowOrder form:Table/ChangeRowSet form:Table/ChoiceMode form:Table/Common form:Table/DefaultItem
+form:Table/EnableDrag form:Table/EnableStartDrag form:Table/Enabled form:Table/Footer form:Table/Header
+form:Table/HorizontalLines form:Table/HorizontalLinesBWA form:Table/HorizontalStretch form:Table/LoadTransparent
+form:Table/MultipleChoice form:Table/ReadOnly form:Table/RestoreCurrentRow
+form:Table/SettingsNamedItemDetailedRepresentation form:Table/ShowRoot form:Table/SkipOnInput
+form:Table/UseAlternationRowColor form:Table/UseAlternationRowColorBWA form:Table/VerticalLines
+form:Table/VerticalLinesBWA form:Table/VerticalStretch form:Table/Visible form:TextDocumentField/AutoEditMode
+form:TextDocumentField/AutoMaxHeight form:TextDocumentField/AutoMaxWidth form:TextDocumentField/DefaultItem
+form:TextDocumentField/ReadOnly form:TextDocumentField/VerticalStretch form:TextDocumentField/Visible
+form:TrackBarField/AutoMaxHeight form:TrackBarField/AutoMaxWidth form:TrackBarField/HorizontalStretch
+form:UsualGroup/Collapsed form:UsualGroup/Common form:UsualGroup/EnableContentChange form:UsualGroup/Enabled
+form:UsualGroup/HorizontalStretch form:UsualGroup/ReadOnly form:UsualGroup/ShowAsCard form:UsualGroup/ShowLeftMargin
+form:UsualGroup/ShowTitle form:UsualGroup/United form:UsualGroup/Value form:UsualGroup/VerticalStretch
+form:UsualGroup/Visible form:ViewStatusAddition/AutoMaxWidth form:ViewStatusAddition/Enabled form:form/AutoFillCheck
+form:form/AutoTitle form:form/AutoURL form:form/Common form:form/Customizable form:form/DefaultVisible
+form:form/Enabled form:form/KeyParameter form:form/RepostOnWrite form:form/SaveWindowSettings
+form:form/ShowCloseButton form:form/ShowCommandBar form:form/ShowTitle form:form/Value form:form/use
+obj:AccountingFlag/ExtendedEdit obj:AccountingFlag/FillFromFillingValue obj:AccountingFlag/MarkNegatives
+obj:AccountingFlag/MultiLine obj:AccountingFlag/PasswordMode obj:AccountingRegister/Correspondence
+obj:AccountingRegister/EnableTotalsSplitting obj:AccountingRegister/ExtendedEdit
+obj:AccountingRegister/FillFromFillingValue obj:AccountingRegister/IncludeHelpInContents
+obj:AccountingRegister/MarkNegatives obj:AccountingRegister/MultiLine obj:AccountingRegister/PasswordMode
+obj:AccountingRegister/UseStandardCommands obj:AccumulationRegister/EnableTotalsSplitting
+obj:AccumulationRegister/ExtendedEdit obj:AccumulationRegister/FillFromFillingValue
+obj:AccumulationRegister/IncludeHelpInContents obj:AccumulationRegister/MarkNegatives
+obj:AccumulationRegister/MultiLine obj:AccumulationRegister/PasswordMode
+obj:AccumulationRegister/UseStandardCommands obj:AddressingAttribute/ExtendedEdit
+obj:AddressingAttribute/FillFromFillingValue obj:AddressingAttribute/MarkNegatives obj:AddressingAttribute/MultiLine
+obj:AddressingAttribute/PasswordMode obj:Attribute/ExtendedEdit obj:Attribute/FillFromFillingValue
+obj:Attribute/MarkNegatives obj:Attribute/MultiLine obj:Attribute/PasswordMode obj:Bot/Predefined
+obj:BusinessProcess/Autonumbering obj:BusinessProcess/CheckUnique obj:BusinessProcess/CreateTaskInPrivilegedMode
+obj:BusinessProcess/ExecuteAfterWriteDataHistoryVersionProcessing obj:BusinessProcess/ExtendedEdit
+obj:BusinessProcess/FillFromFillingValue obj:BusinessProcess/IncludeHelpInContents obj:BusinessProcess/MarkNegatives
+obj:BusinessProcess/MultiLine obj:BusinessProcess/PasswordMode
+obj:BusinessProcess/UpdateDataHistoryImmediatelyAfterWrite obj:BusinessProcess/UseStandardCommands
+obj:CalculationRegister/ActionPeriod obj:CalculationRegister/BasePeriod obj:CalculationRegister/ExtendedEdit
+obj:CalculationRegister/FillFromFillingValue obj:CalculationRegister/IncludeHelpInContents
+obj:CalculationRegister/MarkNegatives obj:CalculationRegister/MultiLine obj:CalculationRegister/PasswordMode
+obj:CalculationRegister/UseStandardCommands obj:Catalog/Autonumbering obj:Catalog/CheckUnique
+obj:Catalog/ExecuteAfterWriteDataHistoryVersionProcessing obj:Catalog/ExtendedEdit obj:Catalog/FillFromFillingValue
+obj:Catalog/FoldersOnTop obj:Catalog/Hierarchical obj:Catalog/IncludeHelpInContents obj:Catalog/LimitLevelCount
+obj:Catalog/MarkNegatives obj:Catalog/MultiLine obj:Catalog/PasswordMode
+obj:Catalog/UpdateDataHistoryImmediatelyAfterWrite obj:Catalog/UseStandardCommands
+obj:ChartOfAccounts/AutoOrderByCode obj:ChartOfAccounts/CheckUnique
+obj:ChartOfAccounts/ExecuteAfterWriteDataHistoryVersionProcessing obj:ChartOfAccounts/ExtendedEdit
+obj:ChartOfAccounts/FillFromFillingValue obj:ChartOfAccounts/IncludeHelpInContents obj:ChartOfAccounts/MarkNegatives
+obj:ChartOfAccounts/MultiLine obj:ChartOfAccounts/PasswordMode
+obj:ChartOfAccounts/UpdateDataHistoryImmediatelyAfterWrite obj:ChartOfAccounts/UseStandardCommands
+obj:ChartOfCalculationTypes/ActionPeriodUse
+obj:ChartOfCalculationTypes/ExecuteAfterWriteDataHistoryVersionProcessing obj:ChartOfCalculationTypes/ExtendedEdit
+obj:ChartOfCalculationTypes/FillFromFillingValue obj:ChartOfCalculationTypes/IncludeHelpInContents
+obj:ChartOfCalculationTypes/MarkNegatives obj:ChartOfCalculationTypes/MultiLine
+obj:ChartOfCalculationTypes/PasswordMode obj:ChartOfCalculationTypes/UpdateDataHistoryImmediatelyAfterWrite
+obj:ChartOfCalculationTypes/UseStandardCommands obj:ChartOfCharacteristicTypes/Autonumbering
+obj:ChartOfCharacteristicTypes/CheckUnique
+obj:ChartOfCharacteristicTypes/ExecuteAfterWriteDataHistoryVersionProcessing
+obj:ChartOfCharacteristicTypes/ExtendedEdit obj:ChartOfCharacteristicTypes/FillFromFillingValue
+obj:ChartOfCharacteristicTypes/FoldersOnTop obj:ChartOfCharacteristicTypes/Hierarchical
+obj:ChartOfCharacteristicTypes/IncludeHelpInContents obj:ChartOfCharacteristicTypes/MarkNegatives
+obj:ChartOfCharacteristicTypes/MultiLine obj:ChartOfCharacteristicTypes/PasswordMode
+obj:ChartOfCharacteristicTypes/UpdateDataHistoryImmediatelyAfterWrite
+obj:ChartOfCharacteristicTypes/UseStandardCommands obj:Command/LoadTransparent obj:Command/ModifiesData
+obj:CommandGroup/LoadTransparent obj:CommonAttribute/ExtendedEdit obj:CommonAttribute/FillFromFillingValue
+obj:CommonAttribute/MarkNegatives obj:CommonAttribute/MultiLine obj:CommonAttribute/PasswordMode
+obj:CommonCommand/IncludeHelpInContents obj:CommonCommand/LoadTransparent obj:CommonCommand/ModifiesData
+obj:CommonForm/IncludeHelpInContents obj:CommonForm/UseStandardCommands obj:CommonModule/ClientManagedApplication
+obj:CommonModule/ClientOrdinaryApplication obj:CommonModule/ExternalConnection obj:CommonModule/Global
+obj:CommonModule/Privileged obj:CommonModule/Server obj:CommonModule/ServerCall
+obj:CommonPicture/AvailabilityForAppearance obj:CommonPicture/AvailabilityForChoice
+obj:Configuration/IncludeHelpInContents obj:Configuration/UseManagedFormInOrdinaryApplication
+obj:Configuration/UseOrdinaryFormInManagedApplication obj:Configuration/isCustom obj:Configuration/use
+obj:Constant/ExecuteAfterWriteDataHistoryVersionProcessing obj:Constant/ExtendedEdit obj:Constant/MarkNegatives
+obj:Constant/MultiLine obj:Constant/PasswordMode obj:Constant/UpdateDataHistoryImmediatelyAfterWrite
+obj:Constant/UseStandardCommands obj:DataProcessor/IncludeHelpInContents obj:DataProcessor/UseStandardCommands
+obj:Dimension/Balance obj:Dimension/BaseDimension obj:Dimension/DenyIncompleteValues obj:Dimension/ExtendedEdit
+obj:Dimension/FillFromFillingValue obj:Dimension/MainFilter obj:Dimension/MarkNegatives obj:Dimension/Master
+obj:Dimension/MultiLine obj:Dimension/PasswordMode obj:Dimension/UseInTotals obj:Document/Autonumbering
+obj:Document/CheckUnique obj:Document/ExecuteAfterWriteDataHistoryVersionProcessing obj:Document/ExtendedEdit
+obj:Document/FillFromFillingValue obj:Document/IncludeHelpInContents obj:Document/MarkNegatives
+obj:Document/MultiLine obj:Document/PasswordMode obj:Document/PostInPrivilegedMode
+obj:Document/UnpostInPrivilegedMode obj:Document/UpdateDataHistoryImmediatelyAfterWrite
+obj:Document/UseStandardCommands obj:DocumentJournal/ExtendedEdit obj:DocumentJournal/FillFromFillingValue
+obj:DocumentJournal/IncludeHelpInContents obj:DocumentJournal/MarkNegatives obj:DocumentJournal/MultiLine
+obj:DocumentJournal/PasswordMode obj:DocumentJournal/UseStandardCommands obj:DocumentNumerator/CheckUnique
+obj:Enum/ExtendedEdit obj:Enum/FillFromFillingValue obj:Enum/MarkNegatives obj:Enum/MultiLine obj:Enum/PasswordMode
+obj:Enum/UseStandardCommands obj:ExchangePlan/DistributedInfoBase
+obj:ExchangePlan/ExecuteAfterWriteDataHistoryVersionProcessing obj:ExchangePlan/ExtendedEdit
+obj:ExchangePlan/FillFromFillingValue obj:ExchangePlan/IncludeConfigurationExtensions
+obj:ExchangePlan/IncludeHelpInContents obj:ExchangePlan/MarkNegatives obj:ExchangePlan/MultiLine
+obj:ExchangePlan/PasswordMode obj:ExchangePlan/UpdateDataHistoryImmediatelyAfterWrite
+obj:ExchangePlan/UseStandardCommands obj:ExtDimensionAccountingFlag/ExtendedEdit
+obj:ExtDimensionAccountingFlag/FillFromFillingValue obj:ExtDimensionAccountingFlag/MarkNegatives
+obj:ExtDimensionAccountingFlag/MultiLine obj:ExtDimensionAccountingFlag/PasswordMode
+obj:FilterCriterion/UseStandardCommands obj:FunctionalOption/PrivilegedGetMode
+obj:InformationRegister/EnableTotalsSliceFirst obj:InformationRegister/EnableTotalsSliceLast
+obj:InformationRegister/ExecuteAfterWriteDataHistoryVersionProcessing obj:InformationRegister/ExtendedEdit
+obj:InformationRegister/FillFromFillingValue obj:InformationRegister/IncludeHelpInContents
+obj:InformationRegister/MainFilterOnPeriod obj:InformationRegister/MarkNegatives obj:InformationRegister/MultiLine
+obj:InformationRegister/PasswordMode obj:InformationRegister/UpdateDataHistoryImmediatelyAfterWrite
+obj:InformationRegister/UseStandardCommands obj:IntegrationServiceChannel/Transactioned obj:Operation/Nillable
+obj:Operation/Transactioned obj:Parameter/Nillable obj:Report/IncludeHelpInContents obj:Report/UseStandardCommands
+obj:Resource/Balance obj:Resource/ExtendedEdit obj:Resource/FillFromFillingValue obj:Resource/MarkNegatives
+obj:Resource/MultiLine obj:Resource/PasswordMode obj:ScheduledJob/Predefined obj:ScheduledJob/Use
+obj:Subsystem/IncludeHelpInContents obj:Subsystem/IncludeInCommandInterface obj:Subsystem/LoadTransparent
+obj:Subsystem/UseOneCommand obj:TabularSection/ExtendedEdit obj:TabularSection/FillFromFillingValue
+obj:TabularSection/MarkNegatives obj:TabularSection/MultiLine obj:TabularSection/PasswordMode obj:Task/Autonumbering
+obj:Task/CheckUnique obj:Task/ExecuteAfterWriteDataHistoryVersionProcessing obj:Task/ExtendedEdit
+obj:Task/FillFromFillingValue obj:Task/IncludeHelpInContents obj:Task/MarkNegatives obj:Task/MultiLine
+obj:Task/PasswordMode obj:Task/UpdateDataHistoryImmediatelyAfterWrite obj:Task/UseStandardCommands obj:obj/Common
+obj:obj/LoadTransparent obj:obj/Value
+`
+
+const xmlNumKeys = `
+form:Attribute/Digits form:Attribute/FractionDigits form:Attribute/Length form:Attribute/baseData
+form:Attribute/baseVal form:Attribute/beginColumn form:Attribute/beginGaugeAngle form:Attribute/beginRow
+form:Attribute/bottom form:Attribute/c form:Attribute/cacheKey form:Attribute/curPoint form:Attribute/curSeries
+form:Attribute/currentLevel form:Attribute/defaultFormatIndex form:Attribute/endColumn form:Attribute/endGaugeAngle
+form:Attribute/endRow form:Attribute/extKey form:Attribute/fixedVariantInterval form:Attribute/funnelGapSumPercent
+form:Attribute/funnelNeckHeightPercent form:Attribute/funnelNeckWidthPercent form:Attribute/gaugeBushThickness
+form:Attribute/gaugeThickness form:Attribute/h form:Attribute/height form:Attribute/index form:Attribute/interval
+form:Attribute/itemKey form:Attribute/key form:Attribute/labelAngle form:Attribute/left form:Attribute/leftKey
+form:Attribute/linkItem form:Attribute/maxLabelRows form:Attribute/maxSeries form:Attribute/maxSeriesPrc
+form:Attribute/minColumnWidth form:Attribute/minRowHeight form:Attribute/noneVariantChars form:Attribute/parentKey
+form:Attribute/periodicVariantRepetition form:Attribute/pointsCurId form:Attribute/r form:Attribute/realPiePoint
+form:Attribute/realPointCount form:Attribute/realSeriesCount form:Attribute/realStockSeries
+form:Attribute/rebuildTime form:Attribute/right form:Attribute/rightKey form:Attribute/seriesCurId
+form:Attribute/size form:Attribute/splineStrain form:Attribute/ticks form:Attribute/timeScaleWrapBeginIndent
+form:Attribute/timeScaleWrapEndIndent form:Attribute/top form:Attribute/translucencePercent
+form:Attribute/userMaxValue form:Attribute/userMinValue form:Attribute/vgRows form:Attribute/w form:Attribute/width
+form:Button/Height form:Button/MaxHeight form:Button/MaxWidth form:Button/TitleHeight form:Button/Width
+form:ButtonGroup/Width form:CalendarField/Height form:CalendarField/HeightInMonths form:CalendarField/Width
+form:CalendarField/WidthInMonths form:ChartField/Height form:ChartField/MaxHeight form:ChartField/MaxWidth
+form:ChartField/Width form:CheckBoxField/ItemHeight form:CheckBoxField/ItemTitleHeight form:CheckBoxField/ItemWidth
+form:CheckBoxField/TitleHeight form:Column/Digits form:Column/FractionDigits form:Column/Length
+form:ColumnGroup/Height form:ColumnGroup/Width form:CommandBar/Height form:CommandBar/Width
+form:ExtendedTooltip/Height form:ExtendedTooltip/MaxHeight form:ExtendedTooltip/MaxWidth
+form:ExtendedTooltip/TitleHeight form:ExtendedTooltip/Width form:FormattedDocumentField/Height
+form:FormattedDocumentField/MaxWidth form:FormattedDocumentField/Width form:GanttChartField/Height
+form:GanttChartField/Width form:GraphicalSchemaField/Height form:GraphicalSchemaField/Width
+form:HTMLDocumentField/Height form:HTMLDocumentField/MaxHeight form:HTMLDocumentField/MaxWidth
+form:HTMLDocumentField/Width form:InputField/CheckState form:InputField/ChoiceListHeight form:InputField/Digits
+form:InputField/DropListWidth form:InputField/FractionDigits form:InputField/Height form:InputField/Length
+form:InputField/LinkItem form:InputField/MaxHeight form:InputField/MaxWidth form:InputField/TitleHeight
+form:InputField/Width form:LabelDecoration/Height form:LabelDecoration/MaxHeight form:LabelDecoration/MaxWidth
+form:LabelDecoration/TitleHeight form:LabelDecoration/Width form:LabelField/Height form:LabelField/MaxHeight
+form:LabelField/MaxWidth form:LabelField/TitleHeight form:LabelField/Width form:PDFDocumentField/Height
+form:PDFDocumentField/Width form:Page/Height form:Page/Width form:Pages/Height form:Pages/Width
+form:PictureDecoration/Height form:PictureDecoration/ImageScale form:PictureDecoration/MaxHeight
+form:PictureDecoration/MaxWidth form:PictureDecoration/Width form:PictureField/Height form:PictureField/MaxHeight
+form:PictureField/MaxWidth form:PictureField/TitleHeight form:PictureField/Width form:Popup/Height form:Popup/Width
+form:ProgressBarField/MaxValue form:ProgressBarField/Width form:RadioButtonField/CheckState
+form:RadioButtonField/ColumnsCount form:RadioButtonField/ItemHeight form:RadioButtonField/ItemTitleHeight
+form:RadioButtonField/ItemWidth form:RadioButtonField/TitleHeight form:SearchControlAddition/Width
+form:SearchStringAddition/MaxWidth form:SearchStringAddition/Width form:SpreadSheetDocumentField/Height
+form:SpreadSheetDocumentField/MaxHeight form:SpreadSheetDocumentField/MaxWidth form:SpreadSheetDocumentField/Width
+form:Table/AutoRefreshPeriod form:Table/FooterHeight form:Table/HeaderHeight form:Table/Height
+form:Table/HeightInTableRows form:Table/MaxHeight form:Table/MaxRowsCount form:Table/MaxWidth form:Table/TitleHeight
+form:Table/Width form:TextDocumentField/Height form:TextDocumentField/MaxHeight form:TextDocumentField/MaxWidth
+form:TextDocumentField/Width form:TrackBarField/Height form:TrackBarField/LargeStep form:TrackBarField/MarkingStep
+form:TrackBarField/MaxValue form:TrackBarField/MaxWidth form:TrackBarField/MinValue form:TrackBarField/Step
+form:TrackBarField/Width form:UsualGroup/Height form:UsualGroup/Width form:form/CheckState form:form/Digits
+form:form/FractionDigits form:form/Height form:form/Index form:form/Length form:form/Scale form:form/Width
+obj:AccountingRegister/LinkItem obj:AccountingRegister/PeriodAdjustmentLength obj:Attribute/Digits
+obj:Attribute/FractionDigits obj:Attribute/Length obj:Attribute/LinkItem obj:BusinessProcess/NumberLength
+obj:Catalog/CodeLength obj:Catalog/DescriptionLength obj:Catalog/LevelCount obj:Catalog/MultipleValuesKeyField
+obj:Catalog/MultipleValuesOrderField obj:Catalog/MultipleValuesUseField obj:ChartOfAccounts/CodeLength
+obj:ChartOfAccounts/DescriptionLength obj:ChartOfAccounts/MaxExtDimensionCount
+obj:ChartOfAccounts/MultipleValuesKeyField obj:ChartOfAccounts/MultipleValuesOrderField
+obj:ChartOfAccounts/MultipleValuesUseField obj:ChartOfAccounts/OrderLength obj:ChartOfCalculationTypes/CodeLength
+obj:ChartOfCalculationTypes/DataPathField obj:ChartOfCalculationTypes/DescriptionLength
+obj:ChartOfCalculationTypes/MultipleValuesKeyField obj:ChartOfCalculationTypes/MultipleValuesOrderField
+obj:ChartOfCalculationTypes/MultipleValuesUseField obj:ChartOfCharacteristicTypes/CodeLength
+obj:ChartOfCharacteristicTypes/DataPathField obj:ChartOfCharacteristicTypes/DescriptionLength
+obj:ChartOfCharacteristicTypes/Digits obj:ChartOfCharacteristicTypes/FractionDigits
+obj:ChartOfCharacteristicTypes/Length obj:ChartOfCharacteristicTypes/MultipleValuesKeyField
+obj:ChartOfCharacteristicTypes/MultipleValuesOrderField obj:ChartOfCharacteristicTypes/MultipleValuesUseField
+obj:CommonAttribute/Digits obj:CommonAttribute/FractionDigits obj:CommonAttribute/Length obj:Constant/Digits
+obj:Constant/FractionDigits obj:Constant/Length obj:Constant/Mask obj:DefinedType/Digits
+obj:DefinedType/FractionDigits obj:DefinedType/Length obj:Dimension/Digits obj:Dimension/FractionDigits
+obj:Dimension/Length obj:Dimension/LinkItem obj:Document/MultipleValuesKeyField
+obj:Document/MultipleValuesOrderField obj:Document/MultipleValuesUseField obj:Document/NumberLength
+obj:DocumentNumerator/NumberLength obj:ExchangePlan/CodeLength obj:ExchangePlan/DescriptionLength
+obj:FilterCriterion/Length obj:HTTPService/SessionMaxAge obj:Resource/Digits obj:Resource/FractionDigits
+obj:Resource/Length obj:Resource/LinkItem obj:ScheduledJob/RestartCountOnFailure
+obj:ScheduledJob/RestartIntervalOnFailure obj:SessionParameter/Digits obj:SessionParameter/FractionDigits
+obj:SessionParameter/Length obj:TabularSection/LineNumberLength obj:Task/DescriptionLength obj:Task/NumberLength
+obj:WebService/CheckState obj:WebService/SessionMaxAge obj:obj/Height obj:obj/height
+`

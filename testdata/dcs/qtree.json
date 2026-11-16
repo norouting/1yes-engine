@@ -1,0 +1,1301 @@
+{
+"order_out": [
+{
+"names": [
+"К",
+"С",
+"Р"
+],
+"order": [
+[
+[
+"path",
+[
+"К"
+]
+],
+false
+]
+],
+"rows": [
+[
+3,
+"б",
+{
+"$": "NULL"
+}
+],
+[
+1,
+"А",
+null
+],
+[
+2,
+"а",
+5
+],
+[
+1,
+"в",
+true
+],
+[
+null,
+"Б",
+{
+"F": "2.5"
+}
+],
+[
+{
+"@": "Date",
+"s": "20240101000000"
+},
+"г",
+{
+"@": "Ref",
+"kind": "sample",
+"type": "справочникссылка.x",
+"name": "10",
+"pres": null,
+"new": false,
+"born": false
+}
+],
+[
+{
+"@": "Ref",
+"kind": "sample",
+"type": "справочникссылка.x",
+"name": "2",
+"pres": null,
+"new": false,
+"born": false
+},
+"д",
+{
+"@": "Ref",
+"kind": "empty",
+"type": "справочникссылка.x",
+"name": "",
+"pres": null,
+"new": false,
+"born": false
+}
+]
+],
+"want": {
+"ok": [
+[
+null,
+"Б",
+{
+"F": "2.5"
+}
+],
+[
+1,
+"А",
+null
+],
+[
+1,
+"в",
+true
+],
+[
+2,
+"а",
+5
+],
+[
+3,
+"б",
+{
+"$": "NULL"
+}
+],
+[
+{
+"@": "Date",
+"s": "20240101000000"
+},
+"г",
+{
+"@": "Ref",
+"kind": "sample",
+"type": "справочникссылка.x",
+"name": "10",
+"pres": null,
+"new": false,
+"born": false
+}
+],
+[
+{
+"@": "Ref",
+"kind": "sample",
+"type": "справочникссылка.x",
+"name": "2",
+"pres": null,
+"new": false,
+"born": false
+},
+"д",
+{
+"@": "Ref",
+"kind": "empty",
+"type": "справочникссылка.x",
+"name": "",
+"pres": null,
+"new": false,
+"born": false
+}
+]
+]
+}
+},
+{
+"names": [
+"К",
+"С",
+"Р"
+],
+"order": [
+[
+[
+"path",
+[
+"Т",
+"с"
+]
+],
+true
+]
+],
+"rows": [
+[
+3,
+"б",
+{
+"$": "NULL"
+}
+],
+[
+1,
+"А",
+null
+],
+[
+2,
+"а",
+5
+],
+[
+1,
+"в",
+true
+],
+[
+null,
+"Б",
+{
+"F": "2.5"
+}
+],
+[
+{
+"@": "Date",
+"s": "20240101000000"
+},
+"г",
+{
+"@": "Ref",
+"kind": "sample",
+"type": "справочникссылка.x",
+"name": "10",
+"pres": null,
+"new": false,
+"born": false
+}
+],
+[
+{
+"@": "Ref",
+"kind": "sample",
+"type": "справочникссылка.x",
+"name": "2",
+"pres": null,
+"new": false,
+"born": false
+},
+"д",
+{
+"@": "Ref",
+"kind": "empty",
+"type": "справочникссылка.x",
+"name": "",
+"pres": null,
+"new": false,
+"born": false
+}
+]
+],
+"want": {
+"ok": [
+[
+{
+"@": "Ref",
+"kind": "sample",
+"type": "справочникссылка.x",
+"name": "2",
+"pres": null,
+"new": false,
+"born": false
+},
+"д",
+{
+"@": "Ref",
+"kind": "empty",
+"type": "справочникссылка.x",
+"name": "",
+"pres": null,
+"new": false,
+"born": false
+}
+],
+[
+{
+"@": "Date",
+"s": "20240101000000"
+},
+"г",
+{
+"@": "Ref",
+"kind": "sample",
+"type": "справочникссылка.x",
+"name": "10",
+"pres": null,
+"new": false,
+"born": false
+}
+],
+[
+1,
+"в",
+true
+],
+[
+3,
+"б",
+{
+"$": "NULL"
+}
+],
+[
+null,
+"Б",
+{
+"F": "2.5"
+}
+],
+[
+1,
+"А",
+null
+],
+[
+2,
+"а",
+5
+]
+]
+}
+},
+{
+"names": [
+"К",
+"С",
+"Р"
+],
+"order": [
+[
+[
+"path",
+[
+"С"
+]
+],
+false
+],
+[
+[
+"path",
+[
+"К"
+]
+],
+true
+]
+],
+"rows": [
+[
+3,
+"б",
+{
+"$": "NULL"
+}
+],
+[
+1,
+"А",
+null
+],
+[
+2,
+"а",
+5
+],
+[
+1,
+"в",
+true
+],
+[
+null,
+"Б",
+{
+"F": "2.5"
+}
+],
+[
+{
+"@": "Date",
+"s": "20240101000000"
+},
+"г",
+{
+"@": "Ref",
+"kind": "sample",
+"type": "справочникссылка.x",
+"name": "10",
+"pres": null,
+"new": false,
+"born": false
+}
+],
+[
+{
+"@": "Ref",
+"kind": "sample",
+"type": "справочникссылка.x",
+"name": "2",
+"pres": null,
+"new": false,
+"born": false
+},
+"д",
+{
+"@": "Ref",
+"kind": "empty",
+"type": "справочникссылка.x",
+"name": "",
+"pres": null,
+"new": false,
+"born": false
+}
+]
+],
+"want": {
+"ok": [
+[
+2,
+"а",
+5
+],
+[
+1,
+"А",
+null
+],
+[
+3,
+"б",
+{
+"$": "NULL"
+}
+],
+[
+null,
+"Б",
+{
+"F": "2.5"
+}
+],
+[
+1,
+"в",
+true
+],
+[
+{
+"@": "Date",
+"s": "20240101000000"
+},
+"г",
+{
+"@": "Ref",
+"kind": "sample",
+"type": "справочникссылка.x",
+"name": "10",
+"pres": null,
+"new": false,
+"born": false
+}
+],
+[
+{
+"@": "Ref",
+"kind": "sample",
+"type": "справочникссылка.x",
+"name": "2",
+"pres": null,
+"new": false,
+"born": false
+},
+"д",
+{
+"@": "Ref",
+"kind": "empty",
+"type": "справочникссылка.x",
+"name": "",
+"pres": null,
+"new": false,
+"born": false
+}
+]
+]
+}
+},
+{
+"names": [
+"К",
+"С",
+"Р"
+],
+"order": [
+[
+[
+"lit",
+[
+"num",
+{
+"F": "1.0"
+}
+]
+],
+false
+],
+[
+[
+"path",
+[
+"Нет"
+]
+],
+false
+]
+],
+"rows": [
+[
+3,
+"б",
+{
+"$": "NULL"
+}
+],
+[
+1,
+"А",
+null
+],
+[
+2,
+"а",
+5
+],
+[
+1,
+"в",
+true
+],
+[
+null,
+"Б",
+{
+"F": "2.5"
+}
+],
+[
+{
+"@": "Date",
+"s": "20240101000000"
+},
+"г",
+{
+"@": "Ref",
+"kind": "sample",
+"type": "справочникссылка.x",
+"name": "10",
+"pres": null,
+"new": false,
+"born": false
+}
+],
+[
+{
+"@": "Ref",
+"kind": "sample",
+"type": "справочникссылка.x",
+"name": "2",
+"pres": null,
+"new": false,
+"born": false
+},
+"д",
+{
+"@": "Ref",
+"kind": "empty",
+"type": "справочникссылка.x",
+"name": "",
+"pres": null,
+"new": false,
+"born": false
+}
+]
+],
+"want": {
+"ok": [
+[
+3,
+"б",
+{
+"$": "NULL"
+}
+],
+[
+1,
+"А",
+null
+],
+[
+2,
+"а",
+5
+],
+[
+1,
+"в",
+true
+],
+[
+null,
+"Б",
+{
+"F": "2.5"
+}
+],
+[
+{
+"@": "Date",
+"s": "20240101000000"
+},
+"г",
+{
+"@": "Ref",
+"kind": "sample",
+"type": "справочникссылка.x",
+"name": "10",
+"pres": null,
+"new": false,
+"born": false
+}
+],
+[
+{
+"@": "Ref",
+"kind": "sample",
+"type": "справочникссылка.x",
+"name": "2",
+"pres": null,
+"new": false,
+"born": false
+},
+"д",
+{
+"@": "Ref",
+"kind": "empty",
+"type": "справочникссылка.x",
+"name": "",
+"pres": null,
+"new": false,
+"born": false
+}
+]
+]
+}
+},
+{
+"names": [
+"К",
+"С",
+"Р"
+],
+"order": [
+[
+[
+"path",
+[
+"р"
+]
+],
+true
+]
+],
+"rows": [
+[
+3,
+"б",
+{
+"$": "NULL"
+}
+],
+[
+1,
+"А",
+null
+],
+[
+2,
+"а",
+5
+],
+[
+1,
+"в",
+true
+],
+[
+null,
+"Б",
+{
+"F": "2.5"
+}
+],
+[
+{
+"@": "Date",
+"s": "20240101000000"
+},
+"г",
+{
+"@": "Ref",
+"kind": "sample",
+"type": "справочникссылка.x",
+"name": "10",
+"pres": null,
+"new": false,
+"born": false
+}
+],
+[
+{
+"@": "Ref",
+"kind": "sample",
+"type": "справочникссылка.x",
+"name": "2",
+"pres": null,
+"new": false,
+"born": false
+},
+"д",
+{
+"@": "Ref",
+"kind": "empty",
+"type": "справочникссылка.x",
+"name": "",
+"pres": null,
+"new": false,
+"born": false
+}
+]
+],
+"want": {
+"ok": [
+[
+{
+"@": "Date",
+"s": "20240101000000"
+},
+"г",
+{
+"@": "Ref",
+"kind": "sample",
+"type": "справочникссылка.x",
+"name": "10",
+"pres": null,
+"new": false,
+"born": false
+}
+],
+[
+{
+"@": "Ref",
+"kind": "sample",
+"type": "справочникссылка.x",
+"name": "2",
+"pres": null,
+"new": false,
+"born": false
+},
+"д",
+{
+"@": "Ref",
+"kind": "empty",
+"type": "справочникссылка.x",
+"name": "",
+"pres": null,
+"new": false,
+"born": false
+}
+],
+[
+2,
+"а",
+5
+],
+[
+null,
+"Б",
+{
+"F": "2.5"
+}
+],
+[
+1,
+"в",
+true
+],
+[
+3,
+"б",
+{
+"$": "NULL"
+}
+],
+[
+1,
+"А",
+null
+]
+]
+}
+},
+{
+"names": [
+"к",
+"К",
+"Р"
+],
+"order": [
+[
+[
+"path",
+[
+"К"
+]
+],
+true
+]
+],
+"rows": [
+[
+3,
+"б",
+{
+"$": "NULL"
+}
+],
+[
+1,
+"А",
+null
+],
+[
+2,
+"а",
+5
+],
+[
+1,
+"в",
+true
+],
+[
+null,
+"Б",
+{
+"F": "2.5"
+}
+],
+[
+{
+"@": "Date",
+"s": "20240101000000"
+},
+"г",
+{
+"@": "Ref",
+"kind": "sample",
+"type": "справочникссылка.x",
+"name": "10",
+"pres": null,
+"new": false,
+"born": false
+}
+],
+[
+{
+"@": "Ref",
+"kind": "sample",
+"type": "справочникссылка.x",
+"name": "2",
+"pres": null,
+"new": false,
+"born": false
+},
+"д",
+{
+"@": "Ref",
+"kind": "empty",
+"type": "справочникссылка.x",
+"name": "",
+"pres": null,
+"new": false,
+"born": false
+}
+]
+],
+"want": {
+"ok": [
+[
+{
+"@": "Ref",
+"kind": "sample",
+"type": "справочникссылка.x",
+"name": "2",
+"pres": null,
+"new": false,
+"born": false
+},
+"д",
+{
+"@": "Ref",
+"kind": "empty",
+"type": "справочникссылка.x",
+"name": "",
+"pres": null,
+"new": false,
+"born": false
+}
+],
+[
+{
+"@": "Date",
+"s": "20240101000000"
+},
+"г",
+{
+"@": "Ref",
+"kind": "sample",
+"type": "справочникссылка.x",
+"name": "10",
+"pres": null,
+"new": false,
+"born": false
+}
+],
+[
+3,
+"б",
+{
+"$": "NULL"
+}
+],
+[
+2,
+"а",
+5
+],
+[
+1,
+"А",
+null
+],
+[
+1,
+"в",
+true
+],
+[
+null,
+"Б",
+{
+"F": "2.5"
+}
+]
+]
+}
+},
+{
+"names": [
+"К",
+"С",
+"Р"
+],
+"order": [],
+"rows": [
+[
+3,
+"б",
+{
+"$": "NULL"
+}
+],
+[
+1,
+"А",
+null
+],
+[
+2,
+"а",
+5
+],
+[
+1,
+"в",
+true
+],
+[
+null,
+"Б",
+{
+"F": "2.5"
+}
+],
+[
+{
+"@": "Date",
+"s": "20240101000000"
+},
+"г",
+{
+"@": "Ref",
+"kind": "sample",
+"type": "справочникссылка.x",
+"name": "10",
+"pres": null,
+"new": false,
+"born": false
+}
+],
+[
+{
+"@": "Ref",
+"kind": "sample",
+"type": "справочникссылка.x",
+"name": "2",
+"pres": null,
+"new": false,
+"born": false
+},
+"д",
+{
+"@": "Ref",
+"kind": "empty",
+"type": "справочникссылка.x",
+"name": "",
+"pres": null,
+"new": false,
+"born": false
+}
+]
+],
+"want": {
+"ok": [
+[
+3,
+"б",
+{
+"$": "NULL"
+}
+],
+[
+1,
+"А",
+null
+],
+[
+2,
+"а",
+5
+],
+[
+1,
+"в",
+true
+],
+[
+null,
+"Б",
+{
+"F": "2.5"
+}
+],
+[
+{
+"@": "Date",
+"s": "20240101000000"
+},
+"г",
+{
+"@": "Ref",
+"kind": "sample",
+"type": "справочникссылка.x",
+"name": "10",
+"pres": null,
+"new": false,
+"born": false
+}
+],
+[
+{
+"@": "Ref",
+"kind": "sample",
+"type": "справочникссылка.x",
+"name": "2",
+"pres": null,
+"new": false,
+"born": false
+},
+"д",
+{
+"@": "Ref",
+"kind": "empty",
+"type": "справочникссылка.x",
+"name": "",
+"pres": null,
+"new": false,
+"born": false
+}
+]
+]
+}
+}
+],
+"dcx_hints": [
+{
+"filter": null,
+"want": {
+"ok": []
+}
+},
+{
+"filter": [],
+"want": {
+"ok": []
+}
+},
+{
+"filter": [
+[
+"cmp",
+"Поле",
+"equal",
+1
+]
+],
+"want": {
+"ok": [
+[
+"поле",
+[
+1
+]
+]
+]
+}
+},
+{
+"filter": [
+[
+"cmp",
+"Поле.",
+"inlist",
+"x"
+],
+[
+"cmp",
+"Поле",
+"equal",
+2
+]
+],
+"want": {
+"ok": [
+[
+"поле",
+[
+"x",
+2
+]
+]
+]
+}
+},
+{
+"filter": [
+[
+"grp",
+"and",
+[
+[
+"cmp",
+"А",
+"inhierarchy",
+"a"
+],
+[
+"grp",
+"or",
+[
+[
+"cmp",
+"б",
+"inlistbyhierarchy",
+3
+]
+]
+]
+]
+]
+],
+"want": {
+"ok": [
+[
+"а",
+[
+"a"
+]
+],
+[
+"б",
+[
+3
+]
+]
+]
+}
+},
+{
+"filter": [
+[
+"cmp",
+"А",
+"notequal",
+1
+],
+[
+"cmp",
+"...",
+"equal",
+4
+],
+[
+"cmp",
+"",
+"equal",
+5
+],
+[
+"cmp",
+null,
+"equal",
+1
+]
+],
+"want": {
+"ok": [
+[
+"...",
+[
+4
+]
+],
+[
+"",
+[
+5
+]
+]
+]
+}
+},
+{
+"filter": [
+[
+"cmp",
+"А",
+"equal",
+{
+"$": "U"
+}
+],
+[
+"cmp",
+"А",
+"equal",
+null
+],
+[
+"cmp",
+"Б",
+"equal",
+{
+"$": "NULL"
+}
+]
+],
+"want": {
+"ok": [
+[
+"а",
+[
+null
+]
+],
+[
+"б",
+[
+{
+"$": "NULL"
+}
+]
+]
+]
+}
+}
+]
+}

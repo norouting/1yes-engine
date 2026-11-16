@@ -1,0 +1,1064 @@
+[
+{
+"line": "Полные права; granted: нет явных прав (все, кроме запрещенных); denied: Delete",
+"out": {
+"role": "Полные права",
+"granted": [],
+"denied": [
+"Delete"
+],
+"restricted": [],
+"rules": [],
+"denylist": true
+}
+},
+{
+"line": "Менеджер; granted: Read, Insert (в т.ч. интерактивно), Update, Posting; denied: Delete; restricted: Read, Update (Правило 1, Правило 2)",
+"out": {
+"role": "Менеджер",
+"granted": [
+[
+"Read",
+false
+],
+[
+"Insert",
+true
+],
+[
+"Update",
+false
+],
+[
+"Posting",
+false
+]
+],
+"denied": [
+"Delete"
+],
+"restricted": [
+"Read",
+"Update"
+],
+"rules": [
+"Правило 1",
+"Правило 2"
+],
+"denylist": false
+}
+},
+{
+"line": "Читатель; granted: Read; restricted: Read (Правило 3)",
+"out": {
+"role": "Читатель",
+"granted": [
+[
+"Read",
+false
+]
+],
+"denied": [],
+"restricted": [
+"Read"
+],
+"rules": [
+"Правило 3"
+],
+"denylist": false
+}
+},
+{
+"line": "Аудитор; granted: View, Edit (в т.ч. интерактивно), InteractiveDelete",
+"out": {
+"role": "Аудитор",
+"granted": [
+[
+"View",
+false
+],
+[
+"Edit",
+true
+],
+[
+"InteractiveDelete",
+false
+]
+],
+"denied": [],
+"restricted": [],
+"rules": [],
+"denylist": false
+}
+},
+{
+"line": "Пустая; granted: ",
+"out": {
+"role": "Пустая",
+"granted": [],
+"denied": [],
+"restricted": [],
+"rules": [],
+"denylist": false
+}
+},
+{
+"line": "Без прав; granted: ; denied: Read, Insert",
+"out": {
+"role": "Без прав",
+"granted": [],
+"denied": [
+"Read",
+"Insert"
+],
+"restricted": [],
+"rules": [],
+"denylist": false
+}
+},
+{
+"line": "Только запреты; granted: Read; denied: Update; denied: Delete",
+"out": {
+"role": "Только запреты",
+"granted": [
+[
+"Read",
+false
+]
+],
+"denied": [
+"Update"
+],
+"restricted": [],
+"rules": [],
+"denylist": false
+}
+},
+{
+"line": "Ограничения; granted: Read; restricted: Read, Insert (Правило 10), Update (Правило 2)",
+"out": {
+"role": "Ограничения",
+"granted": [
+[
+"Read",
+false
+]
+],
+"denied": [],
+"restricted": [
+"Read",
+"Insert",
+"Update"
+],
+"rules": [
+"Правило 10",
+"Правило 2"
+],
+"denylist": false
+}
+},
+{
+"line": "Ограничения2; granted: Read; restricted: Read (Правило 1) ; denied: Posting",
+"out": {
+"role": "Ограничения2",
+"granted": [
+[
+"Read",
+false
+]
+],
+"denied": [
+"Posting"
+],
+"restricted": [
+"Read"
+],
+"rules": [
+"Правило 1"
+],
+"denylist": false
+}
+},
+{
+"line": "Порядок; granted: Read; restricted: Read; denied: Update; restricted: Insert",
+"out": {
+"role": "Порядок",
+"granted": [
+[
+"Read",
+false
+]
+],
+"denied": [
+"Update"
+],
+"restricted": [
+"Insert"
+],
+"rules": [],
+"denylist": false
+}
+},
+{
+"line": "пояснение без прав",
+"out": null
+},
+{
+"line": "  Пробелы  ;  granted:  Read ,Insert  (в т.ч. интерактивно) ",
+"out": null
+},
+{
+"line": "Скобки; granted: Read (a, b), Insert",
+"out": {
+"role": "Скобки",
+"granted": [
+[
+"Read",
+false
+],
+[
+"Insert",
+false
+]
+],
+"denied": [],
+"restricted": [],
+"rules": [],
+"denylist": false
+}
+},
+{
+"line": "; granted: Read",
+"out": {
+"role": "",
+"granted": [
+[
+"Read",
+false
+]
+],
+"denied": [],
+"restricted": [],
+"rules": [],
+"denylist": false
+}
+},
+{
+"line": "X; granted: нет явных правил",
+"out": {
+"role": "X",
+"granted": [],
+"denied": [],
+"restricted": [],
+"rules": [],
+"denylist": true
+}
+},
+{
+"line": "Y; granted:нет явных прав; restricted:Read(Правило 7)",
+"out": {
+"role": "Y",
+"granted": [],
+"denied": [],
+"restricted": [
+"Read"
+],
+"rules": [
+"Правило 7"
+],
+"denylist": true
+}
+},
+{
+"line": "Z; granted: 1Read, _Insert, Чтение",
+"out": {
+"role": "Z",
+"granted": [
+[
+"1Read",
+false
+],
+[
+"_Insert",
+false
+],
+[
+"Чтение",
+false
+]
+],
+"denied": [],
+"restricted": [],
+"rules": [],
+"denylist": false
+}
+},
+{
+"line": "",
+"out": null
+},
+{
+"tree": {},
+"out": {
+"description": "",
+"events": {},
+"handlers": {},
+"forms": {},
+"form_keys": {},
+"roles": [],
+"rls": ""
+}
+},
+{
+"tree": {
+"children": []
+},
+"out": {
+"description": "",
+"events": {},
+"handlers": {},
+"forms": {},
+"form_keys": {},
+"roles": [],
+"rls": ""
+}
+},
+{
+"tree": {
+"children": [
+{
+"type_label": "SUMMARY",
+"children": [
+{
+"type_label": "Name",
+"value": "X"
+},
+{
+"type_label": "Description",
+"value": "Описание"
+}
+]
+}
+]
+},
+"out": {
+"description": "Описание",
+"events": {},
+"handlers": {},
+"forms": {},
+"form_keys": {},
+"roles": [],
+"rls": ""
+}
+},
+{
+"tree": {
+"children": [
+{
+"type_label": "SUMMARY",
+"children": [
+{
+"type_label": "Description",
+"value": ""
+},
+{
+"type_label": "Description",
+"value": "второе"
+}
+]
+}
+]
+},
+"out": {
+"description": "",
+"events": {},
+"handlers": {},
+"forms": {},
+"form_keys": {},
+"roles": [],
+"rls": ""
+}
+},
+{
+"tree": {
+"children": [
+{
+"type_label": "SUMMARY",
+"children": [
+{
+"type_label": "Description"
+}
+]
+}
+]
+},
+"out": {
+"description": "",
+"events": {},
+"handlers": {},
+"forms": {},
+"form_keys": {},
+"roles": [],
+"rls": ""
+}
+},
+{
+"tree": {
+"children": [
+{
+"type_label": "SUMMARY"
+}
+]
+},
+"out": {
+"description": "",
+"events": {},
+"handlers": {},
+"forms": {},
+"form_keys": {},
+"roles": [],
+"rls": ""
+}
+},
+{
+"tree": {
+"children": [
+{
+"type_label": "SUMMARY",
+"children": [
+{
+"type_label": "Description",
+"value": 5
+}
+]
+}
+]
+},
+"out": {
+"description": 5,
+"events": {},
+"handlers": {},
+"forms": {},
+"form_keys": {},
+"roles": [],
+"rls": ""
+}
+},
+{
+"tree": {
+"children": [
+{
+"type_label": "OBJECT_EVENTS",
+"children": [
+{
+"name": "BeforeWrite",
+"value": "Перед записью",
+"children": [
+{
+"type_label": "EventHandlers",
+"children": [
+{
+"properties": {
+"procedure": "ПередЗаписью"
+}
+},
+{
+"properties": {
+"procedure": ""
+}
+},
+{
+"properties": {}
+},
+{}
+]
+},
+{
+"type_label": "Other",
+"children": [
+{
+"properties": {
+"procedure": "Нет"
+}
+}
+]
+}
+]
+},
+{
+"name": "OnWrite"
+},
+{
+"name": ""
+},
+{
+"value": "без имени"
+},
+{
+"name": 5,
+"value": "число"
+},
+{
+"name": "Posting",
+"value": null,
+"children": null
+}
+]
+}
+]
+},
+"out": {
+"description": "",
+"events": {
+"BeforeWrite": "Перед записью",
+"OnWrite": "",
+"5": "число",
+"Posting": ""
+},
+"handlers": {
+"BeforeWrite": [
+"ПередЗаписью"
+],
+"OnWrite": [],
+"5": [],
+"Posting": []
+},
+"forms": {},
+"form_keys": {},
+"roles": [],
+"rls": ""
+}
+},
+{
+"tree": {
+"children": [
+{
+"type_label": "FORMS",
+"children": [
+{
+"name": "ФормаДокумента",
+"type_label": "Основная форма документа",
+"reference": {
+"key": "Form:1"
+}
+},
+{
+"name": "ФормаСписка",
+"type_label": "ManagedForm"
+},
+{
+"name": "ФормаВыбора",
+"type_label": "Форма выбора",
+"reference": {}
+},
+{
+"name": "",
+"type_label": "Без имени формы"
+},
+{
+"name": 7,
+"type_label": "Число форм"
+},
+{
+"name": "ФормаЗаписи",
+"reference": {
+"key": ""
+}
+},
+{
+"name": "Ф",
+"reference": null
+}
+]
+}
+]
+},
+"out": {
+"description": "",
+"events": {},
+"handlers": {},
+"forms": {
+"ФормаДокумента": "Основная форма документа",
+"ФормаВыбора": "Форма выбора",
+"7": "Число форм"
+},
+"form_keys": {
+"ФормаДокумента": "Form:1"
+},
+"roles": [],
+"rls": ""
+}
+},
+{
+"tree": {
+"children": [
+{
+"type_label": "AccessRights",
+"value": "Полные права; granted: нет явных прав (все, кроме запрещенных); denied: Delete\nМенеджер; granted: Read, Insert (в т.ч. интерактивно), Update, Posting; denied: Delete; restricted: Read, Update (Правило 1, Правило 2)\nЧитатель; granted: Read; restricted: Read (Правило 3)\nАудитор; granted: View, Edit (в т.ч. интерактивно), InteractiveDelete\nПустая; granted: \nБез прав; granted: ; denied: Read, Insert\nТолько запреты; granted: Read; denied: Update; denied: Delete\nОграничения; granted: Read; restricted: Read, Insert (Правило 10), Update (Правило 2)\nОграничения2; granted: Read; restricted: Read (Правило 1) ; denied: Posting\nПорядок; granted: Read; restricted: Read; denied: Update; restricted: Insert\nпояснение без прав\n  Пробелы  ;  granted:  Read ,Insert  (в т.ч. интерактивно) \nСкобки; granted: Read (a, b), Insert\n; granted: Read\nX; granted: нет явных правил\nY; granted:нет явных прав; restricted:Read(Правило 7)\nZ; granted: 1Read, _Insert, Чтение\n"
+},
+{
+"type_label": "RecordLevelSecurity",
+"value": "Read и Update ограничены, InsertX и Insert – нет"
+}
+]
+},
+"out": {
+"description": "",
+"events": {},
+"handlers": {},
+"forms": {},
+"form_keys": {},
+"roles": [
+{
+"role": "Полные права",
+"granted": [],
+"denied": [
+"Delete"
+],
+"restricted": [],
+"rules": [],
+"denylist": true
+},
+{
+"role": "Менеджер",
+"granted": [
+[
+"Read",
+false
+],
+[
+"Insert",
+true
+],
+[
+"Update",
+false
+],
+[
+"Posting",
+false
+]
+],
+"denied": [
+"Delete"
+],
+"restricted": [
+"Read",
+"Update"
+],
+"rules": [
+"Правило 1",
+"Правило 2"
+],
+"denylist": false
+},
+{
+"role": "Читатель",
+"granted": [
+[
+"Read",
+false
+]
+],
+"denied": [],
+"restricted": [
+"Read"
+],
+"rules": [
+"Правило 3"
+],
+"denylist": false
+},
+{
+"role": "Аудитор",
+"granted": [
+[
+"View",
+false
+],
+[
+"Edit",
+true
+],
+[
+"InteractiveDelete",
+false
+]
+],
+"denied": [],
+"restricted": [],
+"rules": [],
+"denylist": false
+},
+{
+"role": "Пустая",
+"granted": [],
+"denied": [],
+"restricted": [],
+"rules": [],
+"denylist": false
+},
+{
+"role": "Без прав",
+"granted": [],
+"denied": [
+"Read",
+"Insert"
+],
+"restricted": [],
+"rules": [],
+"denylist": false
+},
+{
+"role": "Только запреты",
+"granted": [
+[
+"Read",
+false
+]
+],
+"denied": [
+"Update"
+],
+"restricted": [],
+"rules": [],
+"denylist": false
+},
+{
+"role": "Ограничения",
+"granted": [
+[
+"Read",
+false
+]
+],
+"denied": [],
+"restricted": [
+"Read",
+"Insert",
+"Update"
+],
+"rules": [
+"Правило 10",
+"Правило 2"
+],
+"denylist": false
+},
+{
+"role": "Ограничения2",
+"granted": [
+[
+"Read",
+false
+]
+],
+"denied": [
+"Posting"
+],
+"restricted": [
+"Read"
+],
+"rules": [
+"Правило 1"
+],
+"denylist": false
+},
+{
+"role": "Порядок",
+"granted": [
+[
+"Read",
+false
+]
+],
+"denied": [
+"Update"
+],
+"restricted": [
+"Insert"
+],
+"rules": [],
+"denylist": false
+},
+{
+"role": "Скобки",
+"granted": [
+[
+"Read",
+false
+],
+[
+"Insert",
+false
+]
+],
+"denied": [],
+"restricted": [],
+"rules": [],
+"denylist": false
+},
+{
+"role": "",
+"granted": [
+[
+"Read",
+false
+]
+],
+"denied": [],
+"restricted": [],
+"rules": [],
+"denylist": false
+},
+{
+"role": "X",
+"granted": [],
+"denied": [],
+"restricted": [],
+"rules": [],
+"denylist": true
+},
+{
+"role": "Y",
+"granted": [],
+"denied": [],
+"restricted": [
+"Read"
+],
+"rules": [
+"Правило 7"
+],
+"denylist": true
+},
+{
+"role": "Z",
+"granted": [
+[
+"1Read",
+false
+],
+[
+"_Insert",
+false
+],
+[
+"Чтение",
+false
+]
+],
+"denied": [],
+"restricted": [],
+"rules": [],
+"denylist": false
+}
+],
+"rls": "чтение и изменение ограничены, InsertX и добавление – нет"
+}
+},
+{
+"tree": {
+"children": [
+{
+"type_label": "AccessRights",
+"value": ""
+},
+{
+"type_label": "RecordLevelSecurity"
+}
+]
+},
+"out": {
+"description": "",
+"events": {},
+"handlers": {},
+"forms": {},
+"form_keys": {},
+"roles": [],
+"rls": ""
+}
+},
+{
+"tree": {
+"children": [
+{
+"type_label": "AccessRights",
+"value": "А; granted: Read\r\nБ; granted: Insert В; granted: Update"
+}
+]
+},
+"out": {
+"description": "",
+"events": {},
+"handlers": {},
+"forms": {},
+"form_keys": {},
+"roles": [
+{
+"role": "А",
+"granted": [
+[
+"Read",
+false
+]
+],
+"denied": [],
+"restricted": [],
+"rules": [],
+"denylist": false
+},
+{
+"role": "Б",
+"granted": [
+[
+"Insert",
+false
+]
+],
+"denied": [],
+"restricted": [],
+"rules": [],
+"denylist": false
+},
+{
+"role": "В",
+"granted": [
+[
+"Update",
+false
+]
+],
+"denied": [],
+"restricted": [],
+"rules": [],
+"denylist": false
+}
+],
+"rls": ""
+}
+},
+{
+"tree": {
+"children": [
+{
+"type_label": "OBJECT_EVENTS"
+},
+{
+"type_label": "FORMS",
+"children": []
+},
+{
+"type_label": "SUMMARY",
+"children": []
+},
+{
+"type_label": "AccessRights"
+},
+{
+"type_label": "RecordLevelSecurity",
+"value": "Read"
+}
+]
+},
+"out": {
+"description": "",
+"events": {},
+"handlers": {},
+"forms": {},
+"form_keys": {},
+"roles": [],
+"rls": "чтение"
+}
+},
+{
+"tree": {
+"children": [
+{
+"type_label": "SUMMARY",
+"children": [
+{
+"type_label": "Description",
+"value": "первое"
+}
+]
+},
+{
+"type_label": "SUMMARY",
+"children": [
+{
+"type_label": "Description",
+"value": "второе"
+}
+]
+}
+]
+},
+"out": {
+"description": "первое",
+"events": {},
+"handlers": {},
+"forms": {},
+"form_keys": {},
+"roles": [],
+"rls": ""
+}
+},
+{
+"tree": {
+"children": [
+{
+"value": "без раздела"
+},
+{
+"type_label": "SUMMARY",
+"children": [
+{
+"value": "без вида"
+}
+]
+}
+]
+},
+"out": {
+"description": "",
+"events": {},
+"handlers": {},
+"forms": {},
+"form_keys": {},
+"roles": [],
+"rls": ""
+}
+},
+{
+"tree": {
+"children": [
+{
+"type_label": "OBJECT_EVENTS",
+"children": [
+{
+"name": "A",
+"children": [
+{
+"type_label": "EventHandlers"
+}
+]
+}
+]
+}
+]
+},
+"out": {
+"description": "",
+"events": {
+"A": ""
+},
+"handlers": {
+"A": []
+},
+"forms": {},
+"form_keys": {},
+"roles": [],
+"rls": ""
+}
+}
+]

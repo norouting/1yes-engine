@@ -1,0 +1,36 @@
+// SPDX-License-Identifier: LicenseRef-OAF-Proprietary-1.0
+
+package py
+
+import (
+	"errors"
+	"fmt"
+)
+
+// Exc – исключение Python как ошибка Go: Type – type(e).__name__ (ValueError, IndexError...), Msg – str(e). Падение
+// входа на стенде – {"$crash": Type}, поэтому тип должен совпасть с тем, что бросил бы Python.
+type Exc struct{ Type, Msg string }
+
+func (e *Exc) Error() string {
+	if e.Msg == "" {
+		return e.Type
+	}
+	return e.Type + ": " + e.Msg
+}
+
+// PyType – имя класса исключения Python.
+func (e *Exc) PyType() string { return e.Type }
+
+// Raise – исключение типа typ с текстом по формату.
+func Raise(typ, format string, args ...any) error {
+	return &Exc{Type: typ, Msg: fmt.Sprintf(format, args...)}
+}
+
+// TypeOf – имя класса исключения Python у ошибки (PyType() у неё или в цепочке Unwrap); "" – ошибка не из Python.
+func TypeOf(err error) string {
+	var t interface{ PyType() string }
+	if errors.As(err, &t) {
+		return t.PyType()
+	}
+	return ""
+}

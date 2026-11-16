@@ -1,0 +1,6576 @@
+{
+ "commit": "cfdaf4e2bdb1a75998c9d4e0f2ef460f7a57472f",
+ "counts": {
+  "engine_methods": 645,
+  "surface": 300,
+  "cross": 280,
+  "external": 29,
+  "trace": 40,
+  "funcs": 15,
+  "fields": 233
+ },
+ "methods": [
+  {
+   "name": "appearance",
+   "go": "Appearance",
+   "section": "appearance",
+   "class": "AppearanceMixin",
+   "line": 15,
+   "sig": "(self, st, out, unknown)",
+   "callers": [
+    "journal"
+   ]
+  },
+  {
+   "name": "ca_blocks",
+   "go": "CaBlocks",
+   "section": "appearance",
+   "class": "AppearanceMixin",
+   "line": 134,
+   "sig": "(self, key, st, row=None)",
+   "callers": [
+    "start"
+   ]
+  },
+  {
+   "name": "value_text",
+   "go": "ValueText",
+   "section": "appearance",
+   "class": "AppearanceMixin",
+   "line": 335,
+   "sig": "(self, v, st=None)",
+   "callers": [
+    "dcs_values",
+    "journal",
+    "queries",
+    "records",
+    "sample",
+    "start"
+   ]
+  },
+  {
+   "name": "call",
+   "go": "Call",
+   "section": "calls",
+   "class": "CallsMixin",
+   "line": 47,
+   "sig": "(self, callee, a, st)",
+   "callers": [
+    "expressions",
+    "flow",
+    "procs"
+   ]
+  },
+  {
+   "name": "args",
+   "go": "Args",
+   "section": "calls",
+   "class": "CallsMixin",
+   "line": 113,
+   "sig": "(self, a, st)",
+   "callers": [
+    "flow",
+    "foreign",
+    "mxl_runtime",
+    "procs",
+    "queries"
+   ]
+  },
+  {
+   "name": "idle_attach",
+   "go": "IdleAttach",
+   "section": "calls",
+   "class": "CallsMixin",
+   "line": 246,
+   "sig": "(self, key, vals)",
+   "callers": [
+    "metadata"
+   ]
+  },
+  {
+   "name": "unknown_call",
+   "go": "UnknownCall",
+   "section": "calls",
+   "class": "CallsMixin",
+   "line": 265,
+   "sig": "(self, a, st, vals=None, keep=(), rebind=())",
+   "callers": [
+    "core/base.py",
+    "posting",
+    "procs"
+   ]
+  },
+  {
+   "name": "adjust",
+   "go": "Adjust",
+   "section": "calls",
+   "class": "CallsMixin",
+   "line": 563,
+   "sig": "(self, td, x, st)",
+   "callers": [
+    "metadata",
+    "start"
+   ]
+  },
+  {
+   "name": "coll_method",
+   "go": "CollMethod",
+   "section": "calls",
+   "class": "CallsMixin",
+   "line": 590,
+   "sig": "(self, c, key, a, st)",
+   "callers": [
+    "flow"
+   ]
+  },
+  {
+   "name": "vt_method",
+   "go": "VtMethod",
+   "section": "calls",
+   "class": "CallsMixin",
+   "line": 1115,
+   "sig": "(self, vt, key, v, st)",
+   "callers": [
+    "posting",
+    "start"
+   ]
+  },
+  {
+   "name": "vt_cols",
+   "go": "VtCols",
+   "section": "calls",
+   "class": "CallsMixin",
+   "line": 1279,
+   "sig": "(self, vt, spec, st)",
+   "callers": [
+    "dcs_values"
+   ]
+  },
+  {
+   "name": "vt_match",
+   "go": "VtMatch",
+   "section": "calls",
+   "class": "CallsMixin",
+   "line": 1289,
+   "sig": "(self, rb, conds, any_col, st, first=False)",
+   "callers": [
+    "dcs_values"
+   ]
+  },
+  {
+   "name": "vt_sort",
+   "go": "VtSort",
+   "section": "calls",
+   "class": "CallsMixin",
+   "line": 1350,
+   "sig": "(self, vt, rows, rb, spec, st)",
+   "callers": [
+    "dcs_values"
+   ]
+  },
+  {
+   "name": "deep",
+   "go": "Deep",
+   "section": "calls",
+   "class": "CallsMixin",
+   "line": 1449,
+   "sig": "(self, v, st, memo=None)",
+   "callers": [
+    "dcs_report",
+    "dcs_values",
+    "journal",
+    "metadata",
+    "mxl_runtime",
+    "procs",
+    "records",
+    "sample_sources"
+   ]
+  },
+  {
+   "name": "parsed",
+   "go": "Parsed",
+   "section": "dcs_report",
+   "class": "DcsReportMixin",
+   "line": 17,
+   "sig": "(self, key)",
+   "callers": [
+    "journal"
+   ]
+  },
+  {
+   "name": "schema_obj",
+   "go": "SchemaObj",
+   "section": "dcs_report",
+   "class": "DcsReportMixin",
+   "line": 26,
+   "sig": "(self)",
+   "callers": [
+    "journal"
+   ]
+  },
+  {
+   "name": "load_variant",
+   "go": "LoadVariant",
+   "section": "dcs_report",
+   "class": "DcsReportMixin",
+   "line": 221,
+   "sig": "(self, st)",
+   "callers": [
+    "start"
+   ]
+  },
+  {
+   "name": "settings_items",
+   "go": "SettingsItems",
+   "section": "dcs_report",
+   "class": "DcsReportMixin",
+   "line": 293,
+   "sig": "(self, st, parent, mode, how)",
+   "callers": [
+    "metadata"
+   ]
+  },
+  {
+   "name": "composer_method",
+   "go": "ComposerMethod",
+   "section": "dcs_report",
+   "class": "DcsReportMixin",
+   "line": 410,
+   "sig": "(self, c, key, v, st)",
+   "callers": [
+    "calls"
+   ]
+  },
+  {
+   "name": "params_method",
+   "go": "ParamsMethod",
+   "section": "dcs_report",
+   "class": "DcsReportMixin",
+   "line": 439,
+   "sig": "(self, c, key, v, st)",
+   "callers": [
+    "calls"
+   ]
+  },
+  {
+   "name": "tree_member",
+   "go": "TreeMember",
+   "section": "dcs_values",
+   "class": "DcsValuesMixin",
+   "line": 21,
+   "sig": "(self, v, key, st)",
+   "callers": [
+    "expressions"
+   ]
+  },
+  {
+   "name": "tree_kids",
+   "go": "TreeKids",
+   "section": "dcs_values",
+   "class": "DcsValuesMixin",
+   "line": 41,
+   "sig": "(self, row, st)",
+   "callers": [
+    "start"
+   ]
+  },
+  {
+   "name": "tree_rows",
+   "go": "TreeRows",
+   "section": "dcs_values",
+   "class": "DcsValuesMixin",
+   "line": 54,
+   "sig": "(self, cont, st, sub)",
+   "callers": [
+    "metadata",
+    "start"
+   ]
+  },
+  {
+   "name": "tree_method",
+   "go": "TreeMethod",
+   "section": "dcs_values",
+   "class": "DcsValuesMixin",
+   "line": 68,
+   "sig": "(self, cont, key, v, st)",
+   "callers": [
+    "calls"
+   ]
+  },
+  {
+   "name": "demand_row",
+   "go": "DemandRow",
+   "section": "dcs_values",
+   "class": "DcsValuesMixin",
+   "line": 105,
+   "sig": "(self, cont, col, x0, st)",
+   "callers": [
+    "calls"
+   ]
+  },
+  {
+   "name": "tree_id",
+   "go": "TreeId",
+   "section": "dcs_values",
+   "class": "DcsValuesMixin",
+   "line": 178,
+   "sig": "(self, row, st)",
+   "callers": [
+    "start"
+   ]
+  },
+  {
+   "name": "tree_ids",
+   "go": "TreeIds",
+   "section": "dcs_values",
+   "class": "DcsValuesMixin",
+   "line": 189,
+   "sig": "(self, tree, st, fresh=False)",
+   "callers": [
+    "metadata"
+   ]
+  },
+  {
+   "name": "tree_find_id",
+   "go": "TreeFindId",
+   "section": "dcs_values",
+   "class": "DcsValuesMixin",
+   "line": 205,
+   "sig": "(self, tree, idx, st)",
+   "callers": [
+    "start"
+   ]
+  },
+  {
+   "name": "tree_row_method",
+   "go": "TreeRowMethod",
+   "section": "dcs_values",
+   "class": "DcsValuesMixin",
+   "line": 219,
+   "sig": "(self, row, key, v, st)",
+   "callers": [
+    "calls"
+   ]
+  },
+  {
+   "name": "qs_method",
+   "go": "QsMethod",
+   "section": "dcs_values",
+   "class": "DcsValuesMixin",
+   "line": 261,
+   "sig": "(self, c, key, v, st)",
+   "callers": [
+    "calls"
+   ]
+  },
+  {
+   "name": "dc_schema",
+   "go": "DcSchema",
+   "section": "dcs_values",
+   "class": "DcsValuesMixin",
+   "line": 423,
+   "sig": "(self, text, name)",
+   "callers": [
+    "mxl_runtime"
+   ]
+  },
+  {
+   "name": "dc_materialize",
+   "go": "DcMaterialize",
+   "section": "dcs_values",
+   "class": "DcsValuesMixin",
+   "line": 454,
+   "sig": "(self, sch, st)",
+   "callers": [
+    "expressions"
+   ]
+  },
+  {
+   "name": "dcx_cmp",
+   "go": "DcxCmp",
+   "section": "dcs_values",
+   "class": "DcsValuesMixin",
+   "line": 725,
+   "sig": "(self, left, cmp, right, st)",
+   "callers": [
+    "queries"
+   ]
+  },
+  {
+   "name": "dc_fill_params",
+   "go": "DcFillParams",
+   "section": "dcs_values",
+   "class": "DcsValuesMixin",
+   "line": 821,
+   "sig": "(self, comp, st)",
+   "callers": [
+    "dcs_report"
+   ]
+  },
+  {
+   "name": "dc_method",
+   "go": "DcMethod",
+   "section": "dcs_values",
+   "class": "DcsValuesMixin",
+   "line": 839,
+   "sig": "(self, c, key, v, st)",
+   "callers": [
+    "mxl_runtime"
+   ]
+  },
+  {
+   "name": "sample_new",
+   "go": "SampleNew",
+   "section": "dcs_values",
+   "class": "DcsValuesMixin",
+   "line": 1249,
+   "sig": "(self, name, vals, st)",
+   "callers": [
+    "expressions"
+   ]
+  },
+  {
+   "name": "press",
+   "go": "Press",
+   "section": "dcs_values",
+   "class": "DcsValuesMixin",
+   "line": 1287,
+   "sig": "(self, st, command)",
+   "callers": [
+    "start"
+   ]
+  },
+  {
+   "name": "visit_pages",
+   "go": "VisitPages",
+   "section": "dcs_values",
+   "class": "DcsValuesMixin",
+   "line": 1323,
+   "sig": "(self, st)",
+   "callers": [
+    "start"
+   ]
+  },
+  {
+   "name": "idle",
+   "go": "Idle",
+   "section": "dcs_values",
+   "class": "DcsValuesMixin",
+   "line": 1351,
+   "sig": "(self, st)",
+   "callers": [
+    "start"
+   ]
+  },
+  {
+   "name": "current_data",
+   "go": "CurrentData",
+   "section": "dcs_values",
+   "class": "DcsValuesMixin",
+   "line": 1360,
+   "sig": "(self, key, st)",
+   "callers": [
+    "expressions"
+   ]
+  },
+  {
+   "name": "ts_current",
+   "go": "TsCurrent",
+   "section": "dcs_values",
+   "class": "DcsValuesMixin",
+   "line": 1378,
+   "sig": "(self, key, st)",
+   "callers": [
+    "expressions"
+   ]
+  },
+  {
+   "name": "ts_row_id",
+   "go": "TsRowId",
+   "section": "dcs_values",
+   "class": "DcsValuesMixin",
+   "line": 1403,
+   "sig": "(self, row, st)",
+   "callers": [
+    "calls",
+    "start"
+   ]
+  },
+  {
+   "name": "ts_find_id",
+   "go": "TsFindId",
+   "section": "dcs_values",
+   "class": "DcsValuesMixin",
+   "line": 1410,
+   "sig": "(self, vt, idx, st)",
+   "callers": [
+    "calls"
+   ]
+  },
+  {
+   "name": "ts_renumber",
+   "go": "TsRenumber",
+   "section": "dcs_values",
+   "class": "DcsValuesMixin",
+   "line": 1426,
+   "sig": "(vt, st)",
+   "callers": [
+    "calls"
+   ]
+  },
+  {
+   "name": "eval",
+   "go": "Eval",
+   "section": "expressions",
+   "class": "ExpressionsMixin",
+   "line": 62,
+   "sig": "(self, e, st)",
+   "callers": [
+    "calls",
+    "dcs_values",
+    "flow",
+    "metadata",
+    "movements",
+    "procs",
+    "statements"
+   ]
+  },
+  {
+   "name": "may_act",
+   "go": "MayAct",
+   "section": "expressions",
+   "class": "ExpressionsMixin",
+   "line": 134,
+   "sig": "(self, e)",
+   "callers": [
+    "statements"
+   ]
+  },
+  {
+   "name": "module_name",
+   "go": "ModuleName",
+   "section": "expressions",
+   "class": "ExpressionsMixin",
+   "line": 196,
+   "sig": "(self, key, ctx, st)",
+   "callers": [
+    "procs"
+   ]
+  },
+  {
+   "name": "name",
+   "go": "Name",
+   "section": "expressions",
+   "class": "ExpressionsMixin",
+   "line": 213,
+   "sig": "(self, key, st)",
+   "callers": [
+    "flow",
+    "metadata",
+    "sample_sources"
+   ]
+  },
+  {
+   "name": "member",
+   "go": "Member",
+   "section": "expressions",
+   "class": "ExpressionsMixin",
+   "line": 266,
+   "sig": "(self, v, key, text, st)",
+   "callers": [
+    "appearance",
+    "calls",
+    "dcs_values",
+    "flow",
+    "metadata",
+    "posting",
+    "queries",
+    "records",
+    "sample_sources",
+    "start"
+   ]
+  },
+  {
+   "name": "index",
+   "go": "Index",
+   "section": "expressions",
+   "class": "ExpressionsMixin",
+   "line": 450,
+   "sig": "(self, v, idx, st)",
+   "callers": [
+    "calls",
+    "flow"
+   ]
+  },
+  {
+   "name": "binop",
+   "go": "Binop",
+   "section": "expressions",
+   "class": "ExpressionsMixin",
+   "line": 513,
+   "sig": "(self, op, a, b)",
+   "callers": [
+    "appearance",
+    "dcs_values",
+    "queries",
+    "statements"
+   ]
+  },
+  {
+   "name": "to_str",
+   "go": "ToStr",
+   "section": "expressions",
+   "class": "ExpressionsMixin",
+   "line": 557,
+   "sig": "(self, v, st=None)",
+   "callers": [
+    "calls",
+    "core/base.py",
+    "flow",
+    "journal",
+    "mxl_runtime",
+    "queries",
+    "start"
+   ]
+  },
+  {
+   "name": "own_ts",
+   "go": "OwnTs",
+   "section": "expressions",
+   "class": "ExpressionsMixin",
+   "line": 602,
+   "sig": "(self, v, st)",
+   "callers": [
+    "journal"
+   ]
+  },
+  {
+   "name": "type_of",
+   "go": "TypeOf",
+   "section": "expressions",
+   "class": "ExpressionsMixin",
+   "line": 613,
+   "sig": "(self, v, st=None)",
+   "callers": [
+    "calls",
+    "core/base.py",
+    "queries",
+    "statements"
+   ]
+  },
+  {
+   "name": "method",
+   "go": "Method",
+   "section": "foreign",
+   "class": "ForeignMixin",
+   "line": 24,
+   "sig": "(self, obj, key, a, st)",
+   "callers": [
+    "calls"
+   ]
+  },
+  {
+   "name": "p_method",
+   "go": "PMethod",
+   "section": "foreign",
+   "class": "ForeignMixin",
+   "line": 53,
+   "sig": "(self, c, key, v, st)",
+   "callers": [
+    "calls"
+   ]
+  },
+  {
+   "name": "set_pprop",
+   "go": "SetPprop",
+   "section": "foreign",
+   "class": "ForeignMixin",
+   "line": 61,
+   "sig": "(self, obj, key, text, v, st)",
+   "callers": [
+    "calls",
+    "metadata",
+    "start",
+    "statements"
+   ]
+  },
+  {
+   "name": "__init__",
+   "go": "NewEngine",
+   "section": "formcode",
+   "class": "Engine",
+   "line": 137,
+   "sig": "(self, modules, form, meta, fo_on=None, data=None, enum_values=None, existing=False, loader=None, catalog=None, rights=None, unknown_rest=False, over=None, mods=None, nested_fork=False, report=None, session=None, session_date=None, sample=None, trace=False, write=False, flow=False, changes=None, reuse=None, react=False, movements=None, predefined=None, exact=False, fo_sources=None, facts=None, press=None, code=None)",
+   "callers": []
+  },
+  {
+   "name": "item_action",
+   "go": "ItemAction",
+   "section": "items",
+   "class": "ItemsMixin",
+   "line": 31,
+   "sig": "(self, key, event, st)",
+   "callers": [
+    "start"
+   ]
+  },
+  {
+   "name": "item_action_method",
+   "go": "ItemActionMethod",
+   "section": "items",
+   "class": "ItemsMixin",
+   "line": 40,
+   "sig": "(self, key, method, vals, st)",
+   "callers": [
+    "calls"
+   ]
+  },
+  {
+   "name": "xml_prop",
+   "go": "XmlProp",
+   "section": "items",
+   "class": "ItemsMixin",
+   "line": 54,
+   "sig": "(self, it, key)",
+   "callers": [
+    "expressions",
+    "procs"
+   ]
+  },
+  {
+   "name": "exists",
+   "go": "Exists",
+   "section": "items",
+   "class": "ItemsMixin",
+   "line": 77,
+   "sig": "(self, key, st)",
+   "callers": [
+    "statements"
+   ]
+  },
+  {
+   "name": "parent_of",
+   "go": "ParentOf",
+   "section": "items",
+   "class": "ItemsMixin",
+   "line": 115,
+   "sig": "(self, key, st)",
+   "callers": [
+    "expressions",
+    "start"
+   ]
+  },
+  {
+   "name": "kids_of",
+   "go": "KidsOf",
+   "section": "items",
+   "class": "ItemsMixin",
+   "line": 123,
+   "sig": "(self, key, st)",
+   "callers": [
+    "calls",
+    "expressions",
+    "start",
+    "statements"
+   ]
+  },
+  {
+   "name": "xml_types",
+   "go": "XmlTypes",
+   "section": "items",
+   "class": "ItemsMixin",
+   "line": 166,
+   "sig": "(self, td)",
+   "callers": [
+    "metadata"
+   ]
+  },
+  {
+   "name": "items_method",
+   "go": "ItemsMethod",
+   "section": "items",
+   "class": "ItemsMixin",
+   "line": 185,
+   "sig": "(self, key, v, st)",
+   "callers": [
+    "calls"
+   ]
+  },
+  {
+   "name": "tree",
+   "go": "Tree",
+   "section": "items",
+   "class": "ItemsMixin",
+   "line": 228,
+   "sig": "(self, st, unknown)",
+   "callers": [
+    "journal"
+   ]
+  },
+  {
+   "name": "seen",
+   "go": "Seen",
+   "section": "journal",
+   "class": "JournalMixin",
+   "line": 43,
+   "sig": "(self, kind, key, name, v=U, **info)",
+   "callers": [
+    "calls",
+    "core/base.py",
+    "expressions"
+   ]
+  },
+  {
+   "name": "stage",
+   "go": "Stage",
+   "section": "journal",
+   "class": "JournalMixin",
+   "line": 87,
+   "sig": "(self, name, kind)",
+   "callers": [
+    "posting",
+    "start"
+   ]
+  },
+  {
+   "name": "stage_begin",
+   "go": "StageBegin",
+   "section": "journal",
+   "class": "JournalMixin",
+   "line": 91,
+   "sig": "(self, name, kind)",
+   "callers": [
+    "start"
+   ]
+  },
+  {
+   "name": "stage_end",
+   "go": "StageEnd",
+   "section": "journal",
+   "class": "JournalMixin",
+   "line": 95,
+   "sig": "(self, saved)",
+   "callers": [
+    "start"
+   ]
+  },
+  {
+   "name": "trace_assign",
+   "go": "TraceAssign",
+   "section": "journal",
+   "class": "JournalMixin",
+   "line": 99,
+   "sig": "(self, where, k, v)",
+   "callers": [
+    "statements"
+   ]
+  },
+  {
+   "name": "trace_row_field",
+   "go": "TraceRowField",
+   "section": "journal",
+   "class": "JournalMixin",
+   "line": 112,
+   "sig": "(self, row, key, st)",
+   "callers": [
+    "statements"
+   ]
+  },
+  {
+   "name": "trace_ensured",
+   "go": "TraceEnsured",
+   "section": "journal",
+   "class": "JournalMixin",
+   "line": 123,
+   "sig": "(self, cond, body, st, line)",
+   "callers": [
+    "flow",
+    "statements"
+   ]
+  },
+  {
+   "name": "guard_if",
+   "go": "GuardIf",
+   "section": "journal",
+   "class": "JournalMixin",
+   "line": 153,
+   "sig": "(self, s, cond)",
+   "callers": [
+    "statements"
+   ]
+  },
+  {
+   "name": "trace_choice",
+   "go": "TraceChoice",
+   "section": "journal",
+   "class": "JournalMixin",
+   "line": 174,
+   "sig": "(self, key, prop, v, st, line)",
+   "callers": [
+    "statements"
+   ]
+  },
+  {
+   "name": "trace_platform",
+   "go": "TracePlatform",
+   "section": "journal",
+   "class": "JournalMixin",
+   "line": 184,
+   "sig": "(self, key, vals)",
+   "callers": [
+    "calls"
+   ]
+  },
+  {
+   "name": "place",
+   "go": "Place",
+   "section": "journal",
+   "class": "JournalMixin",
+   "line": 200,
+   "sig": "(self)",
+   "callers": [
+    "statements"
+   ]
+  },
+  {
+   "name": "attr_seen",
+   "go": "AttrSeen",
+   "section": "journal",
+   "class": "JournalMixin",
+   "line": 208,
+   "sig": "(self, where, k, v)",
+   "callers": [
+    "appearance",
+    "expressions"
+   ]
+  },
+  {
+   "name": "param_seen",
+   "go": "ParamSeen",
+   "section": "journal",
+   "class": "JournalMixin",
+   "line": 233,
+   "sig": "(self, key, text, v)",
+   "callers": [
+    "calls",
+    "expressions"
+   ]
+  },
+  {
+   "name": "input_set",
+   "go": "InputSet",
+   "section": "journal",
+   "class": "JournalMixin",
+   "line": 240,
+   "sig": "(self, key)",
+   "callers": [
+    "start"
+   ]
+  },
+  {
+   "name": "assign_seen",
+   "go": "AssignSeen",
+   "section": "journal",
+   "class": "JournalMixin",
+   "line": 249,
+   "sig": "(self, where, k)",
+   "callers": [
+    "metadata",
+    "start",
+    "statements"
+   ]
+  },
+  {
+   "name": "right",
+   "go": "Right",
+   "section": "journal",
+   "class": "JournalMixin",
+   "line": 256,
+   "sig": "(self, key, text, default)",
+   "callers": [
+    "core/base.py"
+   ]
+  },
+  {
+   "name": "const",
+   "go": "Const",
+   "section": "journal",
+   "class": "JournalMixin",
+   "line": 274,
+   "sig": "(self, name)",
+   "callers": [
+    "calls",
+    "queries"
+   ]
+  },
+  {
+   "name": "query_seen",
+   "go": "QuerySeen",
+   "section": "journal",
+   "class": "JournalMixin",
+   "line": 309,
+   "sig": "(self, c, st)",
+   "callers": [
+    "calls"
+   ]
+  },
+  {
+   "name": "initial",
+   "go": "Initial",
+   "section": "journal",
+   "class": "JournalMixin",
+   "line": 320,
+   "sig": "(self)",
+   "callers": [
+    "forms/printcmd.py",
+    "start"
+   ]
+  },
+  {
+   "name": "fill_value",
+   "go": "FillValue",
+   "section": "journal",
+   "class": "JournalMixin",
+   "line": 391,
+   "sig": "(self, a)",
+   "callers": [
+    "sample"
+   ]
+  },
+  {
+   "name": "apply_data",
+   "go": "ApplyData",
+   "section": "journal",
+   "class": "JournalMixin",
+   "line": 411,
+   "sig": "(self, st, key, value)",
+   "callers": [
+    "start"
+   ]
+  },
+  {
+   "name": "display",
+   "go": "Display",
+   "section": "journal",
+   "class": "JournalMixin",
+   "line": 483,
+   "sig": "(self, v, attr=None)",
+   "callers": [
+    "dcs_report"
+   ]
+  },
+  {
+   "name": "convert",
+   "go": "Convert",
+   "section": "journal",
+   "class": "JournalMixin",
+   "line": 500,
+   "sig": "(self, value, types, key)",
+   "callers": [
+    "dcs_report",
+    "queries",
+    "sample_sources",
+    "start"
+   ]
+  },
+  {
+   "name": "enum_list",
+   "go": "EnumList",
+   "section": "journal",
+   "class": "JournalMixin",
+   "line": 552,
+   "sig": "(self, name)",
+   "callers": [
+    "calls",
+    "expressions",
+    "queries",
+    "records",
+    "sample",
+    "start",
+    "trace"
+   ]
+  },
+  {
+   "name": "result",
+   "go": "Result",
+   "section": "journal",
+   "class": "JournalMixin",
+   "line": 557,
+   "sig": "(self, st)",
+   "callers": [
+    "start"
+   ]
+  },
+  {
+   "name": "period_date",
+   "go": "PeriodDate",
+   "section": "journal",
+   "class": "JournalMixin",
+   "line": 723,
+   "sig": "(self, v, key, st)",
+   "callers": [
+    "expressions"
+   ]
+  },
+  {
+   "name": "input_type",
+   "go": "InputType",
+   "section": "journal",
+   "class": "JournalMixin",
+   "line": 801,
+   "sig": "(self, types)",
+   "callers": [
+    "dcs_report",
+    "forms/wizard.py",
+    "queries",
+    "records",
+    "sample_sources"
+   ]
+  },
+  {
+   "name": "input_value",
+   "go": "InputValue",
+   "section": "journal",
+   "class": "JournalMixin",
+   "line": 820,
+   "sig": "(self, v)",
+   "callers": [
+    "dcs_report",
+    "sample_sources"
+   ]
+  },
+  {
+   "name": "form_full_name",
+   "go": "FormFullName",
+   "section": "metadata",
+   "class": "MetadataMixin",
+   "line": 22,
+   "sig": "(self)",
+   "callers": [
+    "expressions"
+   ]
+  },
+  {
+   "name": "meta_proper",
+   "go": "MetaProper",
+   "section": "metadata",
+   "class": "MetadataMixin",
+   "line": 35,
+   "sig": "(self, t, key, text)",
+   "callers": [
+    "calls",
+    "expressions",
+    "foreign",
+    "movements",
+    "posting",
+    "procs",
+    "queries",
+    "records",
+    "sample",
+    "sample_base",
+    "sample_sources",
+    "start",
+    "trace"
+   ]
+  },
+  {
+   "name": "meta_member",
+   "go": "MetaMember",
+   "section": "metadata",
+   "class": "MetadataMixin",
+   "line": 41,
+   "sig": "(self, path, key, text)",
+   "callers": [
+    "expressions"
+   ]
+  },
+  {
+   "name": "subsystem_kids",
+   "go": "SubsystemKids",
+   "section": "metadata",
+   "class": "MetadataMixin",
+   "line": 131,
+   "sig": "(self, path)",
+   "callers": [
+    "statements"
+   ]
+  },
+  {
+   "name": "meta_objects",
+   "go": "MetaObjects",
+   "section": "metadata",
+   "class": "MetadataMixin",
+   "line": 141,
+   "sig": "(self, kind)",
+   "callers": [
+    "statements"
+   ]
+  },
+  {
+   "name": "meta_items",
+   "go": "MetaItems",
+   "section": "metadata",
+   "class": "MetadataMixin",
+   "line": 169,
+   "sig": "(self, path)",
+   "callers": [
+    "statements"
+   ]
+  },
+  {
+   "name": "meta_method",
+   "go": "MetaMethod",
+   "section": "metadata",
+   "class": "MetadataMixin",
+   "line": 190,
+   "sig": "(self, obj, key, vals)",
+   "callers": [
+    "calls"
+   ]
+  },
+  {
+   "name": "form_method",
+   "go": "FormMethod",
+   "section": "metadata",
+   "class": "MetadataMixin",
+   "line": 255,
+   "sig": "(self, key, vals, st)",
+   "callers": [
+    "calls",
+    "mxl_runtime"
+   ]
+  },
+  {
+   "name": "to_form_attr",
+   "go": "ToFormAttr",
+   "section": "metadata",
+   "class": "MetadataMixin",
+   "line": 342,
+   "sig": "(self, v, name, st)",
+   "callers": [
+    "core/base.py"
+   ]
+  },
+  {
+   "name": "from_form_attr",
+   "go": "FromFormAttr",
+   "section": "metadata",
+   "class": "MetadataMixin",
+   "line": 397,
+   "sig": "(self, name, st)",
+   "callers": [
+    "core/base.py"
+   ]
+  },
+  {
+   "name": "evaluate",
+   "go": "Evaluate",
+   "section": "metadata",
+   "class": "MetadataMixin",
+   "line": 410,
+   "sig": "(self, text, st)",
+   "callers": [
+    "core/base.py"
+   ]
+  },
+  {
+   "name": "predef",
+   "go": "Predef",
+   "section": "metadata",
+   "class": "MetadataMixin",
+   "line": 430,
+   "sig": "(self, s)",
+   "callers": [
+    "core/base.py",
+    "queries"
+   ]
+  },
+  {
+   "name": "fill_props",
+   "go": "FillProps",
+   "section": "metadata",
+   "class": "MetadataMixin",
+   "line": 437,
+   "sig": "(self, v, st)",
+   "callers": [
+    "core/base.py"
+   ]
+  },
+  {
+   "name": "mov_coll",
+   "go": "MovColl",
+   "section": "movements",
+   "class": "MovementsMixin",
+   "line": 30,
+   "sig": "(self, st)",
+   "callers": [
+    "expressions",
+    "start"
+   ]
+  },
+  {
+   "name": "mov_own",
+   "go": "MovOwn",
+   "section": "movements",
+   "class": "MovementsMixin",
+   "line": 53,
+   "sig": "(self, ctx)",
+   "callers": [
+    "expressions"
+   ]
+  },
+  {
+   "name": "mov_meta_regs",
+   "go": "MovMetaRegs",
+   "section": "movements",
+   "class": "MovementsMixin",
+   "line": 58,
+   "sig": "(self)",
+   "callers": [
+    "metadata",
+    "statements"
+   ]
+  },
+  {
+   "name": "mov_own_src",
+   "go": "MovOwnSrc",
+   "section": "movements",
+   "class": "MovementsMixin",
+   "line": 65,
+   "sig": "(self, s, part, params, st)",
+   "callers": [
+    "queries"
+   ]
+  },
+  {
+   "name": "mov_own_rows",
+   "go": "MovOwnRows",
+   "section": "movements",
+   "class": "MovementsMixin",
+   "line": 100,
+   "sig": "(self, s, st)",
+   "callers": [
+    "queries"
+   ]
+  },
+  {
+   "name": "mov_tempmgr",
+   "go": "MovTempmgr",
+   "section": "movements",
+   "class": "MovementsMixin",
+   "line": 141,
+   "sig": "(self)",
+   "callers": [
+    "expressions"
+   ]
+  },
+  {
+   "name": "tempmgr_method",
+   "go": "TempmgrMethod",
+   "section": "movements",
+   "class": "MovementsMixin",
+   "line": 162,
+   "sig": "(self, c, key, v, st)",
+   "callers": [
+    "calls"
+   ]
+  },
+  {
+   "name": "mov_temps_lost",
+   "go": "MovTempsLost",
+   "section": "movements",
+   "class": "MovementsMixin",
+   "line": 183,
+   "sig": "(self, c, st)",
+   "callers": [
+    "calls"
+   ]
+  },
+  {
+   "name": "mov_cache_src",
+   "go": "MovCacheSrc",
+   "section": "movements",
+   "class": "MovementsMixin",
+   "line": 206,
+   "sig": "(self, s)",
+   "callers": [
+    "queries"
+   ]
+  },
+  {
+   "name": "mov_learn",
+   "go": "MovLearn",
+   "section": "movements",
+   "class": "MovementsMixin",
+   "line": 223,
+   "sig": "(self)",
+   "callers": [
+    "journal"
+   ]
+  },
+  {
+   "name": "mov_text_parts",
+   "go": "MovTextParts",
+   "section": "movements",
+   "class": "MovementsMixin",
+   "line": 228,
+   "sig": "(self, e, st)",
+   "callers": [
+    "statements"
+   ]
+  },
+  {
+   "name": "mov_text_known",
+   "go": "MovTextKnown",
+   "section": "movements",
+   "class": "MovementsMixin",
+   "line": 245,
+   "sig": "(self, c, st)",
+   "callers": [
+    "queries"
+   ]
+  },
+  {
+   "name": "mov_lin_in",
+   "go": "MovLinIn",
+   "section": "movements",
+   "class": "MovementsMixin",
+   "line": 261,
+   "sig": "(self, c, st)",
+   "callers": [
+    "queries"
+   ]
+  },
+  {
+   "name": "mov_lin_out",
+   "go": "MovLinOut",
+   "section": "movements",
+   "class": "MovementsMixin",
+   "line": 271,
+   "sig": "(self, c, tlin, st)",
+   "callers": [
+    "queries"
+   ]
+  },
+  {
+   "name": "mov_lin_put",
+   "go": "MovLinPut",
+   "section": "movements",
+   "class": "MovementsMixin",
+   "line": 277,
+   "sig": "(res, lin)",
+   "callers": [
+    "queries"
+   ]
+  },
+  {
+   "name": "mov_lin_param",
+   "go": "MovLinParam",
+   "section": "movements",
+   "class": "MovementsMixin",
+   "line": 283,
+   "sig": "(self, c, a, v, st)",
+   "callers": [
+    "calls"
+   ]
+  },
+  {
+   "name": "mov_temps_in",
+   "go": "MovTempsIn",
+   "section": "movements",
+   "class": "MovementsMixin",
+   "line": 319,
+   "sig": "(self, c, st)",
+   "callers": [
+    "queries"
+   ]
+  },
+  {
+   "name": "mov_temps_out",
+   "go": "MovTempsOut",
+   "section": "movements",
+   "class": "MovementsMixin",
+   "line": 328,
+   "sig": "(self, c, rows, st, gone=(), tail=False)",
+   "callers": [
+    "queries"
+   ]
+  },
+  {
+   "name": "mov_sets",
+   "go": "MovSets",
+   "section": "movements",
+   "class": "MovementsMixin",
+   "line": 344,
+   "sig": "(self, c, st)",
+   "callers": [
+    "statements"
+   ]
+  },
+  {
+   "name": "regrecs_method",
+   "go": "RegrecsMethod",
+   "section": "movements",
+   "class": "MovementsMixin",
+   "line": 348,
+   "sig": "(self, c, key, v, st)",
+   "callers": [
+    "calls"
+   ]
+  },
+  {
+   "name": "mov_load",
+   "go": "MovLoad",
+   "section": "movements",
+   "class": "MovementsMixin",
+   "line": 368,
+   "sig": "(self, rs, vt, st)",
+   "callers": [
+    "records"
+   ]
+  },
+  {
+   "name": "mov_unload",
+   "go": "MovUnload",
+   "section": "movements",
+   "class": "MovementsMixin",
+   "line": 410,
+   "sig": "(self, rs, st, rows=True)",
+   "callers": [
+    "records"
+   ]
+  },
+  {
+   "name": "rec_unload",
+   "go": "RecUnload",
+   "section": "movements",
+   "class": "MovementsMixin",
+   "line": 467,
+   "sig": "(self, rs, st, rows=True)",
+   "callers": [
+    "records"
+   ]
+  },
+  {
+   "name": "mov_shadow_if",
+   "go": "MovShadowIf",
+   "section": "movements",
+   "class": "MovementsMixin",
+   "line": 509,
+   "sig": "(self, blocks, cond, by, st)",
+   "callers": [
+    "statements"
+   ]
+  },
+  {
+   "name": "mov_by_note",
+   "go": "MovByNote",
+   "section": "movements",
+   "class": "MovementsMixin",
+   "line": 593,
+   "sig": "(self, full)",
+   "callers": [
+    "records"
+   ]
+  },
+  {
+   "name": "mov_when_if",
+   "go": "MovWhenIf",
+   "section": "movements",
+   "class": "MovementsMixin",
+   "line": 605,
+   "sig": "(self, s, i, v, rest, st, deps=())",
+   "callers": [
+    "statements"
+   ]
+  },
+  {
+   "name": "mov_written",
+   "go": "MovWritten",
+   "section": "movements",
+   "class": "MovementsMixin",
+   "line": 1071,
+   "sig": "(self, rs, st, maybe=False)",
+   "callers": [
+    "records"
+   ]
+  },
+  {
+   "name": "mov_finish",
+   "go": "MovFinish",
+   "section": "movements",
+   "class": "MovementsMixin",
+   "line": 1107,
+   "sig": "(self, st)",
+   "callers": [
+    "start"
+   ]
+  },
+  {
+   "name": "lin_select",
+   "go": "LinSelect",
+   "section": "movements",
+   "class": "LineageMixin",
+   "line": 1323,
+   "sig": "(self, sel, plin, temps)",
+   "callers": [
+    "queries"
+   ]
+  },
+  {
+   "name": "mxl_template",
+   "go": "MxlTemplate",
+   "section": "mxl_runtime",
+   "class": "MxlRuntimeMixin",
+   "line": 17,
+   "sig": "(self, kind, owner, name)",
+   "callers": [
+    "calls"
+   ]
+  },
+  {
+   "name": "mxl_value",
+   "go": "MxlValue",
+   "section": "mxl_runtime",
+   "class": "MxlRuntimeMixin",
+   "line": 143,
+   "sig": "(self, v, st)",
+   "callers": [
+    "start"
+   ]
+  },
+  {
+   "name": "mxl_area_set",
+   "go": "MxlAreaSet",
+   "section": "mxl_runtime",
+   "class": "MxlRuntimeMixin",
+   "line": 259,
+   "sig": "(self, area, key, v, st)",
+   "callers": [
+    "statements"
+   ]
+  },
+  {
+   "name": "mxl_sheets",
+   "go": "MxlSheets",
+   "section": "mxl_runtime",
+   "class": "MxlRuntimeMixin",
+   "line": 325,
+   "sig": "(self, st)",
+   "callers": [
+    "journal"
+   ]
+  },
+  {
+   "name": "sample_member",
+   "go": "SampleMember",
+   "section": "mxl_runtime",
+   "class": "MxlRuntimeMixin",
+   "line": 343,
+   "sig": "(self, v, key, text, st)",
+   "callers": [
+    "expressions"
+   ]
+  },
+  {
+   "name": "sample_method",
+   "go": "SampleMethod",
+   "section": "mxl_runtime",
+   "class": "MxlRuntimeMixin",
+   "line": 364,
+   "sig": "(self, c, key, v, st)",
+   "callers": [
+    "calls"
+   ]
+  },
+  {
+   "name": "sample_call",
+   "go": "SampleCall",
+   "section": "mxl_runtime",
+   "class": "MxlRuntimeMixin",
+   "line": 395,
+   "sig": "(self, ctx, key, a, st)",
+   "callers": [
+    "calls"
+   ]
+  },
+  {
+   "name": "temp_plain",
+   "go": "TempPlain",
+   "section": "mxl_runtime",
+   "class": "MxlRuntimeMixin",
+   "line": 445,
+   "sig": "(self, st)",
+   "callers": [
+    "start"
+   ]
+  },
+  {
+   "name": "temp_storage",
+   "go": "TempStorage",
+   "section": "mxl_runtime",
+   "class": "MxlRuntimeMixin",
+   "line": 450,
+   "sig": "(self, op, v, st)",
+   "callers": [
+    "journal",
+    "start"
+   ]
+  },
+  {
+   "name": "records_on",
+   "go": "RecordsOn",
+   "section": "posting",
+   "class": "PostingMixin",
+   "line": 49,
+   "sig": "(self)",
+   "callers": [
+    "calls",
+    "foreign",
+    "formcode",
+    "procs",
+    "start"
+   ]
+  },
+  {
+   "name": "post_document",
+   "go": "PostDocument",
+   "section": "posting",
+   "class": "PostingMixin",
+   "line": 53,
+   "sig": "(self, st, mode)",
+   "callers": [
+    "start"
+   ]
+  },
+  {
+   "name": "doc_records",
+   "go": "DocRecords",
+   "section": "posting",
+   "class": "PostingMixin",
+   "line": 90,
+   "sig": "(self, st)",
+   "callers": [
+    "start"
+   ]
+  },
+  {
+   "name": "manager_record_set",
+   "go": "ManagerRecordSet",
+   "section": "posting",
+   "class": "PostingMixin",
+   "line": 129,
+   "sig": "(self, name, st)",
+   "callers": [
+    "calls"
+   ]
+  },
+  {
+   "name": "own_module",
+   "go": "OwnModule",
+   "section": "posting",
+   "class": "PostingMixin",
+   "line": 302,
+   "sig": "(self, ctx)",
+   "callers": [
+    "procs"
+   ]
+  },
+  {
+   "name": "own_call",
+   "go": "OwnCall",
+   "section": "posting",
+   "class": "PostingMixin",
+   "line": 307,
+   "sig": "(self, ctx, key, a, st)",
+   "callers": [
+    "procs"
+   ]
+  },
+  {
+   "name": "kept_args",
+   "go": "KeptArgs",
+   "section": "procs",
+   "class": "ProcsMixin",
+   "line": 329,
+   "sig": "(self, ctx, key, a)",
+   "callers": [
+    "posting"
+   ]
+  },
+  {
+   "name": "row_fields",
+   "go": "RowFields",
+   "section": "procs",
+   "class": "ProcsMixin",
+   "line": 335,
+   "sig": "(self, ctx, key, i, kind='table', depth=0)",
+   "callers": [
+    "calls"
+   ]
+  },
+  {
+   "name": "rebound_args",
+   "go": "ReboundArgs",
+   "section": "procs",
+   "class": "ProcsMixin",
+   "line": 362,
+   "sig": "(self, ctx, key, a)",
+   "callers": [
+    "posting"
+   ]
+  },
+  {
+   "name": "_callee",
+   "go": "callee",
+   "section": "procs",
+   "class": "ProcsMixin",
+   "line": 503,
+   "sig": "(self, ctx, callee)",
+   "callers": [
+    "movements"
+   ]
+  },
+  {
+   "name": "run_chain",
+   "go": "RunChain",
+   "section": "procs",
+   "class": "ProcsMixin",
+   "line": 526,
+   "sig": "(self, ctx, key, vals, st, handler=False, ref=None)",
+   "callers": [
+    "calls",
+    "dcs_report",
+    "dcs_values",
+    "start"
+   ]
+  },
+  {
+   "name": "call_args",
+   "go": "CallArgs",
+   "section": "procs",
+   "class": "ProcsMixin",
+   "line": 712,
+   "sig": "(self, a, st)",
+   "callers": [
+    "flow"
+   ]
+  },
+  {
+   "name": "ctx",
+   "go": "Ctx",
+   "section": "procs",
+   "class": "ProcsMixin",
+   "line": 717,
+   "sig": "(self)",
+   "callers": [
+    "calls",
+    "expressions",
+    "flow",
+    "movements",
+    "queries",
+    "statements"
+   ]
+  },
+  {
+   "name": "invoke",
+   "go": "Invoke",
+   "section": "procs",
+   "class": "ProcsMixin",
+   "line": 721,
+   "sig": "(self, ctx, key, a, st)",
+   "callers": [
+    "calls"
+   ]
+  },
+  {
+   "name": "foreign",
+   "go": "Foreign",
+   "section": "procs",
+   "class": "ProcsMixin",
+   "line": 783,
+   "sig": "(self, ctx, key, a, st, vals=None, level=0, handler=False)",
+   "callers": [
+    "forms/printcmd.py",
+    "posting",
+    "queries",
+    "records",
+    "sample_base",
+    "sample_sources",
+    "start"
+   ]
+  },
+  {
+   "name": "copy_back",
+   "go": "CopyBack",
+   "section": "procs",
+   "class": "ProcsMixin",
+   "line": 894,
+   "sig": "(self, a, vals, out, fin, st)",
+   "callers": [
+    "flow"
+   ]
+  },
+  {
+   "name": "proceed",
+   "go": "Proceed",
+   "section": "procs",
+   "class": "ProcsMixin",
+   "line": 911,
+   "sig": "(self, a, st)",
+   "callers": [
+    "calls"
+   ]
+  },
+  {
+   "name": "module",
+   "go": "Module",
+   "section": "procs",
+   "class": "ProcsMixin",
+   "line": 924,
+   "sig": "(self, kind, t=None, name=None)",
+   "callers": [
+    "calls",
+    "forms/printcmd.py",
+    "posting",
+    "queries",
+    "records",
+    "sample_base",
+    "sample_sources",
+    "start"
+   ]
+  },
+  {
+   "name": "session_param",
+   "go": "SessionParam",
+   "section": "procs",
+   "class": "ProcsMixin",
+   "line": 949,
+   "sig": "(self, key, text, st)",
+   "callers": [
+    "expressions"
+   ]
+  },
+  {
+   "name": "session_fn",
+   "go": "SessionFn",
+   "section": "procs",
+   "class": "ProcsMixin",
+   "line": 961,
+   "sig": "(self, key)",
+   "callers": [
+    "core/base.py"
+   ]
+  },
+  {
+   "name": "exclusive_mode",
+   "go": "ExclusiveMode",
+   "section": "procs",
+   "class": "ProcsMixin",
+   "line": 973,
+   "sig": "(self, st)",
+   "callers": [
+    "core/base.py"
+   ]
+  },
+  {
+   "name": "set_exclusive_mode",
+   "go": "SetExclusiveMode",
+   "section": "procs",
+   "class": "ProcsMixin",
+   "line": 984,
+   "sig": "(self, v, st)",
+   "callers": [
+    "core/base.py"
+   ]
+  },
+  {
+   "name": "safe_mode",
+   "go": "SafeMode",
+   "section": "procs",
+   "class": "ProcsMixin",
+   "line": 988,
+   "sig": "(self, st)",
+   "callers": [
+    "core/base.py"
+   ]
+  },
+  {
+   "name": "set_safe_mode",
+   "go": "SetSafeMode",
+   "section": "procs",
+   "class": "ProcsMixin",
+   "line": 1001,
+   "sig": "(self, v, st)",
+   "callers": [
+    "core/base.py"
+   ]
+  },
+  {
+   "name": "set_session_param",
+   "go": "SetSessionParam",
+   "section": "procs",
+   "class": "ProcsMixin",
+   "line": 1005,
+   "sig": "(self, key, v, st)",
+   "callers": [
+    "statements"
+   ]
+  },
+  {
+   "name": "manager_ctx",
+   "go": "ManagerCtx",
+   "section": "procs",
+   "class": "ProcsMixin",
+   "line": 1039,
+   "sig": "(self, ref_type)",
+   "callers": [
+    "calls"
+   ]
+  },
+  {
+   "name": "join",
+   "go": "Join",
+   "section": "procs",
+   "class": "ProcsMixin",
+   "line": 1047,
+   "sig": "(self, a, b)",
+   "callers": [
+    "calls",
+    "expressions",
+    "start",
+    "statements"
+   ]
+  },
+  {
+   "name": "merge",
+   "go": "Merge",
+   "section": "procs",
+   "class": "ProcsMixin",
+   "line": 1136,
+   "sig": "(self, outs)",
+   "callers": [
+    "statements"
+   ]
+  },
+  {
+   "name": "initial_prop",
+   "go": "InitialProp",
+   "section": "procs",
+   "class": "ProcsMixin",
+   "line": 1142,
+   "sig": "(self, key, p, made=False)",
+   "callers": [
+    "dcs_values",
+    "expressions",
+    "start"
+   ]
+  },
+  {
+   "name": "q_params",
+   "go": "QParams",
+   "section": "queries",
+   "class": "QueriesMixin",
+   "line": 39,
+   "sig": "(self, c, st)",
+   "callers": [
+    "calls"
+   ]
+  },
+  {
+   "name": "q_params_coll",
+   "go": "QParamsColl",
+   "section": "queries",
+   "class": "QueriesMixin",
+   "line": 51,
+   "sig": "(self, c, st)",
+   "callers": [
+    "expressions"
+   ]
+  },
+  {
+   "name": "q_params_put",
+   "go": "QParamsPut",
+   "section": "queries",
+   "class": "QueriesMixin",
+   "line": 67,
+   "sig": "(self, c, name, v, st)",
+   "callers": [
+    "calls"
+   ]
+  },
+  {
+   "name": "q_exec",
+   "go": "QExec",
+   "section": "queries",
+   "class": "QueriesMixin",
+   "line": 73,
+   "sig": "(self, c, key, st)",
+   "callers": [
+    "calls"
+   ]
+  },
+  {
+   "name": "q_batch",
+   "go": "QBatch",
+   "section": "queries",
+   "class": "QueriesMixin",
+   "line": 89,
+   "sig": "(self, c, key, st)",
+   "callers": [
+    "calls"
+   ]
+  },
+  {
+   "name": "q_by_rows",
+   "go": "QByRows",
+   "section": "queries",
+   "class": "QueriesMixin",
+   "line": 109,
+   "sig": "(self, c, key, st)",
+   "callers": [
+    "calls"
+   ]
+  },
+  {
+   "name": "q_unwritten",
+   "go": "QUnwritten",
+   "section": "queries",
+   "class": "QueriesMixin",
+   "line": 257,
+   "sig": "(self, c, st)",
+   "callers": [
+    "calls"
+   ]
+  },
+  {
+   "name": "q_run",
+   "go": "QRun",
+   "section": "queries",
+   "class": "QueriesMixin",
+   "line": 369,
+   "sig": "(self, text, params, st)",
+   "callers": [
+    "dcs_values"
+   ]
+  },
+  {
+   "name": "refs_report",
+   "go": "RefsReport",
+   "section": "queries",
+   "class": "QueriesMixin",
+   "line": 760,
+   "sig": "(self)",
+   "callers": [
+    "journal"
+   ]
+  },
+  {
+   "name": "whole_report",
+   "go": "WholeReport",
+   "section": "queries",
+   "class": "QueriesMixin",
+   "line": 768,
+   "sig": "(self)",
+   "callers": [
+    "journal"
+   ]
+  },
+  {
+   "name": "set_name",
+   "go": "SetName",
+   "section": "queries",
+   "class": "QueriesMixin",
+   "line": 1244,
+   "sig": "(self, v)",
+   "callers": [
+    "sample_sources"
+   ]
+  },
+  {
+   "name": "q_attr",
+   "go": "QAttr",
+   "section": "queries",
+   "class": "QueriesMixin",
+   "line": 2108,
+   "sig": "(self, v, attr, base=False)",
+   "callers": [
+    "core/base.py",
+    "records"
+   ]
+  },
+  {
+   "name": "q_list",
+   "go": "QList",
+   "section": "queries",
+   "class": "QueriesMixin",
+   "line": 2133,
+   "sig": "(self, v, st)",
+   "callers": [
+    "dcs_values"
+   ]
+  },
+  {
+   "name": "relevant",
+   "go": "Relevant",
+   "section": "queries",
+   "class": "QueriesMixin",
+   "line": 2299,
+   "sig": "(self, args, st, evaluated=False)",
+   "callers": [
+    "procs"
+   ]
+  },
+  {
+   "name": "tainted",
+   "go": "Tainted",
+   "section": "queries",
+   "class": "QueriesMixin",
+   "line": 2360,
+   "sig": "(self, v, st, depth=0)",
+   "callers": [
+    "dcs_values"
+   ]
+  },
+  {
+   "name": "rec_set",
+   "go": "RecSet",
+   "section": "queries",
+   "class": "QueriesMixin",
+   "line": 2381,
+   "sig": "(self, kind, name, owner)",
+   "callers": [
+    "records"
+   ]
+  },
+  {
+   "name": "rec_demand",
+   "go": "RecDemand",
+   "section": "queries",
+   "class": "QueriesMixin",
+   "line": 2438,
+   "sig": "(self, rs, parent, fields, why, pres=None)",
+   "callers": [
+    "dcs_values"
+   ]
+  },
+  {
+   "name": "demand_why",
+   "go": "DemandWhy",
+   "section": "queries",
+   "class": "QueriesMixin",
+   "line": 2478,
+   "sig": "(self, field, value, under=None)",
+   "callers": [
+    "dcs_values",
+    "records"
+   ]
+  },
+  {
+   "name": "demand_top",
+   "go": "DemandTop",
+   "section": "queries",
+   "class": "QueriesMixin",
+   "line": 2486,
+   "sig": "(self, rs, want, wanted, why)",
+   "callers": [
+    "records"
+   ]
+  },
+  {
+   "name": "demand_title",
+   "go": "DemandTitle",
+   "section": "queries",
+   "class": "QueriesMixin",
+   "line": 2579,
+   "sig": "(self, v)",
+   "callers": [
+    "start"
+   ]
+  },
+  {
+   "name": "sets_report",
+   "go": "SetsReport",
+   "section": "queries",
+   "class": "QueriesMixin",
+   "line": 2588,
+   "sig": "(self)",
+   "callers": [
+    "journal"
+   ]
+  },
+  {
+   "name": "demand_report",
+   "go": "DemandReport",
+   "section": "queries",
+   "class": "QueriesMixin",
+   "line": 2644,
+   "sig": "(self)",
+   "callers": [
+    "journal"
+   ]
+  },
+  {
+   "name": "record_answer",
+   "go": "RecordAnswer",
+   "section": "queries",
+   "class": "QueriesMixin",
+   "line": 2679,
+   "sig": "(self, r, rs, rd=None, dem=None, dem_ts=None)",
+   "callers": [
+    "records",
+    "start"
+   ]
+  },
+  {
+   "name": "rec_answer",
+   "go": "RecAnswer",
+   "section": "queries",
+   "class": "QueriesMixin",
+   "line": 2731,
+   "sig": "(self, v)",
+   "callers": [
+    "sample_sources"
+   ]
+  },
+  {
+   "name": "rec_default",
+   "go": "RecDefault",
+   "section": "queries",
+   "class": "QueriesMixin",
+   "line": 2750,
+   "sig": "(self, types, k, key='', title='', fact=None)",
+   "callers": [
+    "records",
+    "sample"
+   ]
+  },
+  {
+   "name": "rec_value",
+   "go": "RecValue",
+   "section": "queries",
+   "class": "QueriesMixin",
+   "line": 2777,
+   "sig": "(self, value, types, key='', mark=False)",
+   "callers": [
+    "records",
+    "sample_sources"
+   ]
+  },
+  {
+   "name": "predef_tree",
+   "go": "PredefTree",
+   "section": "queries",
+   "class": "QueriesMixin",
+   "line": 2804,
+   "sig": "(self, kind, name)",
+   "callers": [
+    "sample_base"
+   ]
+  },
+  {
+   "name": "predef_fill",
+   "go": "PredefFill",
+   "section": "queries",
+   "class": "QueriesMixin",
+   "line": 2857,
+   "sig": "(self, kind, name, item)",
+   "callers": [
+    "sample_base"
+   ]
+  },
+  {
+   "name": "quiet_mark",
+   "go": "QuietMark",
+   "section": "queries",
+   "class": "QueriesMixin",
+   "line": 2941,
+   "sig": "(self)",
+   "callers": [
+    "records",
+    "sample_base",
+    "start"
+   ]
+  },
+  {
+   "name": "quiet_back",
+   "go": "QuietBack",
+   "section": "queries",
+   "class": "QueriesMixin",
+   "line": 2946,
+   "sig": "(self, mark)",
+   "callers": [
+    "records",
+    "sample_base",
+    "start"
+   ]
+  },
+  {
+   "name": "predef_items",
+   "go": "PredefItems",
+   "section": "queries",
+   "class": "QueriesMixin",
+   "line": 2956,
+   "sig": "(self, kind, name)",
+   "callers": [
+    "expressions",
+    "records",
+    "sample",
+    "sample_sources"
+   ]
+  },
+  {
+   "name": "q_totals_tree",
+   "go": "QTotalsTree",
+   "section": "queries",
+   "class": "QueriesMixin",
+   "line": 2966,
+   "sig": "(self, spec, cols, recs, order=())",
+   "callers": [
+    "records"
+   ]
+  },
+  {
+   "name": "set_object",
+   "go": "SetObject",
+   "section": "records",
+   "class": "RecordsMixin",
+   "line": 19,
+   "sig": "(self, ref_type, ref, st, folder=False)",
+   "callers": [
+    "calls"
+   ]
+  },
+  {
+   "name": "setobj_method",
+   "go": "SetobjMethod",
+   "section": "records",
+   "class": "RecordsMixin",
+   "line": 69,
+   "sig": "(self, c, key, v, st)",
+   "callers": [
+    "sample_base"
+   ]
+  },
+  {
+   "name": "form_write",
+   "go": "FormWrite",
+   "section": "records",
+   "class": "RecordsMixin",
+   "line": 294,
+   "sig": "(self, st)",
+   "callers": [
+    "start"
+   ]
+  },
+  {
+   "name": "editor_rs",
+   "go": "EditorRs",
+   "section": "records",
+   "class": "RecordsMixin",
+   "line": 311,
+   "sig": "(self, plan)",
+   "callers": [
+    "start"
+   ]
+  },
+  {
+   "name": "session_write",
+   "go": "SessionWrite",
+   "section": "records",
+   "class": "RecordsMixin",
+   "line": 320,
+   "sig": "(self, st, parts)",
+   "callers": [
+    "forms/canvas.py"
+   ]
+  },
+  {
+   "name": "written_capture",
+   "go": "WrittenCapture",
+   "section": "records",
+   "class": "RecordsMixin",
+   "line": 329,
+   "sig": "(self, rs, before)",
+   "callers": [
+    "start"
+   ]
+  },
+  {
+   "name": "rec_ts_rows",
+   "go": "RecTsRows",
+   "section": "records",
+   "class": "RecordsMixin",
+   "line": 521,
+   "sig": "(self, info, ts, cols)",
+   "callers": [
+    "sample_sources"
+   ]
+  },
+  {
+   "name": "ts_row_values",
+   "go": "TsRowValues",
+   "section": "records",
+   "class": "RecordsMixin",
+   "line": 530,
+   "sig": "(self, row, cols)",
+   "callers": [
+    "queries"
+   ]
+  },
+  {
+   "name": "q_result",
+   "go": "QResult",
+   "section": "records",
+   "class": "RecordsMixin",
+   "line": 588,
+   "sig": "(self, stmt, params, st, known=None, relevant=True)",
+   "callers": [
+    "queries"
+   ]
+  },
+  {
+   "name": "reg_key",
+   "go": "RegKey",
+   "section": "records",
+   "class": "RecordsMixin",
+   "line": 751,
+   "sig": "(name)",
+   "callers": [
+    "calls"
+   ]
+  },
+  {
+   "name": "recset_method",
+   "go": "RecsetMethod",
+   "section": "records",
+   "class": "RecordsMixin",
+   "line": 758,
+   "sig": "(self, c, key, v, st)",
+   "callers": [
+    "calls",
+    "movements"
+   ]
+  },
+  {
+   "name": "reg_write",
+   "go": "RegWrite",
+   "section": "records",
+   "class": "RecordsMixin",
+   "line": 807,
+   "sig": "(self, rm, st)",
+   "callers": [
+    "mxl_runtime"
+   ]
+  },
+  {
+   "name": "der_report",
+   "go": "DerReport",
+   "section": "records",
+   "class": "RecordsMixin",
+   "line": 850,
+   "sig": "(self)",
+   "callers": [
+    "journal"
+   ]
+  },
+  {
+   "name": "q_ts_value",
+   "go": "QTsValue",
+   "section": "records",
+   "class": "RecordsMixin",
+   "line": 925,
+   "sig": "(self, ref, name, info=None, meta=None)",
+   "callers": [
+    "queries"
+   ]
+  },
+  {
+   "name": "enum_proper",
+   "go": "EnumProper",
+   "section": "records",
+   "class": "RecordsMixin",
+   "line": 1034,
+   "sig": "(self, v)",
+   "callers": [
+    "queries"
+   ]
+  },
+  {
+   "name": "q_literal",
+   "go": "QLiteral",
+   "section": "records",
+   "class": "RecordsMixin",
+   "line": 1040,
+   "sig": "(self, lit)",
+   "callers": [
+    "queries"
+   ]
+  },
+  {
+   "name": "q_select",
+   "go": "QSelect",
+   "section": "records",
+   "class": "RecordsMixin",
+   "line": 1107,
+   "sig": "(self, cols, recs)",
+   "callers": [
+    "calls"
+   ]
+  },
+  {
+   "name": "q_method",
+   "go": "QMethod",
+   "section": "records",
+   "class": "RecordsMixin",
+   "line": 1147,
+   "sig": "(self, c, key, v, st)",
+   "callers": [
+    "mxl_runtime"
+   ]
+  },
+  {
+   "name": "samples",
+   "go": "Samples",
+   "section": "sample",
+   "class": "SampleMixin",
+   "line": 16,
+   "sig": "(self)",
+   "callers": [
+    "queries",
+    "sample_sources"
+   ]
+  },
+  {
+   "name": "sample_value",
+   "go": "SampleValue",
+   "section": "sample",
+   "class": "SampleMixin",
+   "line": 28,
+   "sig": "(self, types, k, key='', title='')",
+   "callers": [
+    "dcs_values",
+    "journal",
+    "queries",
+    "records",
+    "sample_sources"
+   ]
+  },
+  {
+   "name": "predef_name",
+   "go": "PredefName",
+   "section": "sample",
+   "class": "SampleMixin",
+   "line": 60,
+   "sig": "(self, ref)",
+   "callers": [
+    "expressions"
+   ]
+  },
+  {
+   "name": "sample_attr",
+   "go": "SampleAttr",
+   "section": "sample",
+   "class": "SampleMixin",
+   "line": 71,
+   "sig": "(self, ref, key, text)",
+   "callers": [
+    "dcs_values",
+    "expressions",
+    "mxl_runtime",
+    "queries",
+    "records",
+    "sample_sources"
+   ]
+  },
+  {
+   "name": "sample_param",
+   "go": "SampleParam",
+   "section": "sample",
+   "class": "SampleMixin",
+   "line": 220,
+   "sig": "(self, v)",
+   "callers": [
+    "journal"
+   ]
+  },
+  {
+   "name": "base_of",
+   "go": "BaseOf",
+   "section": "sample_base",
+   "class": "SampleBaseMixin",
+   "line": 28,
+   "sig": "(self, kind, name)",
+   "callers": [
+    "queries"
+   ]
+  },
+  {
+   "name": "base_isolate",
+   "go": "BaseIsolate",
+   "section": "sample_base",
+   "class": "SampleBaseMixin",
+   "line": 93,
+   "sig": "(self)",
+   "callers": [
+    "start"
+   ]
+  },
+  {
+   "name": "base_gap",
+   "go": "BaseGap",
+   "section": "sample_base",
+   "class": "SampleBaseMixin",
+   "line": 136,
+   "sig": "(self, base)",
+   "callers": [
+    "queries"
+   ]
+  },
+  {
+   "name": "base_building",
+   "go": "BaseBuilding",
+   "section": "sample_base",
+   "class": "SampleBaseMixin",
+   "line": 141,
+   "sig": "(self, ref_type)",
+   "callers": [
+    "calls"
+   ]
+  },
+  {
+   "name": "base_select",
+   "go": "BaseSelect",
+   "section": "sample_base",
+   "class": "SampleBaseMixin",
+   "line": 146,
+   "sig": "(self, base, vals, st)",
+   "callers": [
+    "calls"
+   ]
+  },
+  {
+   "name": "base_named",
+   "go": "BaseNamed",
+   "section": "sample_base",
+   "class": "SampleBaseMixin",
+   "line": 320,
+   "sig": "(self, kind, name)",
+   "callers": [
+    "queries"
+   ]
+  },
+  {
+   "name": "base_rec",
+   "go": "BaseRec",
+   "section": "sample_base",
+   "class": "SampleBaseMixin",
+   "line": 403,
+   "sig": "(self, ref)",
+   "callers": [
+    "calls",
+    "records"
+   ]
+  },
+  {
+   "name": "base_attr",
+   "go": "BaseAttr",
+   "section": "sample_base",
+   "class": "SampleBaseMixin",
+   "line": 413,
+   "sig": "(self, ref, key, all_recs=False)",
+   "callers": [
+    "queries"
+   ]
+  },
+  {
+   "name": "base_object",
+   "go": "BaseObject",
+   "section": "sample_base",
+   "class": "SampleBaseMixin",
+   "line": 438,
+   "sig": "(self, base, rec)",
+   "callers": [
+    "calls",
+    "records"
+   ]
+  },
+  {
+   "name": "recobj_method",
+   "go": "RecobjMethod",
+   "section": "sample_base",
+   "class": "SampleBaseMixin",
+   "line": 483,
+   "sig": "(self, c, key, v, st)",
+   "callers": [
+    "mxl_runtime",
+    "procs"
+   ]
+  },
+  {
+   "name": "src_read",
+   "go": "SrcRead",
+   "section": "sample_sources",
+   "class": "SampleSourcesMixin",
+   "line": 39,
+   "sig": "(self, src, types, k, title='', rec=None, default=_MISSING)",
+   "callers": [
+    "journal",
+    "queries",
+    "records",
+    "sample"
+   ]
+  },
+  {
+   "name": "form_cmds",
+   "go": "FormCmds",
+   "section": "sample_sources",
+   "class": "SampleSourcesMixin",
+   "line": 175,
+   "sig": "(self, st)",
+   "callers": [
+    "expressions"
+   ]
+  },
+  {
+   "name": "form_cmds_method",
+   "go": "FormCmdsMethod",
+   "section": "sample_sources",
+   "class": "SampleSourcesMixin",
+   "line": 185,
+   "sig": "(self, c, key, v, st)",
+   "callers": [
+    "calls"
+   ]
+  },
+  {
+   "name": "cmd_props",
+   "go": "CmdProps",
+   "section": "sample_sources",
+   "class": "SampleSourcesMixin",
+   "line": 209,
+   "sig": "(self, name, st)",
+   "callers": [
+    "items"
+   ]
+  },
+  {
+   "name": "ts_unload",
+   "go": "TsUnload",
+   "section": "sample_sources",
+   "class": "SampleSourcesMixin",
+   "line": 225,
+   "sig": "(self, name)",
+   "callers": [
+    "calls",
+    "journal",
+    "movements",
+    "queries",
+    "start"
+   ]
+  },
+  {
+   "name": "setting_read",
+   "go": "SettingRead",
+   "section": "sample_sources",
+   "class": "SampleSourcesMixin",
+   "line": 234,
+   "sig": "(self, vt, cond, found, unsure, st)",
+   "callers": [
+    "calls"
+   ]
+  },
+  {
+   "name": "setting_flip",
+   "go": "SettingFlip",
+   "section": "sample_sources",
+   "class": "SampleSourcesMixin",
+   "line": 288,
+   "sig": "(self, ref, s, alt)",
+   "callers": [
+    "forms/canvas.py"
+   ]
+  },
+  {
+   "name": "answer_value",
+   "go": "AnswerValue",
+   "section": "sample_sources",
+   "class": "SampleSourcesMixin",
+   "line": 332,
+   "sig": "(self, a, types, key)",
+   "callers": [
+    "journal",
+    "sample"
+   ]
+  },
+  {
+   "name": "col_source",
+   "go": "ColSource",
+   "section": "sample_sources",
+   "class": "SampleSourcesMixin",
+   "line": 349,
+   "sig": "(self, shape, expr)",
+   "callers": [
+    "records"
+   ]
+  },
+  {
+   "name": "src_start",
+   "go": "SrcStart",
+   "section": "sample_sources",
+   "class": "SampleSourcesMixin",
+   "line": 386,
+   "sig": "(self)",
+   "callers": [
+    "statements"
+   ]
+  },
+  {
+   "name": "scen",
+   "go": "Scen",
+   "section": "sample_sources",
+   "class": "SampleSourcesMixin",
+   "line": 392,
+   "sig": "(self, v, origin)",
+   "callers": [
+    "journal",
+    "start"
+   ]
+  },
+  {
+   "name": "src_report",
+   "go": "SrcReport",
+   "section": "sample_sources",
+   "class": "SampleSourcesMixin",
+   "line": 412,
+   "sig": "(self)",
+   "callers": [
+    "journal"
+   ]
+  },
+  {
+   "name": "values_report",
+   "go": "ValuesReport",
+   "section": "sample_sources",
+   "class": "SampleSourcesMixin",
+   "line": 458,
+   "sig": "(self)",
+   "callers": [
+    "journal"
+   ]
+  },
+  {
+   "name": "derived_report",
+   "go": "DerivedReport",
+   "section": "sample_sources",
+   "class": "SampleSourcesMixin",
+   "line": 511,
+   "sig": "(self)",
+   "callers": [
+    "journal"
+   ]
+  },
+  {
+   "name": "run",
+   "go": "Run",
+   "section": "start",
+   "class": "StartMixin",
+   "line": 52,
+   "sig": "(self)",
+   "callers": [
+    "formcode"
+   ]
+  },
+  {
+   "name": "form_obtained",
+   "go": "FormObtained",
+   "section": "start",
+   "class": "StartMixin",
+   "line": 187,
+   "sig": "(self, name, params, st)",
+   "callers": [
+    "mxl_runtime"
+   ]
+  },
+  {
+   "name": "editor_ref",
+   "go": "EditorRef",
+   "section": "start",
+   "class": "StartMixin",
+   "line": 280,
+   "sig": "(self, row, parts, st)",
+   "callers": [
+    "forms/canvas.py"
+   ]
+  },
+  {
+   "name": "session_rows",
+   "go": "SessionRows",
+   "section": "start",
+   "class": "StartMixin",
+   "line": 417,
+   "sig": "(self, st, parts)",
+   "callers": [
+    "forms/canvas.py"
+   ]
+  },
+  {
+   "name": "session_records",
+   "go": "SessionRecords",
+   "section": "start",
+   "class": "StartMixin",
+   "line": 439,
+   "sig": "(self, st, parts)",
+   "callers": [
+    "forms/canvas.py"
+   ]
+  },
+  {
+   "name": "session_item",
+   "go": "SessionItem",
+   "section": "start",
+   "class": "StartMixin",
+   "line": 498,
+   "sig": "(self, st, parts, row, plan)",
+   "callers": [
+    "forms/canvas.py"
+   ]
+  },
+  {
+   "name": "session_act",
+   "go": "SessionAct",
+   "section": "start",
+   "class": "StartMixin",
+   "line": 533,
+   "sig": "(self, st, parts, act)",
+   "callers": [
+    "forms/canvas.py"
+   ]
+  },
+  {
+   "name": "session_can",
+   "go": "SessionCan",
+   "section": "start",
+   "class": "StartMixin",
+   "line": 587,
+   "sig": "(self, st, parts, path)",
+   "callers": [
+    "forms/canvas.py"
+   ]
+  },
+  {
+   "name": "session_view",
+   "go": "SessionView",
+   "section": "start",
+   "class": "StartMixin",
+   "line": 622,
+   "sig": "(self, st, parts)",
+   "callers": [
+    "forms/canvas.py"
+   ]
+  },
+  {
+   "name": "demand_need",
+   "go": "DemandNeed",
+   "section": "start",
+   "class": "StartMixin",
+   "line": 879,
+   "sig": "(self, dem, pres=None)",
+   "callers": [
+    "records"
+   ]
+  },
+  {
+   "name": "write_params",
+   "go": "WriteParams",
+   "section": "start",
+   "class": "StartMixin",
+   "line": 898,
+   "sig": "(self, given=None, mode=None, st=None)",
+   "callers": [
+    "metadata"
+   ]
+  },
+  {
+   "name": "top_level",
+   "go": "TopLevel",
+   "section": "start",
+   "class": "StartMixin",
+   "line": 1024,
+   "sig": "(self, fn)",
+   "callers": [
+    "calls",
+    "procs"
+   ]
+  },
+  {
+   "name": "write_from_code",
+   "go": "WriteFromCode",
+   "section": "start",
+   "class": "StartMixin",
+   "line": 1039,
+   "sig": "(self, st, params)",
+   "callers": [
+    "metadata"
+   ]
+  },
+  {
+   "name": "write_object",
+   "go": "WriteObject",
+   "section": "start",
+   "class": "StartMixin",
+   "line": 1044,
+   "sig": "(self, st, full=False, params=None, mode=None)",
+   "callers": [
+    "metadata",
+    "records"
+   ]
+  },
+  {
+   "name": "movements_touched",
+   "go": "MovementsTouched",
+   "section": "start",
+   "class": "StartMixin",
+   "line": 1330,
+   "sig": "(self, ctx=None)",
+   "callers": [
+    "expressions"
+   ]
+  },
+  {
+   "name": "object_event",
+   "go": "ObjectEvent",
+   "section": "start",
+   "class": "StartMixin",
+   "line": 1390,
+   "sig": "(self, st, keys, vals)",
+   "callers": [
+    "posting"
+   ]
+  },
+  {
+   "name": "run_sample",
+   "go": "RunSample",
+   "section": "start",
+   "class": "StartMixin",
+   "line": 1902,
+   "sig": "(self)",
+   "callers": [
+    "formcode"
+   ]
+  },
+  {
+   "name": "attr_name",
+   "go": "AttrName",
+   "section": "start",
+   "class": "StartMixin",
+   "line": 1996,
+   "sig": "(self, key)",
+   "callers": [
+    "journal"
+   ]
+  },
+  {
+   "name": "note",
+   "go": "Note",
+   "section": "start",
+   "class": "StartMixin",
+   "line": 1999,
+   "sig": "(self, text)",
+   "callers": [
+    "calls",
+    "dcs_report",
+    "items",
+    "journal",
+    "metadata",
+    "posting",
+    "procs",
+    "queries",
+    "records",
+    "sample"
+   ]
+  },
+  {
+   "name": "gap",
+   "go": "Gap",
+   "section": "start",
+   "class": "StartMixin",
+   "line": 2005,
+   "sig": "(self, kind, what)",
+   "callers": [
+    "calls",
+    "procs",
+    "queries",
+    "sample_base"
+   ]
+  },
+  {
+   "name": "gaps_report",
+   "go": "GapsReport",
+   "section": "start",
+   "class": "StartMixin",
+   "line": 2015,
+   "sig": "(self)",
+   "callers": [
+    "journal"
+   ]
+  },
+  {
+   "name": "block",
+   "go": "Block",
+   "section": "statements",
+   "class": "StatementsMixin",
+   "line": 85,
+   "sig": "(self, stmts, st)",
+   "callers": [
+    "calls",
+    "procs"
+   ]
+  },
+  {
+   "name": "work",
+   "go": "Work",
+   "section": "statements",
+   "class": "StatementsMixin",
+   "line": 107,
+   "sig": "(self)",
+   "callers": [
+    "posting",
+    "procs",
+    "queries",
+    "records",
+    "sample",
+    "sample_base",
+    "sample_sources",
+    "start"
+   ]
+  },
+  {
+   "name": "stmt",
+   "go": "Stmt",
+   "section": "statements",
+   "class": "StatementsMixin",
+   "line": 111,
+   "sig": "(self, s, st)",
+   "callers": [
+    "procs"
+   ]
+  },
+  {
+   "name": "unsure_push",
+   "go": "UnsurePush",
+   "section": "statements",
+   "class": "StatementsMixin",
+   "line": 202,
+   "sig": "(self, line, guard=False)",
+   "callers": [
+    "expressions"
+   ]
+  },
+  {
+   "name": "unsure_pop",
+   "go": "UnsurePop",
+   "section": "statements",
+   "class": "StatementsMixin",
+   "line": 208,
+   "sig": "(self)",
+   "callers": [
+    "expressions"
+   ]
+  },
+  {
+   "name": "assume_cond",
+   "go": "AssumeCond",
+   "section": "statements",
+   "class": "StatementsMixin",
+   "line": 309,
+   "sig": "(self, line, kind, cond=None, st=None)",
+   "callers": [
+    "expressions"
+   ]
+  },
+  {
+   "name": "assume_attr",
+   "go": "AssumeAttr",
+   "section": "statements",
+   "class": "StatementsMixin",
+   "line": 339,
+   "sig": "(self, k, v)",
+   "callers": [
+    "metadata"
+   ]
+  },
+  {
+   "name": "assume_note",
+   "go": "AssumeNote",
+   "section": "statements",
+   "class": "StatementsMixin",
+   "line": 351,
+   "sig": "(self, key, kind, v, title=None, given=False)",
+   "callers": [
+    "journal",
+    "queries"
+   ]
+  },
+  {
+   "name": "refine",
+   "go": "Refine",
+   "section": "statements",
+   "class": "StatementsMixin",
+   "line": 469,
+   "sig": "(self, e, want, st)",
+   "callers": [
+    "expressions"
+   ]
+  },
+  {
+   "name": "target",
+   "go": "Target",
+   "section": "statements",
+   "class": "StatementsMixin",
+   "line": 607,
+   "sig": "(self, e, st)",
+   "callers": [
+    "flow"
+   ]
+  },
+  {
+   "name": "quiet",
+   "go": "Quiet",
+   "section": "statements",
+   "class": "StatementsMixin",
+   "line": 620,
+   "sig": "(self, e, st)",
+   "callers": [
+    "flow",
+    "journal",
+    "movements"
+   ]
+  },
+  {
+   "name": "cond_seen",
+   "go": "CondSeen",
+   "section": "statements",
+   "class": "StatementsMixin",
+   "line": 630,
+   "sig": "(self, d0, v)",
+   "callers": [
+    "appearance",
+    "expressions",
+    "flow"
+   ]
+  },
+  {
+   "name": "loop",
+   "go": "Loop",
+   "section": "statements",
+   "class": "StatementsMixin",
+   "line": 698,
+   "sig": "(self, var, items, partial, body, st, line=None, maybe=None)",
+   "callers": [
+    "flow"
+   ]
+  },
+  {
+   "name": "iterate",
+   "go": "Iterate",
+   "section": "statements",
+   "class": "StatementsMixin",
+   "line": 838,
+   "sig": "(self, v, st)",
+   "callers": [
+    "calls",
+    "dcs_values",
+    "flow",
+    "movements",
+    "posting",
+    "queries",
+    "records",
+    "sample_base",
+    "start"
+   ]
+  },
+  {
+   "name": "setvar",
+   "go": "Setvar",
+   "section": "statements",
+   "class": "StatementsMixin",
+   "line": 889,
+   "sig": "(self, key, v, st)",
+   "callers": [
+    "procs"
+   ]
+  },
+  {
+   "name": "assign",
+   "go": "Assign",
+   "section": "statements",
+   "class": "StatementsMixin",
+   "line": 917,
+   "sig": "(self, target, v, st, line)",
+   "callers": [
+    "calls",
+    "flow",
+    "procs"
+   ]
+  },
+  {
+   "name": "set_member",
+   "go": "SetMember",
+   "section": "statements",
+   "class": "StatementsMixin",
+   "line": 942,
+   "sig": "(self, obj, key, text, v, st, line)",
+   "callers": [
+    "calls",
+    "metadata"
+   ]
+  },
+  {
+   "name": "form_params",
+   "go": "FormParams",
+   "section": "statements",
+   "class": "StatementsMixin",
+   "line": 990,
+   "sig": "(self, st)",
+   "callers": [
+    "calls",
+    "metadata"
+   ]
+  },
+  {
+   "name": "col_value",
+   "go": "ColValue",
+   "section": "statements",
+   "class": "StatementsMixin",
+   "line": 1051,
+   "sig": "(self, row, key, x, st)",
+   "callers": [
+    "metadata"
+   ]
+  },
+  {
+   "name": "vt_cols_seen",
+   "go": "VtColsSeen",
+   "section": "statements",
+   "class": "StatementsMixin",
+   "line": 1071,
+   "sig": "(self, cols, vt)",
+   "callers": [
+    "expressions"
+   ]
+  },
+  {
+   "name": "set_prop",
+   "go": "SetProp",
+   "section": "statements",
+   "class": "StatementsMixin",
+   "line": 1097,
+   "sig": "(self, key, p, v, st, line)",
+   "callers": [
+    "calls"
+   ]
+  },
+  {
+   "name": "cancel_var",
+   "go": "CancelVar",
+   "section": "statements",
+   "class": "StatementsMixin",
+   "line": 1129,
+   "sig": "(self)",
+   "callers": [
+    "procs"
+   ]
+  },
+  {
+   "name": "dead",
+   "go": "Dead",
+   "section": "statements",
+   "class": "StatementsMixin",
+   "line": 1134,
+   "sig": "(self, how)",
+   "callers": [
+    "procs"
+   ]
+  },
+  {
+   "name": "havoc",
+   "go": "Havoc",
+   "section": "statements",
+   "class": "StatementsMixin",
+   "line": 1152,
+   "sig": "(self, x, v, st)",
+   "callers": [
+    "calls"
+   ]
+  },
+  {
+   "name": "havoc_coll",
+   "go": "HavocColl",
+   "section": "statements",
+   "class": "StatementsMixin",
+   "line": 1161,
+   "sig": "(self, c, seen, st)",
+   "callers": [
+    "calls",
+    "procs"
+   ]
+  }
+ ],
+ "trace": [
+  {
+   "name": "save",
+   "go": "Save",
+   "section": "flow",
+   "class": "Flow",
+   "line": 170,
+   "sig": "(self)",
+   "callers": [
+    "start"
+   ]
+  },
+  {
+   "name": "restore",
+   "go": "Restore",
+   "section": "flow",
+   "class": "Flow",
+   "line": 177,
+   "sig": "(self, saved)",
+   "callers": [
+    "start"
+   ]
+  },
+  {
+   "name": "enter",
+   "go": "Enter",
+   "section": "trace",
+   "class": "Cells",
+   "line": 180,
+   "sig": "(self, call)",
+   "callers": [
+    "flow",
+    "procs"
+   ]
+  },
+  {
+   "name": "cond",
+   "go": "Cond",
+   "section": "trace",
+   "class": "Cells",
+   "line": 183,
+   "sig": "(self, line, v, operands)",
+   "callers": [
+    "flow",
+    "statements"
+   ]
+  },
+  {
+   "name": "assign",
+   "go": "Assign",
+   "section": "trace",
+   "class": "Cells",
+   "line": 187,
+   "sig": "(self, line, v)",
+   "callers": [
+    "flow",
+    "journal",
+    "start",
+    "statements"
+   ]
+  },
+  {
+   "name": "iteration",
+   "go": "Iteration",
+   "section": "trace",
+   "class": "Cells",
+   "line": 195,
+   "sig": "(self, line, v)",
+   "callers": [
+    "statements"
+   ]
+  },
+  {
+   "name": "export",
+   "go": "Export",
+   "section": "trace",
+   "class": "Cells",
+   "line": 209,
+   "sig": "(self)",
+   "callers": [
+    "flow",
+    "journal"
+   ]
+  },
+  {
+   "name": "value",
+   "go": "Value",
+   "section": "trace",
+   "class": "Trace",
+   "line": 271,
+   "sig": "(self, v)",
+   "callers": [
+    "foreign",
+    "posting",
+    "start"
+   ]
+  },
+  {
+   "name": "begin",
+   "go": "Begin",
+   "section": "trace",
+   "class": "Trace",
+   "line": 277,
+   "sig": "(self, name, kind)",
+   "callers": [
+    "journal"
+   ]
+  },
+  {
+   "name": "end",
+   "go": "End",
+   "section": "trace",
+   "class": "Trace",
+   "line": 285,
+   "sig": "(self, saved)",
+   "callers": [
+    "journal"
+   ]
+  },
+  {
+   "name": "stage",
+   "go": "Stage",
+   "section": "trace",
+   "class": "Trace",
+   "line": 289,
+   "sig": "(self, name, kind)",
+   "callers": [
+    "journal"
+   ]
+  },
+  {
+   "name": "enter",
+   "go": "Enter",
+   "section": "trace",
+   "class": "Trace",
+   "line": 338,
+   "sig": "(self, proc, ctx, line, vals=None)",
+   "callers": [
+    "flow",
+    "procs"
+   ]
+  },
+  {
+   "name": "leave",
+   "go": "Leave",
+   "section": "trace",
+   "class": "Trace",
+   "line": 350,
+   "sig": "(self, i)",
+   "callers": [
+    "flow",
+    "procs"
+   ]
+  },
+  {
+   "name": "after_fork",
+   "go": "AfterFork",
+   "section": "trace",
+   "class": "Trace",
+   "line": 359,
+   "sig": "(self, before, branches, cont)",
+   "callers": [
+    "statements"
+   ]
+  },
+  {
+   "name": "not_run",
+   "go": "NotRun",
+   "section": "trace",
+   "class": "Trace",
+   "line": 376,
+   "sig": "(self, ctx, proc, status, line)",
+   "callers": [
+    "flow",
+    "posting",
+    "procs"
+   ]
+  },
+  {
+   "name": "rollback",
+   "go": "Rollback",
+   "section": "trace",
+   "class": "Trace",
+   "line": 386,
+   "sig": "(self, first)",
+   "callers": [
+    "procs"
+   ]
+  },
+  {
+   "name": "_event",
+   "go": "event",
+   "section": "trace",
+   "class": "Trace",
+   "line": 395,
+   "sig": "(self, kind, line, data, to=None)",
+   "callers": [
+    "foreign",
+    "posting"
+   ]
+  },
+  {
+   "name": "_src",
+   "go": "src",
+   "section": "trace",
+   "class": "Trace",
+   "line": 411,
+   "sig": "(self, line)",
+   "callers": [
+    "posting"
+   ]
+  },
+  {
+   "name": "_stmt",
+   "go": "stmt",
+   "section": "trace",
+   "class": "Trace",
+   "line": 423,
+   "sig": "(self, line, most=STMT_LINES)",
+   "callers": [
+    "foreign"
+   ]
+  },
+  {
+   "name": "cond",
+   "go": "Cond",
+   "section": "trace",
+   "class": "Trace",
+   "line": 436,
+   "sig": "(self, v, toks)",
+   "callers": [
+    "flow",
+    "statements"
+   ]
+  },
+  {
+   "name": "read",
+   "go": "Read",
+   "section": "trace",
+   "class": "Trace",
+   "line": 475,
+   "sig": "(self, kind, key, name, v, basis=None)",
+   "callers": [
+    "journal"
+   ]
+  },
+  {
+   "name": "prop",
+   "go": "Prop",
+   "section": "trace",
+   "class": "Trace",
+   "line": 487,
+   "sig": "(self, element, prop, v, line, deps, text=None)",
+   "callers": [
+    "flow",
+    "journal",
+    "statements"
+   ]
+  },
+  {
+   "name": "choice_text",
+   "go": "ChoiceText",
+   "section": "trace",
+   "class": "Trace",
+   "line": 499,
+   "sig": "(self, v, st)",
+   "callers": [
+    "journal"
+   ]
+  },
+  {
+   "name": "choice_new",
+   "go": "ChoiceNew",
+   "section": "trace",
+   "class": "Trace",
+   "line": 510,
+   "sig": "(self, c, vals, st=None)",
+   "callers": [
+    "expressions"
+   ]
+  },
+  {
+   "name": "choice_list",
+   "go": "ChoiceList",
+   "section": "trace",
+   "class": "Trace",
+   "line": 524,
+   "sig": "(self, uid, key, vals)",
+   "callers": [
+    "calls",
+    "flow"
+   ]
+  },
+  {
+   "name": "row",
+   "go": "Row",
+   "section": "trace",
+   "class": "Trace",
+   "line": 536,
+   "sig": "(self, tab, field, v, how, line=None)",
+   "callers": [
+    "flow",
+    "journal",
+    "statements"
+   ]
+  },
+  {
+   "name": "table_op",
+   "go": "TableOp",
+   "section": "trace",
+   "class": "Trace",
+   "line": 542,
+   "sig": "(self, tab, key, vals)",
+   "callers": [
+    "calls",
+    "flow"
+   ]
+  },
+  {
+   "name": "add",
+   "go": "Add",
+   "section": "trace",
+   "class": "Trace",
+   "line": 554,
+   "sig": "(self, what, name, **info)",
+   "callers": [
+    "items",
+    "metadata"
+   ]
+  },
+  {
+   "name": "assign",
+   "go": "Assign",
+   "section": "trace",
+   "class": "Trace",
+   "line": 558,
+   "sig": "(self, where, name, v)",
+   "callers": [
+    "flow",
+    "journal",
+    "start",
+    "statements"
+   ]
+  },
+  {
+   "name": "message",
+   "go": "Message",
+   "section": "trace",
+   "class": "Trace",
+   "line": 565,
+   "sig": "(self, how, text, field=None, line=None)",
+   "callers": [
+    "calls",
+    "flow",
+    "journal",
+    "start"
+   ]
+  },
+  {
+   "name": "raise_",
+   "go": "Raise",
+   "section": "trace",
+   "class": "Trace",
+   "line": 569,
+   "sig": "(self, text, line, maybe=False)",
+   "callers": [
+    "expressions",
+    "flow",
+    "statements"
+   ]
+  },
+  {
+   "name": "cancel",
+   "go": "Cancel",
+   "section": "trace",
+   "class": "Trace",
+   "line": 577,
+   "sig": "(self, how)",
+   "callers": [
+    "statements"
+   ]
+  },
+  {
+   "name": "dynamic",
+   "go": "Dynamic",
+   "section": "trace",
+   "class": "Trace",
+   "line": 580,
+   "sig": "(self, how, line)",
+   "callers": [
+    "calls",
+    "journal"
+   ]
+  },
+  {
+   "name": "frontier",
+   "go": "Frontier",
+   "section": "trace",
+   "class": "Trace",
+   "line": 583,
+   "sig": "(self, why)",
+   "callers": [
+    "expressions",
+    "statements"
+   ]
+  },
+  {
+   "name": "query",
+   "go": "Query",
+   "section": "trace",
+   "class": "Trace",
+   "line": 586,
+   "sig": "(self, text, params, line)",
+   "callers": [
+    "calls"
+   ]
+  },
+  {
+   "name": "open_form",
+   "go": "OpenForm",
+   "section": "trace",
+   "class": "Trace",
+   "line": 591,
+   "sig": "(self, name)",
+   "callers": [
+    "journal"
+   ]
+  },
+  {
+   "name": "write",
+   "go": "Write",
+   "section": "trace",
+   "class": "Trace",
+   "line": 594,
+   "sig": "(self, what, ok, why='', posting=None, checked=None)",
+   "callers": [
+    "start"
+   ]
+  },
+  {
+   "name": "note",
+   "go": "Note",
+   "section": "trace",
+   "class": "Trace",
+   "line": 607,
+   "sig": "(self, text)",
+   "callers": [
+    "start"
+   ]
+  },
+  {
+   "name": "assume",
+   "go": "Assume",
+   "section": "trace",
+   "class": "Trace",
+   "line": 610,
+   "sig": "(self, key, kind, v, line)",
+   "callers": [
+    "statements"
+   ]
+  },
+  {
+   "name": "export",
+   "go": "Export",
+   "section": "trace",
+   "class": "Trace",
+   "line": 616,
+   "sig": "(self)",
+   "callers": [
+    "flow",
+    "journal"
+   ]
+  }
+ ],
+ "funcs": [
+  {
+   "name": "HOOKS",
+   "go": "Hooks",
+   "section": "flow",
+   "line": 43,
+   "callers": [
+    "sample_base"
+   ]
+  },
+  {
+   "name": "IN",
+   "go": "In",
+   "section": "flow",
+   "line": 48,
+   "callers": [
+    "appearance",
+    "movements",
+    "statements",
+    "trace"
+   ]
+  },
+  {
+   "name": "expr_text",
+   "go": "ExprText",
+   "section": "flow",
+   "line": 109,
+   "callers": [
+    "statements"
+   ]
+  },
+  {
+   "name": "Flow",
+   "go": "Flow",
+   "section": "flow",
+   "line": 136,
+   "callers": [
+    "trace"
+   ]
+  },
+  {
+   "name": "_q_direct",
+   "go": "qDirect",
+   "section": "queries",
+   "line": 3079,
+   "callers": [
+    "records"
+   ]
+  },
+  {
+   "name": "_react_key",
+   "go": "ReactKey",
+   "section": "start",
+   "line": 22,
+   "callers": [
+    "forms/look.py"
+   ]
+  },
+  {
+   "name": "STAGES",
+   "go": "Stages",
+   "section": "trace",
+   "line": 20,
+   "callers": [
+    "start"
+   ]
+  },
+  {
+   "name": "MESSAGES",
+   "go": "Messages",
+   "section": "trace",
+   "line": 32,
+   "callers": [
+    "forms/codepaths.py",
+    "journal"
+   ]
+  },
+  {
+   "name": "FORM_PROPS",
+   "go": "FormProps",
+   "section": "trace",
+   "line": 40,
+   "callers": [
+    "journal"
+   ]
+  },
+  {
+   "name": "CHOICE_PROPS",
+   "go": "ChoiceProps",
+   "section": "trace",
+   "line": 53,
+   "callers": [
+    "statements"
+   ]
+  },
+  {
+   "name": "CHOICE_NEW",
+   "go": "ChoiceNew",
+   "section": "trace",
+   "line": 57,
+   "callers": [
+    "expressions"
+   ]
+  },
+  {
+   "name": "DYNAMIC",
+   "go": "Dynamic",
+   "section": "trace",
+   "line": 64,
+   "callers": [
+    "journal"
+   ]
+  },
+  {
+   "name": "TRACE_ONLY",
+   "go": "TraceOnly",
+   "section": "trace",
+   "line": 68,
+   "callers": [
+    "journal",
+    "start",
+    "statements"
+   ]
+  },
+  {
+   "name": "value_text",
+   "go": "ValueText",
+   "section": "trace",
+   "line": 93,
+   "callers": [
+    "movements"
+   ]
+  },
+  {
+   "name": "static_text",
+   "go": "StaticText",
+   "section": "trace",
+   "line": 137,
+   "callers": [
+    "forms/codepaths.py",
+    "statements"
+   ]
+  }
+ ],
+ "fields": [
+  {
+   "name": "_assumed_objs",
+   "go": "assumedObjs",
+   "where": "lazy",
+   "sections": [
+    "queries"
+   ]
+  },
+  {
+   "name": "_base_named",
+   "go": "baseNamed",
+   "where": "lazy",
+   "sections": [
+    "sample_base"
+   ]
+  },
+  {
+   "name": "_enums",
+   "go": "enums",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "journal"
+   ]
+  },
+  {
+   "name": "_form_paths",
+   "go": "formPaths",
+   "where": "method",
+   "sections": [
+    "statements"
+   ]
+  },
+  {
+   "name": "_init_procs",
+   "go": "initProcs",
+   "where": "method",
+   "sections": [
+    "sample_base"
+   ]
+  },
+  {
+   "name": "_may",
+   "go": "may",
+   "where": "lazy",
+   "sections": [
+    "procs"
+   ]
+  },
+  {
+   "name": "_may_local",
+   "go": "mayLocal",
+   "where": "lazy",
+   "sections": [
+    "procs"
+   ]
+  },
+  {
+   "name": "_meta_objects",
+   "go": "metaObjects",
+   "where": "lazy",
+   "sections": [
+    "metadata"
+   ]
+  },
+  {
+   "name": "_mov_cont",
+   "go": "movCont",
+   "where": "lazy",
+   "sections": [
+    "movements"
+   ]
+  },
+  {
+   "name": "_mov_fields",
+   "go": "movFields",
+   "where": "lazy",
+   "sections": [
+    "movements"
+   ]
+  },
+  {
+   "name": "_mov_ifv",
+   "go": "movIfv",
+   "where": "lazy",
+   "sections": [
+    "movements"
+   ]
+  },
+  {
+   "name": "_mov_names",
+   "go": "movNames",
+   "where": "method",
+   "sections": [
+    "movements"
+   ]
+  },
+  {
+   "name": "_mov_prefs",
+   "go": "movPrefs",
+   "where": "lazy",
+   "sections": [
+    "movements"
+   ]
+  },
+  {
+   "name": "_mov_rcall",
+   "go": "movRcall",
+   "where": "lazy",
+   "sections": [
+    "movements"
+   ]
+  },
+  {
+   "name": "_mov_sels",
+   "go": "movSels",
+   "where": "lazy",
+   "sections": [
+    "movements"
+   ]
+  },
+  {
+   "name": "_mov_sets",
+   "go": "movSets",
+   "where": "lazy",
+   "sections": [
+    "movements"
+   ]
+  },
+  {
+   "name": "_mov_srefs",
+   "go": "movSrefs",
+   "where": "lazy",
+   "sections": [
+    "movements"
+   ]
+  },
+  {
+   "name": "_parsed",
+   "go": "parsed",
+   "where": "init",
+   "sections": [
+    "dcs_report",
+    "formcode"
+   ]
+  },
+  {
+   "name": "_rf_busy",
+   "go": "rfBusy",
+   "where": "lazy",
+   "sections": [
+    "procs"
+   ]
+  },
+  {
+   "name": "_samples",
+   "go": "samples",
+   "where": "method",
+   "sections": [
+    "sample"
+   ]
+  },
+  {
+   "name": "_src_canon",
+   "go": "srcCanon",
+   "where": "lazy",
+   "sections": [
+    "sample_sources"
+   ]
+  },
+  {
+   "name": "_vt_cols",
+   "go": "vtCols",
+   "where": "lazy",
+   "sections": [
+    "statements"
+   ]
+  },
+  {
+   "name": "action0",
+   "go": "Action0",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "start",
+    "statements"
+   ]
+  },
+  {
+   "name": "added_attrs",
+   "go": "AddedAttrs",
+   "where": "init",
+   "sections": [
+    "dcs_report",
+    "formcode",
+    "items",
+    "journal",
+    "metadata"
+   ]
+  },
+  {
+   "name": "aff_log",
+   "go": "AffLog",
+   "where": "init",
+   "sections": [
+    "appearance",
+    "formcode",
+    "journal",
+    "procs",
+    "statements"
+   ]
+  },
+  {
+   "name": "assigned",
+   "go": "Assigned",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "journal",
+    "start"
+   ]
+  },
+  {
+   "name": "assume",
+   "go": "Assume",
+   "where": "init",
+   "sections": [
+    "expressions",
+    "formcode",
+    "journal",
+    "metadata",
+    "queries",
+    "start",
+    "statements"
+   ]
+  },
+  {
+   "name": "assume_log",
+   "go": "AssumeLog",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "queries",
+    "statements"
+   ]
+  },
+  {
+   "name": "assume_set",
+   "go": "AssumeSet",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "queries",
+    "statements"
+   ]
+  },
+  {
+   "name": "assume_values",
+   "go": "AssumeValues",
+   "where": "init",
+   "sections": [
+    "expressions",
+    "formcode"
+   ]
+  },
+  {
+   "name": "assumed",
+   "go": "Assumed",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "journal",
+    "statements"
+   ]
+  },
+  {
+   "name": "attr_names",
+   "go": "AttrNames",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "journal"
+   ]
+  },
+  {
+   "name": "bases",
+   "go": "Bases",
+   "where": "lazy",
+   "sections": [
+    "procs",
+    "queries",
+    "sample_base"
+   ]
+  },
+  {
+   "name": "bool_vars",
+   "go": "BoolVars",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "statements"
+   ]
+  },
+  {
+   "name": "boost",
+   "go": "Boost",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "procs"
+   ]
+  },
+  {
+   "name": "budget_base",
+   "go": "BudgetBase",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "procs",
+    "start"
+   ]
+  },
+  {
+   "name": "budget_end",
+   "go": "BudgetEnd",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "procs",
+    "start",
+    "statements"
+   ]
+  },
+  {
+   "name": "budget_hard",
+   "go": "BudgetHard",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "procs",
+    "start",
+    "statements"
+   ]
+  },
+  {
+   "name": "budgets",
+   "go": "Budgets",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "posting",
+    "procs",
+    "records",
+    "sample_base"
+   ]
+  },
+  {
+   "name": "ca",
+   "go": "Ca",
+   "where": "init",
+   "sections": [
+    "appearance",
+    "calls",
+    "expressions",
+    "formcode"
+   ]
+  },
+  {
+   "name": "ca_row",
+   "go": "CaRow",
+   "where": "method",
+   "sections": [
+    "appearance"
+   ]
+  },
+  {
+   "name": "calls",
+   "go": "Calls",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "journal",
+    "procs"
+   ]
+  },
+  {
+   "name": "cancel",
+   "go": "Cancel",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "procs",
+    "start",
+    "statements"
+   ]
+  },
+  {
+   "name": "cancel_alias",
+   "go": "CancelAlias",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "procs",
+    "start",
+    "statements"
+   ]
+  },
+  {
+   "name": "catalog",
+   "go": "Catalog",
+   "where": "init",
+   "sections": [
+    "calls",
+    "expressions",
+    "formcode",
+    "items",
+    "metadata",
+    "posting",
+    "procs",
+    "queries"
+   ]
+  },
+  {
+   "name": "chain",
+   "go": "Chain",
+   "where": "init",
+   "sections": [
+    "formcode"
+   ]
+  },
+  {
+   "name": "changes",
+   "go": "Changes",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "start"
+   ]
+  },
+  {
+   "name": "clear_watch",
+   "go": "ClearWatch",
+   "where": "method",
+   "sections": [
+    "calls",
+    "start"
+   ]
+  },
+  {
+   "name": "closed",
+   "go": "Closed",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "journal",
+    "metadata",
+    "mxl_runtime"
+   ]
+  },
+  {
+   "name": "code",
+   "go": "Code",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "procs",
+    "start"
+   ]
+  },
+  {
+   "name": "cond_dep",
+   "go": "CondDep",
+   "where": "init",
+   "sections": [
+    "flow",
+    "formcode",
+    "journal",
+    "statements"
+   ]
+  },
+  {
+   "name": "cond_fo",
+   "go": "CondFo",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "statements"
+   ]
+  },
+  {
+   "name": "consts",
+   "go": "Consts",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "journal"
+   ]
+  },
+  {
+   "name": "consts_raw",
+   "go": "ConstsRaw",
+   "where": "lazy",
+   "sections": [
+    "journal"
+   ]
+  },
+  {
+   "name": "cont",
+   "go": "Cont",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "procs",
+    "statements"
+   ]
+  },
+  {
+   "name": "cur_line",
+   "go": "CurLine",
+   "where": "init",
+   "sections": [
+    "calls",
+    "expressions",
+    "foreign",
+    "formcode",
+    "journal",
+    "mxl_runtime",
+    "posting",
+    "procs",
+    "statements",
+    "trace"
+   ]
+  },
+  {
+   "name": "cut",
+   "go": "Cut",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "journal",
+    "posting",
+    "procs",
+    "sample_base",
+    "statements"
+   ]
+  },
+  {
+   "name": "data",
+   "go": "Data",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "start"
+   ]
+  },
+  {
+   "name": "dc_calls",
+   "go": "DcCalls",
+   "where": "init",
+   "sections": [
+    "dcs_values",
+    "formcode",
+    "procs"
+   ]
+  },
+  {
+   "name": "dc_hints",
+   "go": "DcHints",
+   "where": "class",
+   "sections": [
+    "dcs_values",
+    "formcode"
+   ]
+  },
+  {
+   "name": "dc_rel",
+   "go": "DcRel",
+   "where": "class",
+   "sections": [
+    "dcs_values",
+    "formcode",
+    "queries"
+   ]
+  },
+  {
+   "name": "dc_schemas",
+   "go": "DcSchemas",
+   "where": "lazy",
+   "sections": [
+    "dcs_values"
+   ]
+  },
+  {
+   "name": "dc_unknown",
+   "go": "DcUnknown",
+   "where": "init",
+   "sections": [
+    "dcs_values",
+    "formcode",
+    "journal"
+   ]
+  },
+  {
+   "name": "demand",
+   "go": "Demand",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "queries"
+   ]
+  },
+  {
+   "name": "demand_new",
+   "go": "DemandNew",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "journal",
+    "queries"
+   ]
+  },
+  {
+   "name": "demand_stale",
+   "go": "DemandStale",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "journal",
+    "queries"
+   ]
+  },
+  {
+   "name": "dep_log",
+   "go": "DepLog",
+   "where": "init",
+   "sections": [
+    "appearance",
+    "expressions",
+    "flow",
+    "formcode",
+    "journal",
+    "procs",
+    "statements"
+   ]
+  },
+  {
+   "name": "depth",
+   "go": "Depth",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "procs",
+    "statements"
+   ]
+  },
+  {
+   "name": "der_reads",
+   "go": "DerReads",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "records",
+    "sample_sources"
+   ]
+  },
+  {
+   "name": "derived",
+   "go": "Derived",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "queries",
+    "records"
+   ]
+  },
+  {
+   "name": "editor_out",
+   "go": "EditorOut",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "journal",
+    "start"
+   ]
+  },
+  {
+   "name": "eff",
+   "go": "Eff",
+   "where": "init",
+   "sections": [
+    "calls",
+    "formcode",
+    "movements",
+    "procs",
+    "records",
+    "start",
+    "statements"
+   ]
+  },
+  {
+   "name": "entered",
+   "go": "Entered",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "journal",
+    "start"
+   ]
+  },
+  {
+   "name": "enum_values",
+   "go": "EnumValues",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "journal"
+   ]
+  },
+  {
+   "name": "ev_cache",
+   "go": "EvCache",
+   "where": "init",
+   "sections": [
+    "expressions",
+    "formcode",
+    "statements"
+   ]
+  },
+  {
+   "name": "exact",
+   "go": "Exact",
+   "where": "init",
+   "sections": [
+    "calls",
+    "expressions",
+    "formcode",
+    "journal",
+    "posting",
+    "procs",
+    "start",
+    "statements",
+    "trace"
+   ]
+  },
+  {
+   "name": "existing",
+   "go": "Existing",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "journal",
+    "start"
+   ]
+  },
+  {
+   "name": "exit_fo",
+   "go": "ExitFo",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "procs",
+    "start",
+    "statements"
+   ]
+  },
+  {
+   "name": "exits",
+   "go": "Exits",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "procs",
+    "start",
+    "statements"
+   ]
+  },
+  {
+   "name": "fact_recs",
+   "go": "FactRecs",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "queries"
+   ]
+  },
+  {
+   "name": "facts",
+   "go": "Facts",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "metadata",
+    "posting",
+    "start",
+    "statements"
+   ]
+  },
+  {
+   "name": "fo_log",
+   "go": "FoLog",
+   "where": "init",
+   "sections": [
+    "core/base.py",
+    "expressions",
+    "formcode",
+    "procs",
+    "statements"
+   ]
+  },
+  {
+   "name": "fo_on",
+   "go": "FoOn",
+   "where": "init",
+   "sections": [
+    "core/base.py",
+    "expressions",
+    "formcode",
+    "start"
+   ]
+  },
+  {
+   "name": "fo_sources",
+   "go": "FoSources",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "journal"
+   ]
+  },
+  {
+   "name": "form",
+   "go": "Form",
+   "where": "init",
+   "sections": [
+    "appearance",
+    "dcs_report",
+    "dcs_values",
+    "expressions",
+    "flow",
+    "formcode",
+    "items",
+    "journal",
+    "metadata",
+    "mxl_runtime",
+    "procs",
+    "sample_sources",
+    "start",
+    "statements"
+   ]
+  },
+  {
+   "name": "form_ctx",
+   "go": "FormCtx",
+   "where": "init",
+   "sections": [
+    "calls",
+    "dcs_report",
+    "dcs_values",
+    "formcode",
+    "procs",
+    "start",
+    "statements"
+   ]
+  },
+  {
+   "name": "form_names",
+   "go": "FormNames",
+   "where": "init",
+   "sections": [
+    "expressions",
+    "formcode",
+    "queries"
+   ]
+  },
+  {
+   "name": "gaps",
+   "go": "Gaps",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "start"
+   ]
+  },
+  {
+   "name": "given",
+   "go": "Given",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "journal",
+    "start"
+   ]
+  },
+  {
+   "name": "given_form",
+   "go": "GivenForm",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "journal"
+   ]
+  },
+  {
+   "name": "globals",
+   "go": "Globals",
+   "where": "init",
+   "sections": [
+    "expressions",
+    "formcode",
+    "procs",
+    "queries"
+   ]
+  },
+  {
+   "name": "handler_depth",
+   "go": "HandlerDepth",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "procs",
+    "start",
+    "statements"
+   ]
+  },
+  {
+   "name": "has_cancel",
+   "go": "HasCancel",
+   "where": "init",
+   "sections": [
+    "calls",
+    "dcs_report",
+    "dcs_values",
+    "formcode",
+    "procs",
+    "start"
+   ]
+  },
+  {
+   "name": "idle_procs",
+   "go": "IdleProcs",
+   "where": "lazy",
+   "sections": [
+    "calls",
+    "mxl_runtime",
+    "start"
+   ]
+  },
+  {
+   "name": "impure",
+   "go": "Impure",
+   "where": "init",
+   "sections": [
+    "expressions",
+    "formcode",
+    "movements",
+    "procs",
+    "queries",
+    "statements"
+   ]
+  },
+  {
+   "name": "in_ca",
+   "go": "InCa",
+   "where": "init",
+   "sections": [
+    "appearance",
+    "formcode",
+    "journal"
+   ]
+  },
+  {
+   "name": "item_got",
+   "go": "ItemGot",
+   "where": "method",
+   "sections": [
+    "start"
+   ]
+  },
+  {
+   "name": "item_out",
+   "go": "ItemOut",
+   "where": "method",
+   "sections": [
+    "start"
+   ]
+  },
+  {
+   "name": "journal",
+   "go": "Journal",
+   "where": "init",
+   "sections": [
+    "appearance",
+    "calls",
+    "core/base.py",
+    "expressions",
+    "formcode",
+    "journal",
+    "start",
+    "statements"
+   ]
+  },
+  {
+   "name": "jr",
+   "go": "Jr",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "journal",
+    "statements"
+   ]
+  },
+  {
+   "name": "loader",
+   "go": "Loader",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "posting",
+    "procs",
+    "sample_sources"
+   ]
+  },
+  {
+   "name": "messages",
+   "go": "Messages",
+   "where": "init",
+   "sections": [
+    "calls",
+    "core/base.py",
+    "formcode"
+   ]
+  },
+  {
+   "name": "meta",
+   "go": "Meta",
+   "where": "init",
+   "sections": [
+    "calls",
+    "dcs_values",
+    "expressions",
+    "formcode",
+    "journal",
+    "metadata",
+    "movements",
+    "posting",
+    "queries",
+    "records",
+    "sample_sources",
+    "start",
+    "statements"
+   ]
+  },
+  {
+   "name": "meta_of",
+   "go": "MetaOf",
+   "where": "init",
+   "sections": [
+    "dcs_values",
+    "formcode",
+    "metadata",
+    "movements",
+    "queries",
+    "records",
+    "sample",
+    "sample_base",
+    "sample_sources",
+    "start"
+   ]
+  },
+  {
+   "name": "mod_vars",
+   "go": "ModVars",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "journal"
+   ]
+  },
+  {
+   "name": "mods",
+   "go": "Mods",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "procs"
+   ]
+  },
+  {
+   "name": "mov_assumed",
+   "go": "MovAssumed",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "movements"
+   ]
+  },
+  {
+   "name": "mov_by",
+   "go": "MovBy",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "movements"
+   ]
+  },
+  {
+   "name": "mov_changing",
+   "go": "MovChanging",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "procs",
+    "start"
+   ]
+  },
+  {
+   "name": "mov_const_types",
+   "go": "MovConstTypes",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "journal"
+   ]
+  },
+  {
+   "name": "mov_derived",
+   "go": "MovDerived",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "movements"
+   ]
+  },
+  {
+   "name": "mov_dflt",
+   "go": "MovDflt",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "movements",
+    "procs"
+   ]
+  },
+  {
+   "name": "mov_input",
+   "go": "MovInput",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "journal",
+    "start"
+   ]
+  },
+  {
+   "name": "mov_join",
+   "go": "MovJoin",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "statements"
+   ]
+  },
+  {
+   "name": "mov_log",
+   "go": "MovLog",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "movements",
+    "statements"
+   ]
+  },
+  {
+   "name": "mov_meta_of",
+   "go": "MovMetaOf",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "movements",
+    "queries"
+   ]
+  },
+  {
+   "name": "mov_out",
+   "go": "MovOut",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "journal",
+    "movements"
+   ]
+  },
+  {
+   "name": "mov_posting",
+   "go": "MovPosting",
+   "where": "init",
+   "sections": [
+    "calls",
+    "formcode",
+    "movements",
+    "procs",
+    "queries",
+    "start",
+    "statements"
+   ]
+  },
+  {
+   "name": "mov_read_first",
+   "go": "MovReadFirst",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "movements"
+   ]
+  },
+  {
+   "name": "mov_rm_writes",
+   "go": "MovRmWrites",
+   "where": "init",
+   "sections": [
+    "calls",
+    "formcode",
+    "movements"
+   ]
+  },
+  {
+   "name": "mov_tried",
+   "go": "MovTried",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "movements"
+   ]
+  },
+  {
+   "name": "mov_when",
+   "go": "MovWhen",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "movements"
+   ]
+  },
+  {
+   "name": "movements",
+   "go": "Movements",
+   "where": "init",
+   "sections": [
+    "calls",
+    "expressions",
+    "formcode",
+    "journal",
+    "metadata",
+    "movements",
+    "procs",
+    "queries",
+    "records",
+    "start",
+    "statements"
+   ]
+  },
+  {
+   "name": "nested_fork",
+   "go": "NestedFork",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "procs"
+   ]
+  },
+  {
+   "name": "notes",
+   "go": "Notes",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "journal",
+    "start",
+    "statements"
+   ]
+  },
+  {
+   "name": "ops",
+   "go": "Ops",
+   "where": "init",
+   "sections": [
+    "expressions",
+    "formcode",
+    "journal",
+    "statements"
+   ]
+  },
+  {
+   "name": "over",
+   "go": "Over",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "journal",
+    "procs",
+    "start",
+    "statements"
+   ]
+  },
+  {
+   "name": "own_spent",
+   "go": "OwnSpent",
+   "where": "lazy",
+   "sections": [
+    "posting"
+   ]
+  },
+  {
+   "name": "panel",
+   "go": "Panel",
+   "where": "init",
+   "sections": [
+    "dcs_report",
+    "formcode",
+    "items",
+    "journal"
+   ]
+  },
+  {
+   "name": "params",
+   "go": "Params",
+   "where": "init",
+   "sections": [
+    "dcs_report",
+    "expressions",
+    "formcode",
+    "journal",
+    "queries",
+    "start",
+    "statements"
+   ]
+  },
+  {
+   "name": "pending_forms",
+   "go": "PendingForms",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "mxl_runtime",
+    "start"
+   ]
+  },
+  {
+   "name": "predef_fills",
+   "go": "PredefFills",
+   "where": "lazy",
+   "sections": [
+    "queries"
+   ]
+  },
+  {
+   "name": "predefined_fn",
+   "go": "PredefinedFn",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "queries"
+   ]
+  },
+  {
+   "name": "press_chain",
+   "go": "PressChain",
+   "where": "class",
+   "sections": [
+    "formcode",
+    "procs",
+    "sample_base"
+   ]
+  },
+  {
+   "name": "presses",
+   "go": "Presses",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "start"
+   ]
+  },
+  {
+   "name": "pressing",
+   "go": "Pressing",
+   "where": "class",
+   "sections": [
+    "dcs_values",
+    "formcode",
+    "procs",
+    "queries",
+    "sample_base",
+    "start"
+   ]
+  },
+  {
+   "name": "pretty",
+   "go": "Pretty",
+   "where": "init",
+   "sections": [
+    "appearance",
+    "expressions",
+    "formcode",
+    "journal",
+    "metadata",
+    "queries",
+    "records",
+    "sample",
+    "trace"
+   ]
+  },
+  {
+   "name": "procs",
+   "go": "Procs",
+   "where": "init",
+   "sections": [
+    "calls",
+    "dcs_report",
+    "dcs_values",
+    "formcode",
+    "start",
+    "trace"
+   ]
+  },
+  {
+   "name": "prop_via",
+   "go": "PropVia",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "statements"
+   ]
+  },
+  {
+   "name": "q_assumed_refs",
+   "go": "QAssumedRefs",
+   "where": "lazy",
+   "sections": [
+    "queries"
+   ]
+  },
+  {
+   "name": "q_counts",
+   "go": "QCounts",
+   "where": "lazy",
+   "sections": [
+    "queries",
+    "records"
+   ]
+  },
+  {
+   "name": "q_ext",
+   "go": "QExt",
+   "where": "init",
+   "sections": [
+    "dcs_values",
+    "formcode",
+    "queries"
+   ]
+  },
+  {
+   "name": "q_ext_all",
+   "go": "QExtAll",
+   "where": "init",
+   "sections": [
+    "dcs_values",
+    "formcode"
+   ]
+  },
+  {
+   "name": "q_ext_hint",
+   "go": "QExtHint",
+   "where": "class",
+   "sections": [
+    "dcs_values",
+    "formcode",
+    "queries"
+   ]
+  },
+  {
+   "name": "q_ext_tpl",
+   "go": "QExtTpl",
+   "where": "init",
+   "sections": [
+    "dcs_values",
+    "formcode",
+    "queries"
+   ]
+  },
+  {
+   "name": "q_ext_used",
+   "go": "QExtUsed",
+   "where": "init",
+   "sections": [
+    "dcs_values",
+    "formcode",
+    "queries"
+   ]
+  },
+  {
+   "name": "q_hints",
+   "go": "QHints",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "queries",
+    "sample"
+   ]
+  },
+  {
+   "name": "q_known_only",
+   "go": "QKnownOnly",
+   "where": "class",
+   "sections": [
+    "formcode",
+    "queries"
+   ]
+  },
+  {
+   "name": "q_last_exec_partial",
+   "go": "QLastExecPartial",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "queries"
+   ]
+  },
+  {
+   "name": "q_last_part_partial",
+   "go": "QLastPartPartial",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "queries"
+   ]
+  },
+  {
+   "name": "q_lost",
+   "go": "QLost",
+   "where": "lazy",
+   "sections": [
+    "queries"
+   ]
+  },
+  {
+   "name": "q_part_partial",
+   "go": "QPartPartial",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "queries"
+   ]
+  },
+  {
+   "name": "q_rel",
+   "go": "QRel",
+   "where": "class",
+   "sections": [
+    "formcode",
+    "queries",
+    "records"
+   ]
+  },
+  {
+   "name": "q_rows",
+   "go": "QRows",
+   "where": "method",
+   "sections": [
+    "queries",
+    "records"
+   ]
+  },
+  {
+   "name": "q_src_partial",
+   "go": "QSrcPartial",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "movements",
+    "queries"
+   ]
+  },
+  {
+   "name": "q_st",
+   "go": "QSt",
+   "where": "method",
+   "sections": [
+    "queries"
+   ]
+  },
+  {
+   "name": "q_temps",
+   "go": "QTemps",
+   "where": "lazy",
+   "sections": [
+    "queries"
+   ]
+  },
+  {
+   "name": "q_unknown",
+   "go": "QUnknown",
+   "where": "lazy",
+   "sections": [
+    "journal",
+    "queries"
+   ]
+  },
+  {
+   "name": "qs_reg",
+   "go": "QsReg",
+   "where": "lazy",
+   "sections": [
+    "dcs_values"
+   ]
+  },
+  {
+   "name": "react",
+   "go": "React",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "start"
+   ]
+  },
+  {
+   "name": "rec_data",
+   "go": "RecData",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "queries"
+   ]
+  },
+  {
+   "name": "rec_info",
+   "go": "RecInfo",
+   "where": "init",
+   "sections": [
+    "calls",
+    "dcs_values",
+    "formcode",
+    "forms/canvas.py",
+    "queries",
+    "records",
+    "sample",
+    "sample_sources",
+    "start"
+   ]
+  },
+  {
+   "name": "rec_pres",
+   "go": "RecPres",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "queries",
+    "records",
+    "sample",
+    "sample_sources"
+   ]
+  },
+  {
+   "name": "rec_sets",
+   "go": "RecSets",
+   "where": "init",
+   "sections": [
+    "dcs_values",
+    "formcode",
+    "queries",
+    "records",
+    "sample_sources",
+    "start"
+   ]
+  },
+  {
+   "name": "rec_vals",
+   "go": "RecVals",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "queries",
+    "sample_sources"
+   ]
+  },
+  {
+   "name": "refusals",
+   "go": "Refusals",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "procs",
+    "statements"
+   ]
+  },
+  {
+   "name": "reg_first",
+   "go": "RegFirst",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "journal",
+    "queries",
+    "records"
+   ]
+  },
+  {
+   "name": "reg_recs",
+   "go": "RegRecs",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "queries"
+   ]
+  },
+  {
+   "name": "reg_rows",
+   "go": "RegRows",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "journal",
+    "queries",
+    "records",
+    "sample_sources"
+   ]
+  },
+  {
+   "name": "reg_writes",
+   "go": "RegWrites",
+   "where": "init",
+   "sections": [
+    "calls",
+    "formcode",
+    "movements",
+    "queries",
+    "records",
+    "start",
+    "statements"
+   ]
+  },
+  {
+   "name": "repeat",
+   "go": "Repeat",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "procs",
+    "statements"
+   ]
+  },
+  {
+   "name": "ret_want",
+   "go": "RetWant",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "statements"
+   ]
+  },
+  {
+   "name": "reuse_cache",
+   "go": "ReuseCache",
+   "where": "method",
+   "sections": [
+    "procs",
+    "sample_sources",
+    "start",
+    "statements"
+   ]
+  },
+  {
+   "name": "reuse_fn",
+   "go": "ReuseFn",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "procs"
+   ]
+  },
+  {
+   "name": "reuse_logs",
+   "go": "ReuseLogs",
+   "where": "lazy",
+   "sections": [
+    "procs"
+   ]
+  },
+  {
+   "name": "rhs_dep",
+   "go": "RhsDep",
+   "where": "init",
+   "sections": [
+    "flow",
+    "formcode",
+    "journal",
+    "procs",
+    "statements"
+   ]
+  },
+  {
+   "name": "rhs_fo",
+   "go": "RhsFo",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "procs",
+    "statements"
+   ]
+  },
+  {
+   "name": "rights",
+   "go": "Rights",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "journal"
+   ]
+  },
+  {
+   "name": "row_set",
+   "go": "RowSet",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "start",
+    "statements"
+   ]
+  },
+  {
+   "name": "sample",
+   "go": "Sample",
+   "where": "init",
+   "sections": [
+    "calls",
+    "core/base.py",
+    "expressions",
+    "formcode",
+    "journal",
+    "metadata",
+    "mxl_runtime",
+    "posting",
+    "procs",
+    "queries",
+    "records",
+    "sample",
+    "sample_base",
+    "sample_sources",
+    "start",
+    "statements"
+   ]
+  },
+  {
+   "name": "sample_k",
+   "go": "SampleK",
+   "where": "init",
+   "sections": [
+    "formcode"
+   ]
+  },
+  {
+   "name": "sample_notes",
+   "go": "SampleNotes",
+   "where": "init",
+   "sections": [
+    "calls",
+    "dcs_values",
+    "formcode",
+    "journal",
+    "mxl_runtime"
+   ]
+  },
+  {
+   "name": "scen_label",
+   "go": "ScenLabel",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "queries",
+    "sample_sources"
+   ]
+  },
+  {
+   "name": "scen_n",
+   "go": "ScenN",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "sample_sources"
+   ]
+  },
+  {
+   "name": "scenario",
+   "go": "Scenario",
+   "where": "lazy",
+   "sections": [
+    "dcs_values",
+    "queries",
+    "records",
+    "sample",
+    "sample_sources",
+    "start"
+   ]
+  },
+  {
+   "name": "schema",
+   "go": "Schema",
+   "where": "init",
+   "sections": [
+    "calls",
+    "dcs_report",
+    "formcode",
+    "journal",
+    "start"
+   ]
+  },
+  {
+   "name": "sess_tried",
+   "go": "SessTried",
+   "where": "lazy",
+   "sections": [
+    "procs"
+   ]
+  },
+  {
+   "name": "sess_vals",
+   "go": "SessVals",
+   "where": "lazy",
+   "sections": [
+    "procs"
+   ]
+  },
+  {
+   "name": "session",
+   "go": "Session",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "procs"
+   ]
+  },
+  {
+   "name": "session_date",
+   "go": "SessionDate",
+   "where": "init",
+   "sections": [
+    "core/base.py",
+    "formcode",
+    "journal",
+    "queries",
+    "sample",
+    "start"
+   ]
+  },
+  {
+   "name": "set_busy",
+   "go": "SetBusy",
+   "where": "lazy",
+   "sections": [
+    "posting"
+   ]
+  },
+  {
+   "name": "set_reads",
+   "go": "SetReads",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "queries",
+    "records",
+    "sample_sources"
+   ]
+  },
+  {
+   "name": "set_spent",
+   "go": "SetSpent",
+   "where": "lazy",
+   "sections": [
+    "posting"
+   ]
+  },
+  {
+   "name": "setting_data",
+   "go": "SettingData",
+   "where": "init",
+   "sections": [
+    "dcs_report",
+    "formcode",
+    "journal"
+   ]
+  },
+  {
+   "name": "settings",
+   "go": "Settings",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "journal",
+    "sample_sources"
+   ]
+  },
+  {
+   "name": "shadow_cache",
+   "go": "ShadowCache",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "movements"
+   ]
+  },
+  {
+   "name": "shown",
+   "go": "Shown",
+   "where": "init",
+   "sections": [
+    "dcs_report",
+    "formcode",
+    "journal",
+    "start"
+   ]
+  },
+  {
+   "name": "skipped",
+   "go": "Skipped",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "journal",
+    "procs",
+    "sample_base"
+   ]
+  },
+  {
+   "name": "src",
+   "go": "Src",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "queries",
+    "sample_sources"
+   ]
+  },
+  {
+   "name": "src_answers",
+   "go": "SrcAnswers",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "journal",
+    "queries",
+    "records",
+    "sample",
+    "sample_sources"
+   ]
+  },
+  {
+   "name": "src_dec",
+   "go": "SrcDec",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "sample_sources",
+    "statements"
+   ]
+  },
+  {
+   "name": "src_log",
+   "go": "SrcLog",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "procs",
+    "queries",
+    "records",
+    "sample_sources",
+    "statements"
+   ]
+  },
+  {
+   "name": "src_pos",
+   "go": "SrcPos",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "procs",
+    "sample_sources"
+   ]
+  },
+  {
+   "name": "src_vals",
+   "go": "SrcVals",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "queries",
+    "records",
+    "sample_sources"
+   ]
+  },
+  {
+   "name": "stack",
+   "go": "Stack",
+   "where": "init",
+   "sections": [
+    "expressions",
+    "formcode",
+    "journal",
+    "movements",
+    "procs",
+    "queries",
+    "sample_sources",
+    "statements",
+    "trace"
+   ]
+  },
+  {
+   "name": "start",
+   "go": "Start",
+   "where": "method",
+   "sections": [
+    "start"
+   ]
+  },
+  {
+   "name": "steps",
+   "go": "Steps",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "posting",
+    "queries",
+    "records",
+    "sample",
+    "sample_base",
+    "sample_sources",
+    "start",
+    "statements",
+    "trace"
+   ]
+  },
+  {
+   "name": "stmt_callee",
+   "go": "StmtCallee",
+   "where": "class",
+   "sections": [
+    "calls",
+    "formcode",
+    "statements"
+   ]
+  },
+  {
+   "name": "tmp_put",
+   "go": "TmpPut",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "journal",
+    "mxl_runtime",
+    "start"
+   ]
+  },
+  {
+   "name": "trace",
+   "go": "Trace",
+   "where": "init",
+   "sections": [
+    "calls",
+    "expressions",
+    "foreign",
+    "formcode",
+    "items",
+    "journal",
+    "metadata",
+    "mxl_runtime",
+    "posting",
+    "procs",
+    "sample_base",
+    "sample_sources",
+    "start",
+    "statements",
+    "trace"
+   ]
+  },
+  {
+   "name": "track",
+   "go": "Track",
+   "where": "init",
+   "sections": [
+    "calls",
+    "core/base.py",
+    "dcs_report",
+    "dcs_values",
+    "expressions",
+    "flow",
+    "foreign",
+    "formcode",
+    "items",
+    "journal",
+    "metadata",
+    "mxl_runtime",
+    "procs",
+    "queries",
+    "records",
+    "sample",
+    "sample_base",
+    "sample_sources",
+    "start",
+    "statements"
+   ]
+  },
+  {
+   "name": "tries",
+   "go": "Tries",
+   "where": "init",
+   "sections": [
+    "expressions",
+    "formcode",
+    "statements"
+   ]
+  },
+  {
+   "name": "truncated",
+   "go": "Truncated",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "journal",
+    "procs",
+    "statements"
+   ]
+  },
+  {
+   "name": "ts_loops",
+   "go": "TsLoops",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "statements"
+   ]
+  },
+  {
+   "name": "uncertain",
+   "go": "Uncertain",
+   "where": "init",
+   "sections": [
+    "calls",
+    "expressions",
+    "formcode",
+    "movements",
+    "posting",
+    "records",
+    "start",
+    "statements",
+    "trace"
+   ]
+  },
+  {
+   "name": "unknown_rest",
+   "go": "UnknownRest",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "start"
+   ]
+  },
+  {
+   "name": "unnamed",
+   "go": "Unnamed",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "items"
+   ]
+  },
+  {
+   "name": "unnamed_in",
+   "go": "UnnamedIn",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "items"
+   ]
+  },
+  {
+   "name": "unsure_at",
+   "go": "UnsureAt",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "statements",
+    "trace"
+   ]
+  },
+  {
+   "name": "unused",
+   "go": "Unused",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "journal"
+   ]
+  },
+  {
+   "name": "user_computed",
+   "go": "UserComputed",
+   "where": "method",
+   "sections": [
+    "start"
+   ]
+  },
+  {
+   "name": "user_set",
+   "go": "UserSet",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "journal",
+    "start"
+   ]
+  },
+  {
+   "name": "variant",
+   "go": "Variant",
+   "where": "init",
+   "sections": [
+    "dcs_report",
+    "formcode",
+    "journal"
+   ]
+  },
+  {
+   "name": "vis_fo",
+   "go": "VisFo",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "journal",
+    "procs",
+    "start",
+    "statements"
+   ]
+  },
+  {
+   "name": "whole_known",
+   "go": "WholeKnown",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "queries"
+   ]
+  },
+  {
+   "name": "whole_reads",
+   "go": "WholeReads",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "queries"
+   ]
+  },
+  {
+   "name": "why",
+   "go": "Why",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "journal",
+    "procs",
+    "start",
+    "statements"
+   ]
+  },
+  {
+   "name": "work0",
+   "go": "Work0",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "statements"
+   ]
+  },
+  {
+   "name": "write_after",
+   "go": "WriteAfter",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "metadata",
+    "start"
+   ]
+  },
+  {
+   "name": "write_cut",
+   "go": "WriteCut",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "procs",
+    "start",
+    "statements"
+   ]
+  },
+  {
+   "name": "write_state",
+   "go": "WriteState",
+   "where": "method",
+   "sections": [
+    "metadata",
+    "records",
+    "start"
+   ]
+  },
+  {
+   "name": "writing",
+   "go": "Writing",
+   "where": "init",
+   "sections": [
+    "formcode",
+    "procs",
+    "start"
+   ]
+  },
+  {
+   "name": "written",
+   "go": "Written",
+   "where": "init",
+   "sections": [
+    "calls",
+    "core/base.py",
+    "expressions",
+    "formcode",
+    "queries",
+    "start",
+    "statements"
+   ]
+  }
+ ]
+}
