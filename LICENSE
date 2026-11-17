@@ -1,24 +1,10 @@
 Parameters
 
 Licensor:             ООО «Старшип.про» (Starship.pro LLC, 1Yes), OGRN 1251600000651
-Licensed Work:        1Yes 1C Engine (1yes/1c-engine) version 0.3.0.
+Licensed Work:        1Yes 1C Engine version 0.3.1.
                       The Licensed Work is (c) 2026 ООО «Старшип.про» (Starship.pro LLC, 1Yes), OGRN 1251600000651.
 Additional Use Grant: You may make production use of the Licensed Work, other
-                      than a Port, as follows:
-                      (1) Federation execution. The Licensor, and any cloud
-                      provider listed as an executor of this version in its
-                      card in the Open Avatar Federation registry
-                      (https://github.com/1yes-pro/federation), may run the
-                      Licensed Work to serve calls made through the gateway
-                      named in that card, on the terms and prices stated in
-                      that card.
-                      (2) Avatar execution. Where that card allows execution
-                      by an avatar, a human or in a closed contour, a person
-                      or organization, and avatars acting for them, may run
-                      the Licensed Work for their own needs once they have
-                      paid for it as stated in that card.
-                      (3) Internal use. You may make production use of the
-                      Licensed Work for the internal purposes of your
+                      than a Port, for the internal purposes of your
                       organization and its affiliates, provided you do not
                       make it, or a derivative work of it, available to third
                       parties as a hosted, managed or embedded service.
@@ -39,9 +25,6 @@ Notice
 The Business Source License (this document, or the "License") is not an Open
 Source license. However, the Licensed Work will eventually be made available
 under an Open Source License, as stated in this License.
-
-This License is accompanied by the OAF Anti-Circumvention Rider 1.0 (RIDER.md),
-which is not part of this License and does not modify it.
 
 -----------------------------------------------------------------------------
 

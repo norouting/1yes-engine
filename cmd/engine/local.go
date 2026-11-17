@@ -2,7 +2,6 @@
 // SPDX-FileCopyrightText: 2026 ООО «Старшип.про» (Starship.pro LLC, 1Yes), OGRN 1251600000651
 // Use of this file is governed by the Business Source License 1.1 in the LICENSE file.
 // Change Date: 2029-11-17. Change License: Apache-2.0.
-// OAF Anti-Circumvention Rider 1.0 (RIDER.md) applies; it is not part of the License.
 
 // Порт – нет (только Go): engine local – проверка ветки, сценарий объекта и отчёт об изменениях по git-репо выгрузки
 // конфигурации на своей машине, одним файлом, без сервисов 1Yes. Работает через те же ручки, что /cfg/* (check_cfg.go):

@@ -2,7 +2,6 @@
 // SPDX-FileCopyrightText: 2026 ООО «Старшип.про» (Starship.pro LLC, 1Yes), OGRN 1251600000651
 // Use of this file is governed by the Business Source License 1.1 in the LICENSE file.
 // Change Date: 2029-11-17. Change License: Apache-2.0.
-// OAF Anti-Circumvention Rider 1.0 (RIDER.md) applies; it is not part of the License.
 
 // Порт xml.etree.ElementPath Python: find, findall, findtext, iter – шаги «тег», «{uri}тег», «{*}тег», «{}тег»,
 // «{uri}*», «{}*», «{*}*», «*», «.», «..», «//»; путь на «/» – как «/*». Предикатов [...] нет (исполнитель их не

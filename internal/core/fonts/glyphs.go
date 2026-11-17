@@ -2,7 +2,6 @@
 // SPDX-FileCopyrightText: 2026 ООО «Старшип.про» (Starship.pro LLC, 1Yes), OGRN 1251600000651
 // Use of this file is governed by the Business Source License 1.1 in the LICENSE file.
 // Change Date: 2029-11-17. Change License: Apache-2.0.
-// OAF Anti-Circumvention Rider 1.0 (RIDER.md) applies; it is not part of the License.
 
 // Порт engine/core/fonts.py (раскладка и контуры глифов для рисунка текста engine/forms/render.py: FreeType 2.13.3
 // у Pillow 11.3 – text_layout_fallback и font_render _imagingft.c, sfobjs.c, ttobjs.c tt_size_reset, ttgload.c)

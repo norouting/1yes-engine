@@ -2,7 +2,6 @@
 // SPDX-FileCopyrightText: 2026 ООО «Старшип.про» (Starship.pro LLC, 1Yes), OGRN 1251600000651
 // Use of this file is governed by the Business Source License 1.1 in the LICENSE file.
 // Change Date: 2029-11-17. Change License: Apache-2.0.
-// OAF Anti-Circumvention Rider 1.0 (RIDER.md) applies; it is not part of the License.
 
 // Порт CPython 3.13 Lib/re/_parser.py (parse_template) и Modules/_sre/sre.c (_sre.template, expand_template): шаблон
 // замены sub/expand – литералы и ссылки на группы, с теми же ошибками.
