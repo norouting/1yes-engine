@@ -27,18 +27,19 @@
 
 Нужен только `git` в `PATH`.
 
-macOS и Linux:
+macOS (Linux – то же с `engine-linux`):
 
 ```
-mv ~/Downloads/engine-macos /usr/local/bin/engine && chmod +x /usr/local/bin/engine
+sudo mkdir -p /usr/local/bin && sudo install -m 755 ~/Downloads/engine-macos /usr/local/bin/engine
 engine version
 ```
 
 Windows: положить `engine-windows.exe` в каталог из `PATH` под именем `engine.exe`, например
 `%LOCALAPPDATA%\Microsoft\WindowsApps`. Файл без подписи: если SmartScreen остановит запуск – «Подробнее →
-Выполнить в любом случае». Вывод – UTF-8: в старой консоли `chcp 65001`.
+Выполнить в любом случае». Вывод в файл или конвейер – в UTF-8.
 
-Сверка файла – `SHA256SUMS` релиза (`shasum -a 256 -c SHA256SUMS --ignore-missing`). `engine version` – версия
+Сверка файла – по `SHA256SUMS` релиза: `shasum -a 256 -c SHA256SUMS --ignore-missing` (macOS, Linux),
+`certutil -hashfile engine-windows.exe SHA256` (Windows). `engine version` – версия
 и коммит исходника, `engine license` – текст лицензии.
 
 ## Подготовка: git-репо выгрузки
@@ -70,7 +71,7 @@ engine local scenario РЕПО ОБЪЕКТ [--args JSON]
 | `existing` | `true` – записанный объект, по умолчанию – новый |
 | `data` | реквизиты до открытия: `{"Склад": "...", "Дата": "10.12.2026"}` |
 | `change` | изменения полей в форме по порядку, с их обработчиками: `[["Партнер", "..."], ["Количество", 5]]` |
-| `press` | команды формы по порядку: `["ЗаполнитьПоОснованию"]` |
+| `press` | команды формы по порядку, по имени команды: `["ИмяКоманды"]` |
 | `write`, `post` | записать, провести |
 | `session_date` | дата сеанса `ДД.ММ.ГГГГ` |
 | `fo` | значения функциональных опций: `{"ИспользоватьУчетНДС": false}`; не заданная опция – включена |
