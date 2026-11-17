@@ -84,6 +84,12 @@ func TestLocalCheck(t *testing.T) {
 			t.Errorf("%+v: %v", o, err)
 		}
 	}
+	// свежий клон: основная ветка – только origin/main
+	clone := filepath.Join(t.TempDir(), "clone")
+	cfgGit(t, filepath.Dir(clone), "clone", "-q", work, clone)
+	if _, errs, err := localRun(state, localOpts{cmd: "check", repo: clone}); err != nil || errs != 1 {
+		t.Fatalf("клон: %d %v", errs, err)
+	}
 }
 
 // Сценарий – на main, отчёт – по ветке; аргументы сценария – JSON.

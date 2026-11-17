@@ -43,8 +43,8 @@ func main() {
 		os.Exit(repostMain(os.Args[2:]))
 	}
 	if len(os.Args) < 3 || os.Args[1] != "dump" {
-		fmt.Fprintln(os.Stderr, "engine dump <слой> --root КАТАЛОГ --items ФАЙЛ\n"+flowsUsage+"\n"+chatUsage+"\n"+vizUsage+
-			"\n"+formsUsage+"\n"+checkUsage+"\n"+localUsage+"\n"+repostUsage)
+		fmt.Fprintln(os.Stderr, localUsage+"\n\nengine version | engine license\n\nКоманды сервиса исполнителя "+
+			"(нужны сервисы исходников конфигурации, см. README.md):\n"+flowsUsage+"\n"+chatUsage+"\n"+vizUsage+"\n"+formsUsage+"\n"+checkUsage+"\n"+repostUsage)
 		os.Exit(2)
 	}
 	os.Exit(dumpMain(os.Args[2], os.Args[3:]))

@@ -39,7 +39,7 @@ engine local report   РЕПО ОБЪЕКТ [--branch ВЕТКА] [--main main] 
   РЕПО – git-репо выгрузки конфигурации в файлы (конфигуратор: «Выгрузить конфигурацию в файлы»): src/cf и
     src/cfe/<расширение>, или Configuration.xml в корне, или в каталоге --src
   --branch – по умолчанию текущая ветка; проверяются её коммиты от main, незакоммиченное – нет
-  --main – основная ветка (конфигурация как есть), по умолчанию main или master
+  --main – основная ветка (конфигурация как есть), по умолчанию main, master, origin/main или origin/master
   --args – сценарий JSON: {"form", "existing", "write", "post", "data", "change", "press", "session_date", "fo", "assume"}`
 
 // localToken – токен ручек /cfg внутри процесса: наружу ничего не слушается.
@@ -226,9 +226,13 @@ func localOpen(state string, o localOpts) (*localRepo, error) {
 	}
 	mainName := o.main
 	if mainName == "" {
+		// свежий клон держит основную ветку только как origin/main: своей main в нём нет, пока её не выгрузили
 		mainName = "main"
-		if rev("refs/heads/main") == "" && rev("refs/heads/master") != "" {
-			mainName = "master"
+		for _, name := range []string{"main", "master", "origin/main", "origin/master"} {
+			if rev("refs/heads/"+name) != "" || strings.HasPrefix(name, "origin/") && rev("refs/remotes/"+name) != "" {
+				mainName = name
+				break
+			}
 		}
 	}
 	mainRev := rev(mainName)
