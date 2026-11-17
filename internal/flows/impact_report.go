@@ -1,4 +1,8 @@
-// SPDX-License-Identifier: LicenseRef-OAF-Proprietary-1.0
+// SPDX-License-Identifier: BUSL-1.1
+// SPDX-FileCopyrightText: 2026 ООО «Старшип.про» (Starship.pro LLC, 1Yes), OGRN 1251600000651
+// Use of this file is governed by the Business Source License 1.1 in the LICENSE file.
+// Change Date: 2029-11-17. Change License: Apache-2.0.
+// OAF Anti-Circumvention Rider 1.0 (RIDER.md) applies; it is not part of the License.
 
 // Порт engine/flows/impact.py (строки отчёта по данным impact: _short, _cut, _changed, _site_key, _how, _ways,
 // _way_text, _by_site, _unchanged, _more, place, unchecked, _reader, role_counts, witness_lines, inputs и их

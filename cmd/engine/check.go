@@ -1,4 +1,8 @@
-// SPDX-License-Identifier: LicenseRef-OAF-Proprietary-1.0
+// SPDX-License-Identifier: BUSL-1.1
+// SPDX-FileCopyrightText: 2026 ООО «Старшип.про» (Starship.pro LLC, 1Yes), OGRN 1251600000651
+// Use of this file is governed by the Business Source License 1.1 in the LICENSE file.
+// Change Date: 2029-11-17. Change License: Apache-2.0.
+// OAF Anti-Circumvention Rider 1.0 (RIDER.md) applies; it is not part of the License.
 
 // engine check – проверка правки на исполнителе для режима разработки sdd-агента (только Go).
 //
@@ -51,7 +55,7 @@ import (
 )
 
 const (
-	checkUsage    = "engine check serve [--addr 127.0.0.1:8793]\nengine check code <конфигурация> <файл кода 1С> [--client]"
+	checkUsage    = "engine check serve [--addr 127.0.0.1:8793]\nengine check code <конфигурация> <файл кода 1С> [--client]\nengine check steps <конфигурация> <файл.feature>"
 	checkMaxBody  = 16 << 20 // байт запроса: модули целиком
 	checkMaxFiles = 200
 	checkWait     = 5 * time.Minute
@@ -170,6 +174,8 @@ func checkMain(argv []string) int {
 		addr = argv[2]
 	case argv[0] == "code" && (len(argv) == 3 || len(argv) == 4 && argv[3] == "--client"): // код вне модулей (автотест) против метаданных – check_code.go
 		return checkCodeCLI(argv[1], argv[2], len(argv) == 4)
+	case argv[0] == "steps" && len(argv) == 3: // шаги автотеста против форм – check_steps.go
+		return checkStepsCLI(argv[1], argv[2])
 	default:
 		return flowsFail(2, checkUsage)
 	}
@@ -214,6 +220,7 @@ func (s *checkServer) handler() http.Handler {
 	mux.HandleFunc("GET /health", func(w http.ResponseWriter, _ *http.Request) { _, _ = w.Write([]byte("ok")) })
 	mux.HandleFunc("POST /check", s.check)
 	mux.HandleFunc("POST /code", s.code)
+	mux.HandleFunc("POST /steps", s.steps)
 	if s.mcp != nil {
 		mux.HandleFunc("POST /mcp", s.mcpHTTP)
 		if s.mcp.admin != "" {

@@ -60,8 +60,10 @@ go test ./...
 | `internal/service`, `cmd/engine-service` | исполнитель как HTTP-сервис |
 | `cmd/engine` | командная строка: `local`, `check`, `flows`, `forms`, `viz`, `chat`, `sls`, `repost` |
 
-Сборка из репо разработки 1Yes, коммит `4d7b3d573296`.
+Сборка из репо разработки 1Yes, коммит `cbb7c675a500`.
 
 ## Лицензия
 
-Закрытая лицензия Открытой федерации аватаров – `LICENSE`, метка – `AGENTS.md`.
+Business Source License 1.1 (`LICENSE`) с дополнением федерации об обходе (`RIDER.md`), метка – `AGENTS.md`: код
+можно читать и дорабатывать, рабочее использование – по Additional Use Grant в `LICENSE`, через три года версия
+переходит под Apache-2.0. Правки – по `CONTRIBUTING.md`.

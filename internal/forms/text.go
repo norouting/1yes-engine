@@ -1,4 +1,8 @@
-// SPDX-License-Identifier: LicenseRef-OAF-Proprietary-1.0
+// SPDX-License-Identifier: BUSL-1.1
+// SPDX-FileCopyrightText: 2026 ООО «Старшип.про» (Starship.pro LLC, 1Yes), OGRN 1251600000651
+// Use of this file is governed by the Business Source License 1.1 in the LICENSE file.
+// Change Date: 2029-11-17. Change License: Apache-2.0.
+// OAF Anti-Circumvention Rider 1.0 (RIDER.md) applies; it is not part of the License.
 
 // Порт Pillow 11.3 (PIL/ImageDraw.py text и textlength; _imagingft.c font_render и bounding_box_and_anchors:
 // размещение глифов строки и сложение их масок; Paste.c fill_mask_L: смешение маски с цветом) – надписи
