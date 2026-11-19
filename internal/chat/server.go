@@ -37,7 +37,7 @@ type Server struct {
 	// ClientMCP – адрес MCP исполнителя для конфигурации клиента, его называет отказ /mcp токену без всех графов
 	// (ENGINE_CHAT_CLIENT_MCP_URL); "" – отказ без адреса
 	ClientMCP string
-	Code     string        // инструменты кода общего чата (Env.Code): grep – grep, glob, read templatize; чату страницы – с Page
+	Code      string // инструменты кода общего чата (Env.Code): grep – grep, glob, read templatize; чату страницы – с Page
 	// General – агент общего чата (вопрос без объекта страницы, продуктовый чат): глубокий режим, своё рассуждение и
 	// своя очередь GeneralParallel – долгие вопросы не держат слоты чата страницы; nil – Agent и Parallel
 	General         *Agent
