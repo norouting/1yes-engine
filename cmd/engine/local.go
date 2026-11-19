@@ -10,6 +10,7 @@ package main
 
 import (
 	"crypto/sha1"
+	"encoding/base64"
 	"encoding/hex"
 	"encoding/json"
 	"errors"
@@ -35,18 +36,27 @@ engine local scenario РЕПО ОБЪЕКТ [--main main] [--src КАТАЛОГ]
     сценарий объекта («Документ.Имя») на main: ход, решения, что код ставит в объект, движения
 engine local report   РЕПО ОБЪЕКТ [--branch ВЕТКА] [--main main] [--src КАТАЛОГ] [--args JSON]
     что правка ветки меняет в сценарии объекта
+engine local form     РЕПО ОБЪЕКТ[.Форма] [--branch ВЕТКА] [--args JSON] [--out КАТАЛОГ]
+    форма, как её увидит пользователь: дерево, скрытое и почему; картинка PNG и холст редактора «Формы» 1Yes – в
+    --out (по умолчанию ~/.cache/engine/local/forms); с --branch – на правке ветки, что она поменяла, подсвечено
+engine local explain  РЕПО ОБЪЕКТ[.Форма] --field ПОЛЕ[,ПОЛЕ] [--branch ВЕТКА] [--args JSON]
+    откуда значение поля формы: шаги кода, реквизиты, константы, опции и регистры, от которых оно зависит
   РЕПО – git-репо выгрузки конфигурации в файлы (конфигуратор: «Выгрузить конфигурацию в файлы»): src/cf и
     src/cfe/<расширение>, или Configuration.xml в корне, или в каталоге --src
   --branch – по умолчанию текущая ветка; проверяются её коммиты от main, незакоммиченное – нет
   --main – основная ветка (конфигурация как есть), по умолчанию main, master, origin/main или origin/master
-  --args – сценарий JSON: {"form", "existing", "write", "post", "data", "change", "press", "session_date", "fo", "assume"}`
+  --args – сценарий JSON: {"form", "existing", "write", "post", "data", "change", "press", "session_date", "fo", "assume"};
+    у form – {"form", "existing", "data", "fo"}, у explain – и {"write", "post"}
+  --profile ФАЙЛ – профиль базы (scenario, report, form, explain): JSON {"fo": {опция: bool}, "const": {имя: значение},
+    "session": {имя: значение}, "at", "infobase"}, как его читает обработка «Подключение 1Yes»; значения базы, которых
+    прогону не хватило, – в конце вывода`
 
 // localToken – токен ручек /cfg внутри процесса: наружу ничего не слушается.
 const localToken = "local"
 
 // localOpts – разобранная командная строка.
 type localOpts struct {
-	cmd, repo, object, branch, main, src, args string
+	cmd, repo, object, branch, main, src, args, profile, out, field string
 }
 
 // localRepo – вид репо пользователя для ручек /cfg: id, адрес «GitLab» и ветка; fix – подмена коммитов вида на
@@ -82,7 +92,7 @@ func localParse(argv []string) (localOpts, string) {
 	rest := argv[2:]
 	switch o.cmd {
 	case "check":
-	case "scenario", "report":
+	case "scenario", "report", "form", "explain":
 		if len(rest) == 0 || strings.HasPrefix(rest[0], "-") {
 			return o, localUsage
 		}
@@ -95,9 +105,13 @@ func localParse(argv []string) (localOpts, string) {
 	fs.StringVar(&o.main, "main", "", "")
 	fs.StringVar(&o.src, "src", "", "")
 	fs.StringVar(&o.args, "args", "", "")
+	fs.StringVar(&o.profile, "profile", "", "")
+	fs.StringVar(&o.out, "out", "", "")
+	fs.StringVar(&o.field, "field", "", "")
 	fs.Usage = func() {}
-	if err := fs.Parse(rest); err != nil || fs.NArg() > 0 || o.cmd == "check" && o.args != "" ||
-		o.cmd == "scenario" && o.branch != "" {
+	if err := fs.Parse(rest); err != nil || fs.NArg() > 0 || o.cmd == "check" && (o.args != "" || o.profile != "") ||
+		o.cmd == "scenario" && o.branch != "" || o.out != "" && o.cmd != "form" ||
+		(o.field != "") != (o.cmd == "explain") {
 		return o, localUsage
 	}
 	return o, ""
@@ -111,6 +125,22 @@ func localRun(state string, o localOpts) (string, int, error) {
 			return "", 0, fmt.Errorf("--args – объект JSON: %v", err)
 		}
 	}
+	if o.profile != "" {
+		p, err := localProfile(o.profile)
+		if err != nil {
+			return "", 0, err
+		}
+		body["profile"] = p
+	}
+	if o.field != "" {
+		var fields []string
+		for _, f := range strings.Split(o.field, ",") {
+			if f = strings.TrimSpace(f); f != "" {
+				fields = append(fields, f)
+			}
+		}
+		body["field"] = fields
+	}
 	l, err := localOpen(state, o)
 	if err != nil {
 		return "", 0, err
@@ -120,7 +150,7 @@ func localRun(state string, o localOpts) (string, int, error) {
 		return "", 0, err
 	}
 	body["repository_id"], body["git_url"], body["token"] = l.id, l.url, localToken
-	if o.cmd != "scenario" {
+	if l.branch != "" {
 		body["branch"] = l.branch
 	}
 	if o.object != "" {
@@ -134,8 +164,11 @@ func localRun(state string, o localOpts) (string, int, error) {
 	case "check":
 		n, _ := out["errors"].(float64)
 		return l.fix.Replace(out["text"].(string)), int(n), nil
-	case "scenario":
+	case "scenario", "explain":
 		return l.fix.Replace(out["text"].(string)), 0, nil
+	case "form":
+		text, err := localFormFiles(o, state, out)
+		return l.fix.Replace(text), 0, err
 	}
 	id, _ := out["id"].(string)
 	for {
@@ -242,7 +275,7 @@ func localOpen(state string, o localOpts) (*localRepo, error) {
 	l := &localRepo{id: "l-" + hex.EncodeToString(h[:])[:10]}
 	l.url = "file://" + state + "/" + l.id + ".git"
 	var branchRev string
-	if o.cmd != "scenario" {
+	if o.cmd == "check" || o.cmd == "report" || o.branch != "" { // форма и объяснение – на main, если ветку не назвали
 		l.branch = o.branch
 		if l.branch == "" {
 			l.branch, _ = localGit(repo, "", nil, "symbolic-ref", "--short", "-q", "HEAD")
@@ -353,4 +386,57 @@ func localOpen(state string, o localOpts) (*localRepo, error) {
 func localHas(repo, commit, path string) bool {
 	_, err := localGit(repo, "", nil, "cat-file", "-e", commit+":"+path)
 	return err == nil
+}
+
+// localProfile – профиль базы из файла: JSON {"fo", "const", "session", "at", "infobase"}; лишнее поле – отказ (опечатка
+// в имени иначе молча оставила бы прогон без значений базы).
+func localProfile(path string) (*checkProfile, error) {
+	b, err := os.ReadFile(path)
+	if err != nil {
+		return nil, fmt.Errorf("--profile: %v", err)
+	}
+	p := &checkProfile{}
+	d := json.NewDecoder(strings.NewReader(string(b)))
+	d.DisallowUnknownFields()
+	if err := d.Decode(p); err != nil {
+		return nil, fmt.Errorf("--profile %s – JSON {\"fo\", \"const\", \"session\", \"at\", \"infobase\"}: %v", path, err)
+	}
+	if len(p.FO) == 0 || string(p.FO) == "null" {
+		p.FO = json.RawMessage("{}")
+	}
+	if msg := p.parse(); msg != "" {
+		return nil, fmt.Errorf("--profile %s: %s", path, msg)
+	}
+	return p, nil
+}
+
+// localFormFiles – картинка и холст формы в каталог --out (по умолчанию state/forms); текст – с путями к ним.
+func localFormFiles(o localOpts, state string, out map[string]any) (string, error) {
+	dir := o.out
+	if dir == "" {
+		dir = filepath.Join(state, "forms")
+	}
+	if err := os.MkdirAll(dir, 0o750); err != nil {
+		return "", err
+	}
+	name := strings.NewReplacer("/", "_", "\\", "_", ":", "_").Replace(o.object)
+	if o.branch != "" {
+		name += "@" + strings.NewReplacer("/", "_", "\\", "_").Replace(o.branch)
+	}
+	png, err := base64.StdEncoding.DecodeString(fmt.Sprint(out["png"]))
+	if err != nil {
+		return "", err
+	}
+	canvas, err := json.Marshal(out["canvas"])
+	if err != nil {
+		return "", err
+	}
+	pngPath, canvasPath := filepath.Join(dir, name+".png"), filepath.Join(dir, name+".json")
+	if err := os.WriteFile(pngPath, png, 0o640); err != nil {
+		return "", err
+	}
+	if err := os.WriteFile(canvasPath, canvas, 0o640); err != nil {
+		return "", err
+	}
+	return fmt.Sprint(out["text"]) + "\n\nКартинка: " + pngPath + "\nХолст редактора «Формы» 1Yes: " + canvasPath, nil
 }

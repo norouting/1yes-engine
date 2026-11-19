@@ -11,6 +11,7 @@ package main
 
 import (
 	"slices"
+	"strconv"
 	"strings"
 	"sync"
 
@@ -127,4 +128,32 @@ func (b *baseInputs) reply() canon.Obj {
 		return out
 	}
 	return canon.O("const", names(b.consts), "session", names(b.sess))
+}
+
+// withBaseInputs – (ручки /cfg/*, engine local) раздел в конце текста: константы и параметры сеанса, которые прогоны
+// прочитали, а профиль базы их не дал, – их дочитывают в профиль; b == nil (профиля нет) или спрашивать нечего – как есть.
+func withBaseInputs(text string, b *baseInputs) string {
+	if b == nil {
+		return text
+	}
+	r := b.reply()
+	if r == nil {
+		return text
+	}
+	var parts []string
+	for _, x := range []struct{ key, what string }{{"const", "константы"}, {"session", "параметры сеанса"}} {
+		v, _ := r.Get(x.key)
+		names, _ := v.([]any)
+		if len(names) == 0 {
+			continue
+		}
+		s := make([]string, len(names))
+		for i, n := range names {
+			s[i], _ = n.(string)
+		}
+		parts = append(parts, x.what+" ("+strconv.Itoa(len(s))+"): "+strings.Join(s, ", "))
+	}
+	return strings.TrimRight(text, "\n") + "\n\n## Значения базы, которых не хватило\n" +
+		"Прогоны их прочитали, а профиль базы их не дал – исполнитель шёл по обеим ветвям. Дочитайте их в профиль " +
+		"(обработка «Подключение 1Yes»), и следующий прогон пойдёт на значениях базы.\n- " + strings.Join(parts, "\n- ") + "\n"
 }

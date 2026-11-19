@@ -122,6 +122,32 @@ type checkProfile struct {
 	fo, consts, session canon.Obj       // разобранные (checkSpec)
 }
 
+// parse – опции, константы и параметры сеанса профиля в разобранные поля; "" – разобрано, иначе отказ.
+func (p *checkProfile) parse() string {
+	v, err := canon.Parse(p.FO)
+	o, ok := v.(canon.Obj)
+	if err != nil || !ok {
+		return "profile.fo: ожидается объект JSON {опция: значение}"
+	}
+	p.fo = o
+	for _, x := range []struct {
+		raw  json.RawMessage
+		to   *canon.Obj
+		name string
+	}{{p.Const, &p.consts, "profile.const"}, {p.Session, &p.session, "profile.session"}} {
+		if len(x.raw) == 0 || string(x.raw) == "null" {
+			continue
+		}
+		v, err := canon.Parse(x.raw)
+		o, ok := v.(canon.Obj)
+		if err != nil || !ok {
+			return x.name + ": ожидается объект JSON {имя: значение}"
+		}
+		*x.to = o
+	}
+	return ""
+}
+
 // checkHeavy – отчёт тяжелее порога запроса (checkRequest.Heavy): контекстов и секунд от начала отчёта до их подсчёта.
 type checkHeavy struct {
 	contexts int
@@ -232,6 +258,8 @@ func (s *checkServer) handler() http.Handler {
 		mux.HandleFunc("POST /cfg/check", s.cfgCheck)
 		mux.HandleFunc("POST /cfg/scenario", s.cfgScenario)
 		mux.HandleFunc("POST /cfg/report", s.cfgReport)
+		mux.HandleFunc("POST /cfg/form", s.cfgForm)
+		mux.HandleFunc("POST /cfg/explain", s.cfgExplain)
 		mux.HandleFunc("GET /cfg/report", s.cfgReportGet)
 		mux.HandleFunc("POST /cfg/warm", s.cfgWarm)
 		mux.HandleFunc("DELETE /cfg/repo", s.cfgForget)
@@ -460,27 +488,8 @@ func checkSpec(q *checkRequest) (flows.Spec, string) {
 		}
 	}
 	if q.Profile != nil {
-		v, err := canon.Parse(q.Profile.FO)
-		o, ok := v.(canon.Obj)
-		if err != nil || !ok {
-			return nil, "profile.fo: ожидается объект JSON {опция: значение}"
-		}
-		q.Profile.fo = o
-		for _, x := range []struct {
-			raw  json.RawMessage
-			to   *canon.Obj
-			name string
-		}{{q.Profile.Const, &q.Profile.consts, "profile.const"},
-			{q.Profile.Session, &q.Profile.session, "profile.session"}} {
-			if len(x.raw) == 0 || string(x.raw) == "null" {
-				continue
-			}
-			v, err := canon.Parse(x.raw)
-			o, ok := v.(canon.Obj)
-			if err != nil || !ok {
-				return nil, x.name + ": ожидается объект JSON {имя: значение}"
-			}
-			*x.to = o
+		if msg := q.Profile.parse(); msg != "" {
+			return nil, msg
 		}
 	}
 	change := []any{}

@@ -125,9 +125,93 @@ func TestLocalParse(t *testing.T) {
 		"check":               false,
 		"x r":                 false,
 		"check r лишнее":      false,
+		"check r --profile p": false,
+		"form r Справочник.Т --out o --branch b": true,
+		"scenario r Справочник.Т --out o":        false,
+		"explain r Справочник.Т --field Вид":     true,
+		"explain r Справочник.Т":                 false,
+		"report r Справочник.Т --field Вид":      false,
+		"scenario r Справочник.Т --profile p":    true,
 	} {
 		if _, msg := localParse(strings.Fields(argv)); (msg == "") != ok {
 			t.Errorf("%q: %q", argv, msg)
 		}
+	}
+}
+
+// localFormFixture – справочник Т с формой Ф: поле «Вид» ставит модуль формы при создании; ветка deco – надпись на форме.
+func localFormFixture(t *testing.T) (string, string) {
+	t.Helper()
+	work, state := localFixture(t)
+	const form = `<Form xmlns="http://v8.1c.ru/8.3/xcf/logform"><ChildItems>` +
+		`<InputField name="Вид" id="1"><DataPath>Объект.Вид</DataPath></InputField>%s</ChildItems>` +
+		`<Attributes><Attribute name="Объект" id="2"><Type><v8:Type xmlns:v8="http://v8.1c.ru/8.1/data/core">` +
+		`cfg:CatalogObject.Т</v8:Type></Type><MainAttribute>true</MainAttribute></Attribute></Attributes></Form>`
+	cfgGit(t, work, "switch", "-q", "main")
+	cfgWrite(t, work, map[string]string{
+		"Catalogs/Т/Forms/Ф.xml": `<?xml version="1.0" encoding="UTF-8"?><MetaDataObject ` +
+			`xmlns="http://v8.1c.ru/8.3/MDClasses"><Form uuid="00000000-0000-0000-0000-000000000002"><Properties>` +
+			`<Name>Ф</Name><FormType>Managed</FormType></Properties></Form></MetaDataObject>`,
+		"Catalogs/Т/Forms/Ф/Ext/Form.xml": strings.Replace(form, "%s", "", 1),
+		"Catalogs/Т/Forms/Ф/Ext/Form/Module.bsl": "&НаСервере\nПроцедура ПриСозданииНаСервере(Отказ, СтандартнаяОбработка)\n" +
+			"\tОбъект.Вид = \"из формы\";\nКонецПроцедуры\n",
+	})
+	cfgGit(t, work, "add", "-A")
+	cfgGit(t, work, "commit", "-q", "-m", "форма")
+	cfgGit(t, work, "switch", "-q", "-c", "deco")
+	cfgWrite(t, work, map[string]string{"Catalogs/Т/Forms/Ф/Ext/Form.xml": strings.Replace(form, "%s",
+		`<LabelDecoration name="Надпись" id="3"><Title><v8:item xmlns:v8="http://v8.1c.ru/8.1/data/core">`+
+			`<v8:lang>ru</v8:lang><v8:content>Подсказка</v8:content></v8:item></Title></LabelDecoration>`, 1)})
+	cfgGit(t, work, "commit", "-q", "-am", "надпись")
+	return work, state
+}
+
+// Форма на main и на ветке: картинка и холст – в --out, правка ветки – в тексте; объяснение поля – из кода формы.
+func TestLocalForm(t *testing.T) {
+	work, state := localFormFixture(t)
+	out := t.TempDir()
+	text, _, err := localRun(state, localOpts{cmd: "form", repo: work, object: "Справочник.Т.Ф", out: out})
+	if err != nil || !strings.Contains(text, "# Форма Справочник.Т.Ф") || !strings.Contains(text, "Вид") ||
+		strings.Contains(text, "## Правка") {
+		t.Fatalf("main: %v\n%s", err, text)
+	}
+	for _, f := range []string{"Справочник.Т.Ф.png", "Справочник.Т.Ф.json"} {
+		if st, err := os.Stat(filepath.Join(out, f)); err != nil || st.Size() == 0 {
+			t.Errorf("%s: %v", f, err)
+		}
+	}
+	text, _, err = localRun(state, localOpts{cmd: "form", repo: work, object: "Справочник.Т.Ф", branch: "deco", out: out})
+	if err != nil || !strings.Contains(text, "## Правка deco на форме") || !strings.Contains(text, "добавлено (1): Надпись") {
+		t.Fatalf("ветка: %v\n%s", err, text)
+	}
+	if canvas, _ := os.ReadFile(filepath.Join(out, "Справочник.Т.Ф@deco.json")); !strings.Contains(string(canvas), "Подсказка") {
+		t.Errorf("холст ветки без надписи: %.300s", canvas)
+	}
+	text, _, err = localRun(state, localOpts{cmd: "explain", repo: work, object: "Справочник.Т.Ф", field: "Вид",
+		args: `{"write": true}`})
+	if err != nil || !strings.Contains(text, "# Откуда значения: Справочник.Т.Ф") || !strings.Contains(text, "из кода") {
+		t.Fatalf("объяснение: %v\n%s", err, text)
+	}
+}
+
+// Профиль базы из файла: опечатка в поле – отказ, константы и опции – в прогон.
+func TestLocalProfile(t *testing.T) {
+	work, state := localFixture(t)
+	dir := t.TempDir()
+	bad, good := filepath.Join(dir, "bad.json"), filepath.Join(dir, "good.json")
+	if err := os.WriteFile(bad, []byte(`{"fo": {}, "consts": {}}`), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(good, []byte(`{"fo": {"Опция": true}, "const": {"Конст": 1}, "infobase": "проба"}`), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if _, _, err := localRun(state, localOpts{cmd: "scenario", repo: work, object: "Справочник.Т", profile: bad}); err == nil ||
+		!strings.Contains(err.Error(), "consts") {
+		t.Errorf("опечатка: %v", err)
+	}
+	text, _, err := localRun(state, localOpts{cmd: "scenario", repo: work, object: "Справочник.Т", profile: good,
+		args: `{"write": true}`})
+	if err != nil || !strings.Contains(text, "из кода") {
+		t.Fatalf("профиль: %v\n%s", err, text)
 	}
 }

@@ -91,6 +91,10 @@ type cfgRequest struct {
 	RepositoryID string `json:"repository_id"`
 	GitURL       string `json:"git_url"`
 	Token        string `json:"token"`
+	// Profile – (base.Ext) профиль базы клиента (опции, константы, параметры сеанса), как у /check
+	Profile *checkProfile `json:"profile"`
+	// Field – поля формы для /cfg/explain: «откуда значение»
+	Field []string `json:"field"`
 }
 
 // cfgBranch – правка ветки: base – точка ответвления от main (коммит прогона), files – изменённые модули и метаданные
@@ -599,6 +603,7 @@ func (s *checkServer) cfgScenario(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	cq := q.request(id)
+	cq.Profile = q.Profile
 	if _, msg := checkSpec(&cq); msg != "" {
 		s.cfgFail(w, http.StatusBadRequest, msg)
 		return
@@ -658,7 +663,7 @@ func (s *checkServer) cfgScenario(w http.ResponseWriter, r *http.Request) {
 		s.cfgFail(w, http.StatusUnprocessableEntity, msg)
 		return
 	}
-	checkReply(w, http.StatusOK, canon.O("commit", rev, "text", cfgWords(what+"\n\n"+text),
+	checkReply(w, http.StatusOK, canon.O("commit", rev, "text", cfgWords(what+"\n\n"+withBaseInputs(text, cq.inputs)),
 		"took_sec", time.Since(t0).Round(time.Second).Seconds()))
 }
 
@@ -801,6 +806,7 @@ func (s *checkServer) cfgReport(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	cq := q.request(id)
+	cq.Profile = q.Profile
 	if _, msg := checkSpec(&cq); msg != "" {
 		s.cfgFail(w, http.StatusBadRequest, msg)
 		return

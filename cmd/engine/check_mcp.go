@@ -653,7 +653,7 @@ func (s *checkServer) mcpJobRun(id string, q checkRequest, spec flows.Spec, skip
 		if err == nil {
 			text = withSkipped(text, skipped, q.Revert, len(q.Before) > 0, q.cfg)
 			if q.cfg {
-				text = cfgWords(text)
+				text = cfgWords(withBaseInputs(text, q.inputs))
 			}
 			if j, _ := m.get(id); j != nil {
 				err = os.WriteFile(filepath.Join(m.dir, id+".md"), []byte(text), 0o640)
