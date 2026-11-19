@@ -329,7 +329,6 @@ go vet ./... && go test ./...
 | `internal/service`, `cmd/engine-service` | исполнитель как HTTP-сервис |
 | `cmd/engine` | командная строка: `local`, `check`, `flows`, `forms`, `viz`, `chat`, `sls`, `repost` |
 
-Сборка из репо разработки 1Yes, коммит `039b634a3db2`.
 
 ## Лицензия
 
