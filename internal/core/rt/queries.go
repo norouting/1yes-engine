@@ -279,6 +279,10 @@ func (e *Engine) QUnwritten(c *base.Coll, st *base.State) base.Value {
 				// параметр «\x00new:» после слияния путей – неизвестный (Python: ref.new у U – PYBUGS.md)
 				py.Throw("AttributeError", "'"+base.PyTypeName(rv)+"' object has no attribute 'new'")
 			}
+			if base.Ext && ref.Born && e.Existing && e.extRows != nil && ref.Name != "" && ref.Name == e.extRows.own {
+				// Born связывает перепроводимый документ с его данными в прогоне. В базе уже могут быть записи по ссылке.
+				continue
+			}
 			if ref.New {
 				hit = true
 				break

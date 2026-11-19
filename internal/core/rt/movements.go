@@ -402,6 +402,9 @@ func (e *Engine) MovOwnSrc(s QSrc, part QPart, params *py.Dict[string, base.Valu
 	}
 	alias := py.Lower(s.Alias)
 	own := len(part.Where) > 0 && mvByRef(part.Where, alias, ref, params, st)
+	if !own && base.Ext {
+		own = e.extOwnSubquery(part.Where, alias, ref, params, st) || extOwnInnerJoin(s, part, ref, params, st)
+	}
 	if own {
 		e.Impure++ // данные, записанные прогоном
 	}
@@ -621,7 +624,10 @@ func (e *Engine) TempmgrMethod(c *base.Coll, key string, v []base.Value, st *bas
 		if !ok {
 			return base.U
 		}
-		if temps.Has(py.Lower(s)) {
+		if known, found := temps.Get(py.Lower(s)); found {
+			if base.Ext {
+				return e.extTempTable(s, known)
+			}
 			return e.Rt().Pobj("temptable", []base.NV{{N: "ПолноеИмя", V: s}}, false)
 		}
 		if lost == nil || lost.Has(py.Lower(s)) {
@@ -1109,6 +1115,9 @@ func (e *Engine) MovLoad(rs *base.Coll, vt base.Value, st *base.State) {
 	rt := e.Rt()
 	rt.Tok = st.Tok
 	live := e.BaseLive()
+	// При перепроведении заполняем незаданные поля. NULL из вычисленного запроса
+	// оставляем неизвестным в сверке: исходных записей для соединения могло не хватить.
+	replay := base.Ext && e.MovOwnDoc && e.extRows != nil
 	recs := base.Tuple{}
 	unsure := rb.Partial != 0
 	for _, r := range rb.L().V {
@@ -1127,9 +1136,8 @@ func (e *Engine) MovLoad(rs *base.Coll, vt base.Value, st *base.State) {
 				rec = append(rec, base.NV{N: f, V: en.V})
 			}
 		}
-		// пример мастера: остальные поля записи – пустыми значениями, как у платформы (sample_regs.recrow_new)
-		if live {
-			recs = append(recs, e.RecrowNew(mvItem(b.P(), "\x00reg").(Key2), rec))
+		if live || replay {
+			recs = append(recs, e.recrowNew(mvItem(b.P(), "\x00reg").(Key2), rec, !live))
 		} else {
 			recs = append(recs, rt.Pobj("recrow", rec, false))
 		}

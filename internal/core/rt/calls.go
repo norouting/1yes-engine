@@ -1404,8 +1404,10 @@ func (e *Engine) callsMgrMethod(obj *base.Sp, key string, a []bsl.Expr, st *base
 		}
 		return base.U
 	}
-	if truthy(e.Sample) && (key == "индекс" || key == "index") && strings.HasPrefix(obj.Name, "перечислениессылка.") {
-		// Перечисления.Имя.Индекс(Значение) – номер значения по порядку в перечислении
+	if (truthy(e.Sample) || base.Ext) && (key == "индекс" || key == "index") &&
+		strings.HasPrefix(obj.Name, "перечислениессылка.") {
+		// Перечисления.Имя.Индекс(Значение) – номер значения по порядку в перечислении (base.Ext – и без примера:
+		// значения – из метаданных; ОбщегоНазначения.ИмяЗначенияПеречисления при проведении ERP)
 		v := e.Args(a, st)
 		x, ok := callsArg(v, 0, base.U).(*base.Ref)
 		if !ok || x.Kind != "enum" || x.Type != obj.Name {
@@ -1752,7 +1754,11 @@ func (e *Engine) VtMethod(vt *base.Coll, key string, v []base.Value, st *base.St
 		}
 		return got
 	}
-	if key == "скопироватьколонки" || key == "copycolumns" {
+	if key == "скопироватьколонки" || key == "copycolumns" ||
+		base.Ext && (key == "выгрузитьколонки" || key == "unloadcolumns") && callsHas(st.R(vt), "\x00ts") {
+		// (base.Ext) ТабличнаяЧасть.ВыгрузитьКолонки(Колонки) – пустая таблица значений с её колонками, как
+		// СкопироватьКолонки у таблицы значений: у порта – неизвестно, и ERP, собрав табличную часть заново
+		// (Товары.Загрузить(ИтоговаяТЧ) таможенной декларации на импорт), получала неполные строки
 		var spec base.Value
 		if s, ok := x0.(string); ok {
 			spec = s

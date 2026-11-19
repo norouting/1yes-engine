@@ -35,6 +35,9 @@ func main() {
 	if len(os.Args) >= 2 && os.Args[1] == "sls" {
 		os.Exit(slsMain(os.Args[2:]))
 	}
+	if len(os.Args) >= 2 && os.Args[1] == "snapshot" {
+		os.Exit(snapshotMain(os.Args[2:]))
+	}
 	if len(os.Args) >= 2 && os.Args[1] == "local" {
 		os.Exit(localMain(os.Args[2:]))
 	}
@@ -43,7 +46,7 @@ func main() {
 	}
 	if len(os.Args) < 3 || os.Args[1] != "dump" {
 		fmt.Fprintln(os.Stderr, localUsage+"\n\nengine version | engine license\n\nКоманды сервиса исполнителя "+
-			"(нужны сервисы исходников конфигурации, см. README.md):\n"+flowsUsage+"\n"+chatUsage+"\n"+vizUsage+"\n"+formsUsage+"\n"+checkUsage+"\n"+repostUsage)
+			"(нужны сервисы исходников конфигурации, см. README.md):\n"+flowsUsage+"\n"+chatUsage+"\n"+vizUsage+"\n"+formsUsage+"\n"+checkUsage+"\n"+repostUsage+"\n"+snapshotUsage)
 		os.Exit(2)
 	}
 	os.Exit(dumpMain(os.Args[2], os.Args[3:]))

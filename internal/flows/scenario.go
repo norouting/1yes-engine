@@ -203,14 +203,6 @@ func AttrFo(m *meta.Meta, byObject *py.Dict[string, []string], base string) *py.
 	return out
 }
 
-// CodeForm – code_form: форма прогона «из кода» объекта без основной формы – только основной реквизит.
-func CodeForm(t, name string) string {
-	return `<?xml version="1.0" encoding="UTF-8"?><Form xmlns="http://v8.1c.ru/8.3/xcf/logform" ` +
-		`xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config">` +
-		`<Attributes><Attribute name="Объект" id="1"><Type><v8:Type>cfg:` + t + `Object.` + name +
-		`</v8:Type></Type><MainAttribute>true</MainAttribute></Attribute></Attributes></Form>`
-}
-
 // rtValue – значение сценария (канонического вида) как его получает исполнитель Python: словарь – rt.Dict, список –
 // []any, int – int64.
 func rtValue(v any) any {
@@ -431,7 +423,7 @@ func scenarioWatch(repo *source.Repo, spec Spec, watch map[rt.ExtWatchKey]bool, 
 			}
 		}
 	} else {
-		xml, origin = CodeForm(t, metaName(m)), "платформа"
+		xml, origin = formcode.CodeForm(t, metaName(m)), "платформа"
 	}
 	ownT := t
 	if mk, mn, ok := extFormMainObject(xml, t, name); ok && base.Ext && form != "" {

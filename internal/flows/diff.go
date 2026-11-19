@@ -840,7 +840,7 @@ func DiffFacts(a, b *Facts) canon.Obj {
 	if base.Ext {
 		// исключение в переименованной процедуре – не изменение (ext_raise_rename.go)
 		changes = extRenamedRaise(changes, a, b)
-		changes = extCallOutOnly(changes) // итог вызова процедуры правки, запрос – когда больше ничего не видно
+		changes = extCallOutOnly(changes)                 // итог вызова процедуры правки, запрос – когда больше ничего не видно
 		changes, cascade = extMovesOnly(changes, cascade) // записи регистра – когда у него не видно другого (ext_moves.go)
 		extQueryShort(changes)
 	}

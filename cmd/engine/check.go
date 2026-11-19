@@ -159,6 +159,7 @@ type checkServer struct {
 	trimAt   uint64        // живая куча после проверки, выше которой кеши процесса сбрасываются
 	mcp      *mcpServer    // клиентский MCP; nil – ручки нет
 	cfg      *cfgRepos     // конфигурации из GitLab 1Yes (check_cfg.go); nil – ручек нет
+	snap     *snapshotAPI  // снимки конфигураций по ссылкам вызывающего (engine sls, snapshot_api.go); nil – нет
 	sls      *slsPacks     // engine sls (sls.go): конфигурации – пакеты рядом, не граф; nil – check serve
 	shard    *shardConf    // помощники раздачи тяжёлого отчёта (check_shard.go); nil – всё здесь
 	off      *offloadConf  // запросы в engine sls, когда машина занята (check_offload.go); nil – всё здесь

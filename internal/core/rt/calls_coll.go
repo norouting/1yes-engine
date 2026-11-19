@@ -379,7 +379,7 @@ func (e *Engine) callsMapMethod(c *base.Coll, key string, v []base.Value, st *ba
 	mutable, x0 := c.Kind == "map", callsArg(v, 0, base.U)
 	switch {
 	case (key == "вставить" || key == "insert") && mutable:
-		if base.KnownKey(x0) {
+		if extMapKey(x0) { // (base.Ext) и Неопределено – ext_map_undef_key.go
 			b := st.W(c)
 			b.M().Set(x0, callsArg(v, 1, nil))
 			base.KnownKeySet(b, x0)
@@ -394,7 +394,7 @@ func (e *Engine) callsMapMethod(c *base.Coll, key string, v []base.Value, st *ba
 		return base.Count(b.D.Len(), b.Partial != 0)
 	}
 	if (key == "удалить" || key == "delete") && mutable {
-		if base.KnownKey(x0) {
+		if extMapKey(x0) {
 			b := st.R(c)
 			if b.M().Has(x0) || b.Mk.Len() > 0 && b.Mk.Has(x0) {
 				b = st.W(c)
@@ -638,7 +638,11 @@ func (e *Engine) callsListMethod(c *base.Coll, key string, v []base.Value, st *b
 		}
 		return nw
 	case "найти", "find":
-		if f, ok := base.DcxFind.Get(elem); ok {
+		f, ok := base.DcxFind.Get(elem)
+		if base.Ext && elem == "tempcol" {
+			f, ok = "имя", true
+		}
+		if ok {
 			b := st.R(c) // схема, которую собирает код: набор, параметр по имени, поле по пути
 			s, isStr := x0.(string)
 			for _, x := range callsList(b) {

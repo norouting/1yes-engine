@@ -731,6 +731,12 @@ func (e *Engine) stmtIf(s *bsl.If, st *base.State) base.Out {
 	var acc Set[string] // опции и входы условий цепочки – на стеке: условие на каждом шаге исполнения
 	var accd Set[Tok]
 	last := 0 // строка последнего неизвестного условия цепочки: из-за него ветка «может быть»
+	assumed := false
+	defer func() {
+		if assumed {
+			e.extAssumedBranch--
+		}
+	}()
 	// extNeg – (base.Ext) неизвестные условия веток выше по цепочке текстом, extExit – условия веток, которые всегда
 	// выходят; только в процедуре правки (ext_when.go)
 	var extNeg, extExit []string
@@ -804,6 +810,10 @@ func (e *Engine) stmtIf(s *bsl.If, st *base.State) base.Out {
 		if v == base.U && e.Assume {
 			v = e.AssumeCond(line, "если", cond, cur)
 			by = slices.Clone(e.AssumeLog[max(len(e.AssumeLog)-1, 0):])
+			if !assumed && e.extCodePosting() {
+				assumed = true
+				e.extAssumedBranch++
+			}
 		}
 		if vb, ok := v.(bool); ok && e.Movements && e.MovPosting {
 			var rest []bsl.Block
@@ -2279,6 +2289,9 @@ func (e *Engine) SetMember(obj base.Value, key, text string, v base.Value, st *b
 			if e.extByrefOwnRef(k) {
 				return // (base.Ext) обратная запись параметра в Ссылку объекта: ext_byref_ref.go
 			}
+			if base.Ext {
+				v = e.extAttrUndef(k, v) // (base.Ext) Неопределено в реквизит одного типа – пустое значение: ext_attr_undef.go
+			}
 			if e.Assume {
 				v = e.AssumeAttr(k, v)
 			}
@@ -2373,7 +2386,7 @@ func (e *Engine) stmtSetIndex(c *base.Coll, idx, v base.Value, st *base.State) {
 	case c.Kind == "array" && isInt && 0 <= i && i < len(st.R(c).L().V) &&
 		!(st.R(c).Partial == base.MB && st.R(c).Mk.Len() > 0 && i >= st.R(c).Mk.MinInt()):
 		st.W(c).L().V[i] = v
-	case c.Kind == "map" && base.KnownKey(idx):
+	case c.Kind == "map" && extMapKey(idx): // (base.Ext) и Неопределено – ext_map_undef_key.go
 		st.W(c).M().Set(idx, v)
 	case c.Kind == "struct" || c.Kind == "array" || c.Kind == "map" || c.Kind == "?":
 		e.HavocColl(c, NewSet[int64](), st)

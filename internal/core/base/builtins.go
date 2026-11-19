@@ -282,7 +282,14 @@ func init() {
 	// ПолучитьФункциональнуюОпциюФормы(Имя) – метод формы: значение опции – как у ПолучитьФункциональнуюОпцию
 	add("получитьфункциональнуюопцию getfunctionaloption получитьфункциональнуюопциюинтерфейса "+
 		"getinterfacefunctionaloption получитьфункциональнуюопциюформы getformfunctionaloption",
-		func(e Engine, v []Value, _ []bsl.Expr, st *State) Value { return Fo(e, v) })
+		func(e Engine, v []Value, _ []bsl.Expr, st *State) Value {
+			if fp, ok := e.(interface {
+				FoParams(v []Value, st *State) Value
+			}); Ext && ok && len(v) == 2 {
+				return fp.FoParams(v, st) // (base.Ext) опция с параметрами по данным базы прогона: rt/ext_fo_params.go
+			}
+			return Fo(e, v)
+		})
 	add("праводоступа accessright", func(e Engine, v []Value, _ []bsl.Expr, st *State) Value { return Access(e, v) })
 	// сеанс сценария формы – интерактивный клиентский: имя приложения – одно из клиентских
 	add("получитьтекущийсеансинформационнойбазы getcurrentinfobasesession",

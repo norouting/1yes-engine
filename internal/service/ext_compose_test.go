@@ -251,28 +251,28 @@ func extRepo(t *testing.T, sha string) *source.Repo {
 			"<DefaultForm>Report.Выработка.Form.ФормаОтчета</DefaultForm>"+
 				"<MainDataCompositionSchema>Report.Выработка.Template.ОсновнаяСхемаКомпоновкиДанных</MainDataCompositionSchema>",
 			"<Form>ФормаОтчета</Form><Template>ОсновнаяСхемаКомпоновкиДанных</Template>"),
-		"Reports/Выработка/Forms/ФормаОтчета/Ext/Form.xml": extForm,
+		"Reports/Выработка/Forms/ФормаОтчета/Ext/Form.xml":                           extForm,
 		"Reports/Выработка/Templates/ОсновнаяСхемаКомпоновкиДанных/Ext/Template.xml": extSchema(),
 		"Reports/БезСхемы.xml": extObj("Report", "БезСхемы", "Отчёт без схемы", "", ""),
 		"Reports/ВыработкаКодом.xml": extObj("Report", "ВыработкаКодом", "Выработка (код)",
 			"<DefaultForm>Report.ВыработкаКодом.Form.ФормаОтчета</DefaultForm>"+
 				"<MainDataCompositionSchema>Report.ВыработкаКодом.Template.ОсновнаяСхемаКомпоновкиДанных</MainDataCompositionSchema>",
 			"<Form>ФормаОтчета</Form><Template>ОсновнаяСхемаКомпоновкиДанных</Template>"),
-		"Reports/ВыработкаКодом/Forms/ФормаОтчета/Ext/Form.xml": strings.ReplaceAll(extForm, "Выработка", "ВыработкаКодом"),
+		"Reports/ВыработкаКодом/Forms/ФормаОтчета/Ext/Form.xml":                           strings.ReplaceAll(extForm, "Выработка", "ВыработкаКодом"),
 		"Reports/ВыработкаКодом/Templates/ОсновнаяСхемаКомпоновкиДанных/Ext/Template.xml": extSchemaObject(),
-		"Reports/ВыработкаКодом/Ext/ObjectModule.bsl": extCodeModule,
+		"Reports/ВыработкаКодом/Ext/ObjectModule.bsl":                                     extCodeModule,
 		"Reports/ВыработкаПакетом.xml": extObj("Report", "ВыработкаПакетом", "Выработка (пакет)",
 			"<DefaultForm>Report.ВыработкаПакетом.Form.ФормаОтчета</DefaultForm>"+
 				"<MainDataCompositionSchema>Report.ВыработкаПакетом.Template.ОсновнаяСхемаКомпоновкиДанных</MainDataCompositionSchema>",
 			"<Form>ФормаОтчета</Form><Template>ОсновнаяСхемаКомпоновкиДанных</Template>"),
-		"Reports/ВыработкаПакетом/Forms/ФормаОтчета/Ext/Form.xml": strings.ReplaceAll(extForm, "Выработка", "ВыработкаПакетом"),
+		"Reports/ВыработкаПакетом/Forms/ФормаОтчета/Ext/Form.xml":                           strings.ReplaceAll(extForm, "Выработка", "ВыработкаПакетом"),
 		"Reports/ВыработкаПакетом/Templates/ОсновнаяСхемаКомпоновкиДанных/Ext/Template.xml": extSchemaObject(),
-		"Reports/ВыработкаПакетом/Ext/ObjectModule.bsl": extBatchModule,
+		"Reports/ВыработкаПакетом/Ext/ObjectModule.bsl":                                     extBatchModule,
 		"Reports/ВыработкаТаблицей.xml": extObj("Report", "ВыработкаТаблицей", "Выработка (таблица в группировке)",
 			"<DefaultForm>Report.ВыработкаТаблицей.Form.ФормаОтчета</DefaultForm>"+
 				"<MainDataCompositionSchema>Report.ВыработкаТаблицей.Template.ОсновнаяСхемаКомпоновкиДанных</MainDataCompositionSchema>",
 			"<Form>ФормаОтчета</Form><Template>ОсновнаяСхемаКомпоновкиДанных</Template>"),
-		"Reports/ВыработкаТаблицей/Forms/ФормаОтчета/Ext/Form.xml": strings.ReplaceAll(extForm, "Выработка", "ВыработкаТаблицей"),
+		"Reports/ВыработкаТаблицей/Forms/ФормаОтчета/Ext/Form.xml":                           strings.ReplaceAll(extForm, "Выработка", "ВыработкаТаблицей"),
 		"Reports/ВыработкаТаблицей/Templates/ОсновнаяСхемаКомпоновкиДанных/Ext/Template.xml": extSchemaNested(),
 	}
 	cache := filepath.Join(t.TempDir(), "ext-repo", sha)

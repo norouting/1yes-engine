@@ -66,7 +66,9 @@ func TestExtWitnessFolder(t *testing.T) {
 	if fs, _ = WitnessFindings(a, b, &WitnessMeta{}); len(fs) != 1 || len(fs[0].Inputs) != 0 {
 		t.Errorf("ЭтоГруппа без групп – вход: %s", canon.Encode(fs[0].Canon()))
 	}
-	local := func(s string) string { return strings.Replace(s, "\tЕсли", "\tЭтоГруппа = Ложь;\n\tЕсли", 1) }
+	local := func(s string) string {
+		return strings.Replace(s, "\tЕсли", "\tЭтоГруппа = Ложь;\n\tЕсли", 1)
+	}
 	if fs, _ = WitnessFindings(local(a), local(b), &WitnessMeta{Folders: true}); len(fs) == 0 ||
 		len(fs[0].Inputs) != 0 {
 		t.Errorf("локальная ЭтоГруппа – вход: %v", fs)

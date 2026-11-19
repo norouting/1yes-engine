@@ -18,6 +18,7 @@ import (
 
 	"github.com/1yes-pro/engine/internal/canon"
 	"github.com/1yes-pro/engine/internal/core/base"
+	"github.com/1yes-pro/engine/internal/core/rt"
 	"github.com/1yes-pro/engine/internal/core/source"
 	"github.com/1yes-pro/engine/internal/forms"
 )
@@ -196,6 +197,145 @@ func TestRepostCode(t *testing.T) {
 	}
 }
 
+func TestRepostCodeWithoutForm(t *testing.T) {
+	const docXML = `<MetaDataObject ` + repostTestNS +
+		`><Document><Properties><Name>Д</Name><Posting>Allow</Posting></Properties><ChildObjects>` +
+		`<Attribute><Properties><Name>Флаг</Name><Type><v8:Type>xs:boolean</v8:Type></Type></Properties></Attribute>` +
+		`</ChildObjects></Document></MetaDataObject>`
+	const module = `
+Процедура ОбработкаПроведения(Отказ, РежимПроведения)
+    Если Флаг Тогда
+        Отказ = Истина;
+    КонецЕсли;
+КонецПроцедуры
+`
+	for _, tc := range []struct {
+		name, object, path, xml string
+	}{
+		{"no-default", "Документ.Д", "files/src/cf/Documents/Д.xml", docXML},
+		{"message", "Документ.Д", repostTestForm + ".xml",
+			`<Form ` + repostTestLogform + `><ChildItems><LabelDecoration name="Текст" id="1"/></ChildItems></Form>`},
+		{"missing-xml", "Документ.Д.Форма.Другая", repostTestForm + ".xml", ""},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			name := "test-code-" + tc.name
+			repostTestRepo(t, name, true, "", "", "", map[string]string{
+				tc.path: tc.xml,
+				"files/src/cf/Documents/Д/Ext/ObjectModule.bsl": module,
+			})
+			for _, flag := range []bool{false, true} {
+				doc := repostDoc{id: "1", object: tc.object, data: canon.O("Флаг", flag)}
+				got := repostOne(name, doc, nil, nil, "", true)
+				written, _ := got.Get("written")
+				err, _ := got.Get("error")
+				if err != nil || written != !flag {
+					t.Errorf("Флаг=%v: %s", flag, canon.Encode(got))
+				}
+			}
+			base.Ext = false
+			old := repostOne(name, repostDoc{id: "1", object: tc.object}, nil, nil, "", true)
+			if written, _ := old.Get("written"); written != nil {
+				t.Errorf("режим без Ext: %s", canon.Encode(old))
+			}
+		})
+	}
+}
+
+func TestRepostExistingRegisterRows(t *testing.T) {
+	const module = `
+Процедура ПередЗаписью(Отказ, РежимЗаписи, РежимПроведения)
+	Запрос = Новый Запрос("ВЫБРАТЬ ПЕРВЫЕ 1 ИСТИНА КАК Оплачен
+	|ИЗ РегистрСведений.Оплаты КАК Оплаты
+	|ГДЕ Оплаты.Документ = &Документ");
+	Запрос.УстановитьПараметр("Документ", Ссылка);
+	Отказ = Не Запрос.Выполнить().Пустой();
+КонецПроцедуры
+`
+	repostTestRepo(t, "test-existing-register", true, "", "", "", map[string]string{
+		"_catalog.json": `{"common": {}, "global": {}, "objects": {"Document.д": "Д", "InformationRegister.оплаты": "Оплаты"}}`,
+		"files/src/cf/Documents/Д/Ext/ObjectModule.bsl": module,
+		"files/src/cf/InformationRegisters/Оплаты.xml": `<MetaDataObject ` + repostTestNS +
+			`><InformationRegister><Properties><Name>Оплаты</Name><InformationRegisterPeriodicity>Nonperiodical</InformationRegisterPeriodicity><WriteMode>Independent</WriteMode></Properties>` +
+			`<ChildObjects><Dimension><Properties><Name>Документ</Name><Type><v8:Type>cfg:DocumentRef.Д</v8:Type></Type></Properties></Dimension></ChildObjects>` +
+			`</InformationRegister></MetaDataObject>`,
+	})
+	const table = "РегистрСведений.Оплаты"
+	rows := []any{rt.NewDict("Документ", rt.NewDict("ref", "paid", "type", "Документ.Д"))}
+	for _, tc := range []struct {
+		name, id string
+		data     *rt.Dict
+		ext      bool
+		written  bool
+		asked    bool
+	}{
+		{"paid", "paid", rt.NewDict("tables", rt.NewDict(table, rows)), true, false, false},
+		{"unpaid", "unpaid", rt.NewDict("tables", rt.NewDict(table, rows)), true, true, false},
+		{"missing", "paid", rt.NewDict(), true, true, true},
+		{"oracle", "paid", rt.NewDict("tables", rt.NewDict(table, rows)), false, true, false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			base.Ext = tc.ext
+			rec := repostOne("test-existing-register", repostDoc{id: tc.id, object: "Документ.Д", sdate: "01.01.2026"},
+				nil, rt.NewBaseData(tc.data), "", true)
+			written, _ := rec.Get("written")
+			asked, _ := rec.Get("base_asked")
+			err, _ := rec.Get("error")
+			if err != nil || written != tc.written || strings.Contains(string(canon.Encode(asked)), table) != tc.asked {
+				t.Errorf("written=%v, base_asked=%v, error=%v, ожидали written=%v, таблица запрошена=%v",
+					written, asked, err, tc.written, tc.asked)
+			}
+		})
+	}
+}
+
+func TestRepostCodeException(t *testing.T) {
+	const module = `
+Процедура ПередЗаписью(Отказ, РежимЗаписи, РежимПроведения)
+	Если Флаг Тогда
+		ПрерватьЗапись();
+	ИначеЕсли Товары[0].Серия = "assumed" Тогда
+		Если Не НеизвестноеЗначение() Тогда
+			ПрерватьЗапись();
+		КонецЕсли;
+	Иначе
+		Попытка
+			ПрерватьЗапись();
+		Исключение
+			Возврат;
+		КонецПопытки;
+	КонецЕсли;
+КонецПроцедуры
+
+Процедура ПрерватьЗапись()
+	ВызватьИсключение "Запись невозможна";
+КонецПроцедуры
+`
+	repostTestRepo(t, "test-code-exception", true, "", "", "",
+		map[string]string{"files/src/cf/Documents/Д/Ext/ObjectModule.bsl": module})
+	for _, tc := range []struct {
+		name      string
+		ext, flag bool
+		written   bool
+	}{
+		{"escaped", true, true, false},
+		{"caught", true, false, true},
+		{"assumed", true, false, true},
+		{"oracle", false, true, true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			base.Ext = tc.ext
+			rec := repostOne("test-code-exception", repostDoc{id: "1", object: "Документ.Д", sdate: "01.01.2026",
+				data: canon.O("Флаг", tc.flag, "Товары", []any{canon.O("Серия", tc.name)})}, nil, nil, "", true)
+			err, _ := rec.Get("error")
+			written, _ := rec.Get("written")
+			why, _ := rec.Get("why")
+			if err != nil || written != tc.written || !tc.written && why != "ПередЗаписью объекта: исключение" {
+				t.Errorf("written=%v, why=%v, error=%v, ожидали written=%v", written, why, err, tc.written)
+			}
+		})
+	}
+}
+
 // Коллекция в колонке табличной части перед проведением под условием (режим допущений): заполненность – по строкам
 // коллекции на этом пути; у Python – filled(v) без пути и AttributeError, документ не исполнялся (PYBUGS.md).
 func TestRepostCollColumn(t *testing.T) {
@@ -242,5 +382,93 @@ func TestRepostCodeBudget(t *testing.T) {
 			t.Errorf("code=%v: written %v (%v), ошибка %v, заметки %v – ждали проведён", code, got["written"],
 				got["why"], got["error"], got["notes"])
 		}
+	}
+}
+
+// Неопределено в реквизит одного типа («ЭтотОбъект[Имя] = Неопределено», как ОчиститьНеиспользуемыеРеквизиты ERP
+// перед записью) платформа приводит к пустому значению типа: дальше в реквизите Ложь, а не Неопределено (у Python в
+// данных объекта Неопределено – запрос проведения по своему документу не знал значения колонки).
+func TestRepostClearedAttr(t *testing.T) {
+	const module = `
+Процедура ПередЗаписью(Отказ, РежимЗаписи, РежимПроведения)
+	ЭтотОбъект["Флаг"] = Неопределено;
+КонецПроцедуры
+
+Процедура ОбработкаПроведения(Отказ, РежимПроведения)
+	Если Флаг = Ложь Тогда
+		Отказ = Истина;
+	КонецЕсли;
+КонецПроцедуры
+`
+	repostTestRepo(t, "test-cleared-attr", true, "", "", "",
+		map[string]string{"files/src/cf/Documents/Д/Ext/ObjectModule.bsl": module})
+	for _, tc := range []struct {
+		name    string
+		ext     bool
+		written bool
+	}{
+		{"ext", true, false},
+		{"oracle", false, true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			base.Ext = tc.ext
+			rec := repostOne("test-cleared-attr", repostDoc{id: "1", object: "Документ.Д", sdate: "01.01.2026",
+				data: canon.O("Флаг", true)}, nil, nil, "", true)
+			err, _ := rec.Get("error")
+			written, _ := rec.Get("written")
+			if err != nil || written != tc.written {
+				t.Errorf("written=%v, error=%v, ожидали written=%v: %s", written, err, tc.written, canon.Encode(rec))
+			}
+		})
+	}
+}
+
+// ПолучитьФункциональнуюОпцию(Имя, Параметры) с данными базы (rt/ext_fo_params.go): опция в ресурсе периодического
+// регистра – по записям отбора; записей нет – Ложь; первая запись позже периода и без Ext – неизвестно (запись не
+// отменена).
+func TestRepostFoParams(t *testing.T) {
+	const module = `
+Процедура ПередЗаписью(Отказ, РежимЗаписи, РежимПроведения)
+	Отказ = Не ПолучитьФункциональнуюОпцию("Плательщик", Новый Структура("Документ, Период", Ссылка, '20260115'));
+КонецПроцедуры
+`
+	repostTestRepo(t, "test-fo-params", true, "", "", "", map[string]string{
+		"_catalog.json":                                 `{"common": {}, "global": {}, "objects": {"Document.д": "Д", "InformationRegister.настройки": "Настройки"}}`,
+		"_functional_option_locations.json":             `{"Плательщик": "InformationRegister.Настройки.Resource.Плательщик"}`,
+		"_functional_option_params.json":                `{"Документ": ["Catalog.Т", "InformationRegister.Настройки.Dimension.Документ"]}`,
+		"files/src/cf/Documents/Д/Ext/ObjectModule.bsl": module,
+		"files/src/cf/InformationRegisters/Настройки.xml": `<MetaDataObject ` + repostTestNS +
+			`><InformationRegister><Properties><Name>Настройки</Name><InformationRegisterPeriodicity>Month</InformationRegisterPeriodicity><WriteMode>Independent</WriteMode></Properties>` +
+			`<ChildObjects><Dimension><Properties><Name>Документ</Name><Type><v8:Type>cfg:DocumentRef.Д</v8:Type></Type></Properties></Dimension>` +
+			`<Resource><Properties><Name>Плательщик</Name><Type><v8:Type>xs:boolean</v8:Type></Type></Properties></Resource></ChildObjects>` +
+			`</InformationRegister></MetaDataObject>`,
+	})
+	const table = "РегистрСведений.Настройки"
+	rec := func(id, period string, on bool) any {
+		return rt.NewDict("Документ", rt.NewDict("ref", id, "type", "Документ.Д"), "Период", period, "Плательщик", on)
+	}
+	for _, tc := range []struct {
+		name    string
+		rows    []any
+		ext     bool
+		written any // nil – запись решают неизвестные данные
+	}{
+		{"payer", []any{rec("d", "01.07.2025 00:00:00", true), rec("x", "01.07.2025 00:00:00", false)}, true, true},
+		{"not-payer", []any{rec("d", "01.07.2025 00:00:00", false)}, true, false},
+		{"no-records", []any{rec("x", "01.07.2025 00:00:00", true)}, true, false},
+		{"changed", []any{rec("d", "01.07.2025 00:00:00", true), rec("d", "01.12.2025 00:00:00", false)}, true, nil},
+		{"later", []any{rec("d", "01.03.2026 00:00:00", true)}, true, nil},
+		{"oracle", []any{rec("d", "01.07.2025 00:00:00", true)}, false, nil},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			base.Ext = tc.ext
+			got := repostOne("test-fo-params", repostDoc{id: "d", object: "Документ.Д", sdate: "01.01.2026"}, nil,
+				rt.NewBaseData(rt.NewDict("tables", rt.NewDict(table, tc.rows))), "", true)
+			err, _ := got.Get("error")
+			written, _ := got.Get("written")
+			if err != nil || written != tc.written {
+				t.Errorf("written=%v, error=%v, ожидали written=%v: %s", written, err, tc.written, canon.Encode(got))
+			}
+		})
 	}
 }

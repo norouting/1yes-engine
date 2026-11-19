@@ -73,3 +73,41 @@ func TestExtMetaColl(t *testing.T) {
 		t.Errorf("ТабличныеЧасти.Найти, Реквизиты табличной части, Измерения.Найти – не по метаданным: %s", got)
 	}
 }
+
+// При построении запроса код читает режим регистра. Только подчинённый регистратору имеет Активность и Регистратор.
+func TestExtMetaRegisterWriteMode(t *testing.T) {
+	const module = `
+Процедура ОбработкаПроведения(Отказ, РежимПроведения)
+    М = Метаданные.РегистрыСведений["Ключи"];
+    Режимы = Метаданные.СвойстваОбъектов.РежимЗаписиРегистра;
+    Движения.Остатки.Записывать = Истина;
+    З = Движения.Остатки.Добавить();
+    Если М.РежимЗаписи = Режимы.Независимый Тогда
+        З.Ключ = "Независимый";
+    ИначеЕсли М.WriteMode = Metadata.ObjectProperties.RegisterWriteMode.SubordinateToRecorder Тогда
+        З.Ключ = "ПодчинениеРегистратору";
+    КонецЕсли;
+    З.Количество = 1;
+    Движения.Записать();
+КонецПроцедуры
+`
+	args := extArgsModule(t, module)
+	independent, _ := extBaseRun(args, extBaseData("Товар"))
+	if !strings.Contains(independent, `"Ключ":"«Независимый»"`) {
+		t.Errorf("независимый регистр: %s", independent)
+	}
+	raw := strings.ReplaceAll(string(canon.Encode(args)), "Independent</WriteMode>", "RecorderSubordinate</WriteMode>")
+	parsed, err := canon.Parse([]byte(raw))
+	if err != nil {
+		t.Fatal(err)
+	}
+	subordinate, _ := extBaseRun(parsed.(canon.Obj), extBaseData("Товар"))
+	if !strings.Contains(subordinate, `"Ключ":"«ПодчинениеРегистратору»"`) {
+		t.Errorf("подчинённый регистратору: %s", subordinate)
+	}
+	// Без Ext оба операнда первого сравнения неизвестны. Сохраняем прежний результат.
+	legacy, _ := extBaseRunMode(parsed.(canon.Obj), extBaseData("Товар"), false)
+	if !strings.Contains(legacy, `"Ключ":"«Независимый»"`) {
+		t.Errorf("режим без Ext: %s", legacy)
+	}
+}

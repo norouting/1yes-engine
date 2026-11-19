@@ -1438,7 +1438,9 @@ type wDecided struct {
 
 // wDecide – перебор изменения: условие – по истинности, значение – по равенству; убранный или добавленный оператор –
 // иначе везде, где путь к нему открыт, и его имена – имена пути.
-func wDecide(ch *wChange, typesOf func(string) []string) *wDecided { return wDecideX(ch, typesOf, false) }
+func wDecide(ch *wChange, typesOf func(string) []string) *wDecided {
+	return wDecideX(ch, typesOf, false)
+}
 
 // wDecideX – wDecide; ext – (base.Ext) и с условиями ранних выходов пути (ext_witness_exit.go), иначе их нет.
 func wDecideX(ch *wChange, typesOf func(string) []string, ext bool) *wDecided {

@@ -433,18 +433,29 @@ func resolveBase(f D, repoName string, refresh bool, fo D, inputs D, state D, ce
 	objXML = need(objXML, ok, t+"."+name)
 	extXML := must(repo.ObjectXMLExt(t, name))
 	m := must(meta.MergeMeta(must(meta.LoadMeta(objXML)), extXML))
-	if form == "" {
-		form = must(repo.DefaultForm(t, m.Defaults))
+	var code *rt.Code
+	if base.Ext {
+		code = extCodeOf(get(f, "code"))
 	}
-	if form == "" {
-		fs := make([]string, len(m.Forms))
-		for i, x := range m.Forms {
-			fs[i] = x
+	var xml, origin string
+	var hasXML bool
+	if code != nil {
+		form = ""
+		xml, origin, hasXML = formcode.CodeForm(t, metaName(m)), "платформа", true
+	} else {
+		if form == "" {
+			form = must(repo.DefaultForm(t, m.Defaults))
 		}
-		py.Throw("ValueError", t+"."+name+": не указана форма и нет формы по умолчанию; формы: "+strings.Join(fs, ", "))
+		if form == "" {
+			fs := make([]string, len(m.Forms))
+			for i, x := range m.Forms {
+				fs[i] = x
+			}
+			py.Throw("ValueError", t+"."+name+": не указана форма и нет формы по умолчанию; формы: "+strings.Join(fs, ", "))
+		}
+		xml, origin, hasXML = must3(repo.FormXML(t, name, form))
 	}
 	rm := &rt.Meta{Meta: m, Form: form}
-	xml, origin, hasXML := must3(repo.FormXML(t, name, form))
 	texts := []string{objXML, xml}
 	for _, x := range extXML {
 		texts = append(texts, x.Text)
@@ -453,10 +464,13 @@ func resolveBase(f D, repoName string, refresh bool, fo D, inputs D, state D, ce
 		raise(err)
 	}
 	must(meta.ExpandDefinedTypes(m, repo.DefinedType))
-	modules := must(repo.FormModules(t, name, form))
+	var modules []source.Module
 	baseXML, hasBase := "", false
-	if origin != "конфигурация" {
-		baseXML, hasBase = must2(repo.FormXMLBase(t, name, form))
+	if code == nil {
+		modules = must(repo.FormModules(t, name, form))
+		if origin != "конфигурация" {
+			baseXML, hasBase = must2(repo.FormXMLBase(t, name, form))
+		}
 	}
 	var foIndex *source.FOIndex
 	foError := ""
@@ -621,10 +635,6 @@ func resolveBase(f D, repoName string, refresh bool, fo D, inputs D, state D, ce
 	if get(f, "sample_data") != nil {
 		sampleOpen = background(func() D { return c.sampleOpen(nil, nil, nil) })
 	}
-	var code *rt.Code
-	if base.Ext {
-		code = extCodeOf(get(f, "code")) // (base.Ext) объект пишет код, а не форма: ext_code.go
-	}
 	runOnce := func(mv *rt.Movements) D {
 		var report rt.DcsSchema
 		if schema != nil {
@@ -662,6 +672,9 @@ func resolveBase(f D, repoName string, refresh bool, fo D, inputs D, state D, ce
 			if base.Ext && b != nil {
 				mv.Base = rt.NewBaseData(rtDictIn(b))
 			}
+		}
+		if base.Ext && mv.Base != nil {
+			mv.FoStore = foStoreOf(repo) // опции с параметрами по данным базы: rt/ext_fo_params.go
 		}
 		if in := get(f, "input"); truthy(in) {
 			if s, ok := in.(string); ok {
@@ -755,7 +768,7 @@ func resolveBase(f D, repoName string, refresh bool, fo D, inputs D, state D, ce
 		hintsShot = append(hintsShot, h)
 	}
 	hints := slices.Clone(hintsShot)
-	if origin != "конфигурация" {
+	if code == nil && origin != "конфигурация" {
 		hints = append(hints, "форма конфигурации с изменениями: "+origin)
 	}
 	hints = append(hints, platform.Report()...)

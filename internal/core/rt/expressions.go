@@ -810,6 +810,9 @@ func (e *Engine) exprCollMember(v *base.Coll, key, text string, st *base.State) 
 			return got
 		}
 	}
+	if base.Ext && v.Kind == "p:qscol" && (key == "поля" || key == "fields") {
+		return e.extQsColFields(v, st) // выражения колонки схемы запроса (ext_qs_union.go)
+	}
 	rt := e.Rt()
 	if base.SampleKinds[v.Kind] {
 		if got := e.SampleMember(v, key, text, st); got != base.Missing {
@@ -1024,6 +1027,14 @@ func (e *Engine) exprSpMember(v *base.Sp, key, text string, st *base.State) base
 		} else if key == "нет" || key == "none" {
 			name = "нет"
 		}
+		if base.Ext && v.Name == "режимзаписирегистра" {
+			switch key {
+			case "independent":
+				name = "независимый"
+			case "recordersubordinate", "subordinatetorecorder":
+				name = "подчинениерегистратору"
+			}
+		}
 		return &base.SysVal{Enum: v.Name, Name: name}
 	case "style":
 		return &base.Opaque{Kind: v.Name, Text: text}
@@ -1084,6 +1095,12 @@ func (e *Engine) index0(v, idx base.Value, st *base.State) base.Value {
 		case *base.Item:
 			return e.Member(v, py.Lower(s), s, st)
 		case *base.Coll:
+			if base.Ext && c.Kind == "p:temptables" {
+				if table := e.TempmgrMethod(c, "найти", []base.Value{s}, st); table != nil {
+					return table
+				}
+				return base.U // неизвестный результат обращения к отсутствующей таблице
+			}
 			if c.Kind != "map" && c.Kind != "fmap" && c.Kind != "array" && c.Kind != "farray" {
 				return e.Member(v, py.Lower(s), s, st)
 			}
@@ -1109,9 +1126,10 @@ func (e *Engine) index0(v, idx base.Value, st *base.State) base.Value {
 				return e.Member(v, py.Lower(s), s, st)
 			}
 		}
-		if truthy(e.Sample) && x.Kind == "meta" && strings.HasPrefix(x.Name, "Enum.") &&
+		if (truthy(e.Sample) || base.Ext) && x.Kind == "meta" && strings.HasPrefix(x.Name, "Enum.") &&
 			strings.HasSuffix(x.Name, "#ЗначениеПеречисления") && base.Num(idx) {
-			// Метаданные.Перечисления.Имя.ЗначенияПеречисления[i] – значение перечисления по порядку
+			// Метаданные.Перечисления.Имя.ЗначенияПеречисления[i] – значение перечисления по порядку (base.Ext – и без
+			// примера, как Перечисления.Имя.Индекс)
 			name, _, _ := strings.Cut(x.Name[5:], "#")
 			vals := e.EnumList(name)
 			i, ok := exprIntIdx(base.IntOf(idx), false)
@@ -1183,7 +1201,7 @@ func (e *Engine) index0(v, idx base.Value, st *base.State) base.Value {
 			}
 			return it
 		}
-		if (x.Kind == "map" || x.Kind == "fmap") && base.KnownKey(idx) {
+		if (x.Kind == "map" || x.Kind == "fmap") && extMapKey(idx) { // (base.Ext) и Неопределено
 			b := st.R(x)
 			if got, ok := b.M().Get(idx); ok {
 				return got
@@ -1214,6 +1232,9 @@ func (e *Engine) outOfRange(sure, guarded bool) {
 
 // Binop – binop.
 func (e *Engine) Binop(op string, a, b base.Value) base.Value {
+	if result, ok := e.extMovementDecimal(op, a, b); ok {
+		return result
+	}
 	rt := e.Rt()
 	_, ao := a.(*base.Opaque)
 	_, bo := b.(*base.Opaque)

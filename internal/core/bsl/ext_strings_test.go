@@ -35,7 +35,7 @@ func TestExtLabelGotoNum(t *testing.T) {
 	saved := ExtOn
 	defer func() { ExtOn = saved }()
 	for _, c := range []struct {
-		name, body string
+		name, body  string
 		python, ext bool // разбор берёт: без Ext (как Python), с Ext (как 1С)
 	}{
 		{"метки подряд", "\t~М:\n\t~Н:\n\tА = 1;\n", false, true},

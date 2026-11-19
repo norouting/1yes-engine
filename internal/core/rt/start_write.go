@@ -283,7 +283,7 @@ func (e *Engine) ObjectCheck(st *base.State) (base.Value, *base.State) {
 	}
 	own := e.Rt().Arr("array", names...)
 	n0 := e.extMark() // (base.Ext) ext_fillcheck.go
-	e.checking++ // проверка внутри неё же – как вызов без исполнения
+	e.checking++      // проверка внутри неё же – как вызов без исполнения
 	var cancel base.Value
 	func() {
 		defer func() { e.checking-- }()
@@ -801,15 +801,20 @@ func (e *Engine) cutRefused(ctx *base.ModuleCtx, key string, st *base.State, val
 	return e.Exits.Has("Отказ")
 }
 
-// raised – raised: Под exact с журналом: обработчик объекта или подписка точно вызвали исключение (событие журнала с n0
-// – не «может быть» и не внутри Попытка) – платформа прерывает запись, как Отказ (write_fail – «исключение»).
+func (e *Engine) extCodePosting() bool {
+	return base.Ext && e.Movements && e.Code != nil && e.Code.Op == "post"
+}
+
+// raised – raised: Под exact и в ПередЗаписью при проведении кодом исключение обработчика объекта или подписки
+// (событие журнала с n0, не «может быть» и не внутри Попытка) прерывает запись (write_fail – «исключение»).
 func (e *Engine) raised(n0 int) bool {
-	if !e.Exact || e.Trace == nil {
+	if e.Trace == nil || !(e.Exact || e.extCodePosting()) {
 		return false
 	}
 	found := false
 	for _, ev := range e.Trace.Events[n0:] {
-		if ev.Kind == "raise" && ev.Maybe == 0 && !truthy(dictGet(ev.Data, "caught")) {
+		if ev.Kind == "raise" && ev.Maybe == 0 && !truthy(dictGet(ev.Data, "caught")) &&
+			(e.Exact || dictGet(ev.Data, "text") != nil && !truthy(dictGet(ev.Data, "assumed"))) {
 			found = true
 			break
 		}

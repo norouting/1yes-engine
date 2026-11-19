@@ -91,6 +91,10 @@ type Engine struct {
 	extQParams map[int64]map[string]bool
 	extQTexts  map[int64][]string        // параметры текстов, которые код ставил запросу (по UID) на любом пути
 	extQGone   map[int64]map[string]bool // из них не в счёт: код убрал из текста или текст стал неизвестен
+	// extQsExpr, extQsCols – сверх оракула (ext_qs_union.go): текст выражения схемы запроса из её текста (по UID) и
+	// выражения колонки (Колонка.Поля, по UID списка) → колонка
+	extQsExpr map[int64]string
+	extQsCols map[int64]extQsColRef
 	// extPropTitles – сверх оракула (ext_item_props.go): свойство элемента в нижнем регистре → как его написал код;
 	// extNames (ext_items.go) – элемент не из Form.xml → как его имя написал код
 	extPropTitles map[string]string
@@ -99,6 +103,9 @@ type Engine struct {
 	extCopyBack   bool             // обратная запись параметров по ссылке после вызова (ext_byref_ref.go)
 	extInWrite    int              // идёт запись формы: Записать() её обработчиков не пишет снова (ext_form_write.go)
 	extFound      map[int64]string // НайтиСтроки табличной части с неизвестными строками: массив → ТЧ (ext_found_rows.go)
+	// extAssumedBranch – глубина веток «Если», выбранных по допущению при проведении кодом.
+	extAssumedBranch int
+	extBaseEnums     map[Key2]base.Ref // значения перечислений из снимка для текущего прогона (ext_base_rows.go)
 	// extCur – текущая строка таблицы формы в переменной: ключ TsLoops (ext_cur_row.go)
 	extCur     map[TsLoopKey]bool
 	extStructs map[*base.Coll]bool // структуры, которые создал код (ext_struct_key.go)
@@ -200,6 +207,7 @@ type Engine struct {
 	MovOwnDoc                                                     bool // (base.Ext) Movements.Own
 	Entered                                                       [][]any
 	extRows                                                       *BaseData
+	extFoStore                                                    *FoStore     // (base.Ext) Movements.FoStore
 	RowSet                                                        *Set[string] // nil – None
 	MovConstTypes                                                 func(name string) []string
 	RetWant                                                       *RetWant // nil – None
@@ -526,7 +534,7 @@ func NewEngine(o Opts) *Engine {
 		e.MovInput, e.MovConstTypes, e.MovMetaOf, massume = mv.Input, mv.ConstTypes, mv.MetaOf, mv.Assume
 		e.MovOwnDoc = base.Ext && mv.Own
 		if base.Ext {
-			e.extRows = mv.Base
+			e.extRows, e.extFoStore = mv.Base, mv.FoStore
 		}
 	}
 	e.Entered = [][]any{}

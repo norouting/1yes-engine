@@ -781,6 +781,9 @@ func (e *Engine) QsMethod(c *base.Coll, key string, v []base.Value, st *base.Sta
 				q := dcvColl(x)
 				if q.Kind == "p:qsq" { // чьи колонки и выбираемые поля (ВыбираемыеПоля.Добавить)
 					e.dcvQsReg[dcvColl(base.Prop(q, "колонки", base.U, nil)).UID] = dcvQsOwner{q, nil}
+					if base.Ext { // и операторы (Операторы.Добавить: ext_qs_union.go)
+						e.dcvQsReg[dcvColl(base.Prop(q, "операторы", base.U, nil)).UID] = dcvQsOwner{q, nil}
+					}
 					for _, op := range dcrElems(dcvColl(base.Prop(q, "операторы", base.U, nil)).B) {
 						e.dcvQsReg[dcvColl(base.Prop(op, "выбираемыеполя", base.U, nil)).UID] = dcvQsOwner{q,
 							base.Prop(op, "\x00i", base.U, nil)}
@@ -796,6 +799,25 @@ func (e *Engine) QsMethod(c *base.Coll, key string, v []base.Value, st *base.Sta
 		return base.U
 	}
 	if strings.HasPrefix(c.Kind, "p:list:") {
+		if base.Ext { // объединение схемой (ext_qs_union.go)
+			if ref, ok := e.extQsCols[c.UID]; ok {
+				if got, ok := e.extQsColMethod(c, ref, key, v, st); ok {
+					return got
+				}
+			} else if (key == "добавить" || key == "add") && c.Kind == "p:list:qsop" {
+				if got, ok := e.extQsAddOp(c, x0, st); ok {
+					return got
+				}
+			} else if (key == "очистить" || key == "clear") && c.Kind == "p:list:qsexpr" && e.extQsClear(c, st) {
+				return nil
+			} else if (key == "добавить" || key == "add") && c.Kind == "p:list:qsexpr" && len(v) > 1 {
+				// Добавить(Выражение, Индекс): поле не в конец списка вывод не умеет
+				if n, ok := dcvInt(v[1]); !ok || n != int64(len(dcrElems(st.R(c)))) {
+					st.W(c).Partial = 1
+					return base.U
+				}
+			}
+		}
 		b := st.R(c)
 		d := dcrElems(b)
 		if key == "количество" || key == "count" {
@@ -1060,6 +1082,11 @@ func (e *Engine) dcvQsText(lst *base.Coll, st *base.State) base.Value {
 				return base.U
 			}
 			text = dcs.QsRender(text, fields, wheres, selects)
+			if base.Ext { // части – копии операторов в конце объединения (ext_qs_union.go)
+				if text, ok = e.extQsUnion(q, text, st); !ok {
+					return base.U
+				}
+			}
 			// таблица для помещения и выбор разрешённых, которые поставил код (СхемыЗапросов.Установить
 			// ПомещениеВоВременнуюТаблицу, УстановитьВыборкуРазрешенныхЗаписей)
 			head := base.Tuple{dcrGet(d, "таблицадляпомещения", base.U), dcrGet(d, "выбиратьразрешенные", base.U)}

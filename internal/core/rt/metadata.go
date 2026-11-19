@@ -169,6 +169,9 @@ func (e *Engine) MetaMember(path, key, text string) base.Value {
 		if v, ok := base.ObjPropEnums.Get(key); ok {
 			return &base.Sp{Kind: "sysenum", Name: v}
 		}
+		if base.Ext && (key == "режимзаписирегистра" || key == "registerwritemode") {
+			return &base.Sp{Kind: "sysenum", Name: "режимзаписирегистра"}
+		}
 		return base.U
 	}
 	if path == "" {
@@ -194,6 +197,16 @@ func (e *Engine) MetaMember(path, key, text string) base.Value {
 	}
 	own := e.metaRtOwn()
 	if len(parts) == 2 {
+		if base.Ext && parts[0] == "InformationRegister" && (key == "режимзаписи" || key == "writemode") {
+			if m := e.extMetaOf(parts[0], parts[1]); m != nil {
+				switch m.WriteMode {
+				case "Independent":
+					return &base.SysVal{Enum: "режимзаписирегистра", Name: "независимый"}
+				case "RecorderSubordinate":
+					return &base.SysVal{Enum: "режимзаписирегистра", Name: "подчинениерегистратору"}
+				}
+			}
+		}
 		if sub := base.Get(base.MetaSub, key, ""); sub != "" {
 			return metaRtSp(path + "#" + sub)
 		}
@@ -227,6 +240,9 @@ func (e *Engine) MetaMember(path, key, text string) base.Value {
 	}
 	if truthy(e.Sample) && (key == "синоним" || key == "synonym") {
 		return e.MetaSynonym(parts)
+	}
+	if base.Ext && (key == "тип" || key == "type") {
+		return e.extMetaType(parts) // (base.Ext) тип поля объекта метаданных: ext_meta_type.go
 	}
 	return base.U
 }

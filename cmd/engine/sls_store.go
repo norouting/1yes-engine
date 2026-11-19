@@ -96,14 +96,17 @@ type slsStore struct {
 	ents        []slsEnt
 	blocks      []slsBlk // nil – формат 1 (файл по одному)
 	byPath      map[string]int32
-	dat         *os.File
+	dat         io.ReaderAt
+	parent      *slsStore
+	deleted     map[string]bool
 
 	triOnce sync.Once
 	triErr  error
-	tri     *os.File
-	tris    []uint32 // триграммы по возрастанию
-	triOffs []int64  // начало списка кусков триграммы в tri; последний – конец
-	triZ    []uint64 // список сжат (бит на ключ); nil – индекс без сжатия
+	tri     io.ReaderAt
+	triSrc  io.ReaderAt // не nil – индекс читается отсюда кусками (снимок в S3), а не из dir/trigrams.idx
+	tris    []uint32    // триграммы по возрастанию
+	triOffs []int64     // начало списка кусков триграммы в tri; последний – конец
+	triZ    []uint64    // список сжат (бит на ключ); nil – индекс без сжатия
 	triBase int64
 	chunks  []int32 // кусок → файл (куски – по порядку файлов)
 
@@ -241,6 +244,10 @@ func slsQueryWords(p []byte, each func(uint32)) {
 
 // slsOpenStore – хранилище в каталоге dir.
 func slsOpenStore(dir string) (*slsStore, error) {
+	return slsOpenStoreData(dir, nil)
+}
+
+func slsOpenStoreData(dir string, data io.ReaderAt) (*slsStore, error) {
 	b, err := os.ReadFile(filepath.Join(dir, "files.idx"))
 	if err != nil {
 		return nil, err
@@ -307,8 +314,11 @@ func slsOpenStore(dir string) (*slsStore, error) {
 			}
 		}
 	}
-	if st.dat, err = os.Open(filepath.Join(dir, "files.dat")); err != nil {
-		return nil, err
+	st.dat = data
+	if data == nil {
+		if st.dat, err = os.Open(filepath.Join(dir, "files.dat")); err != nil {
+			return nil, err
+		}
 	}
 	return st, nil
 }
@@ -469,6 +479,9 @@ func (st *slsStore) dropCache() {
 // file – файл по пути от корня репо; нет – ok false.
 func (st *slsStore) file(path string) ([]byte, bool, error) {
 	i, ok := st.byPath[path]
+	if !ok && st.parent != nil && !st.deleted[path] {
+		return st.parent.file(path)
+	}
 	if !ok {
 		return nil, false, nil
 	}
@@ -478,14 +491,19 @@ func (st *slsStore) file(path string) ([]byte, bool, error) {
 
 func (st *slsStore) loadTri() error {
 	st.triOnce.Do(func() {
-		f, err := os.Open(filepath.Join(st.dir, "trigrams.idx"))
-		if err != nil {
-			st.triErr = err
-			return
+		f := st.triSrc
+		if f == nil {
+			file, err := os.Open(filepath.Join(st.dir, "trigrams.idx"))
+			if err != nil {
+				st.triErr = err
+				return
+			}
+			f = file
 		}
-		r := bufio.NewReaderSize(f, 1<<20)
+		// заголовок – потоком: длинное чтение bufio отдаёт источнику одним ReadAt, у S3 – одним Range
+		r := bufio.NewReaderSize(io.NewSectionReader(f, 0, 1<<62), 1<<20)
 		head := make([]byte, len(slsTriMagic)+8)
-		_, err = io.ReadFull(r, head)
+		_, err := io.ReadFull(r, head)
 		magic := string(head[:len(slsTriMagic)])
 		if err != nil || magic != slsTriMagic && magic != slsTriMagic3 {
 			st.triErr = fmt.Errorf("%s: индекс триграмм повреждён (или старого формата – пересобрать пакет)", st.dir)
@@ -693,6 +711,9 @@ func slsWild(p, t string) bool {
 // search – строки с query (git grep -F: «\n» делит запрос на несколько строк, годится любая) в файлах масок specs,
 // по порядку дерева; больше cfgGrepCap – первые cfgGrepCap и partial.
 func (st *slsStore) search(specs []string, query string) ([]slsHit, bool, error) {
+	if st.parent != nil {
+		return st.searchLayers(specs, query)
+	}
 	ids, pats, err := st.plan(specs, query)
 	if err != nil {
 		return nil, false, err
@@ -893,7 +914,32 @@ func slsBuildStore(clone, out string, procs int) error {
 		return err
 	}
 	defer cat.close()
+	k := 0
+	err = slsWriteStore(out, commit, procs, func() (string, []byte, bool, bool, error) {
+		if k == len(blobs) {
+			return "", nil, false, false, nil
+		}
+		b, err := cat.next()
+		if err != nil {
+			return "", nil, false, false, fmt.Errorf("cat-file %s: %w", blobs[k].path, err)
+		}
+		k++
+		return blobs[k-1].path, b, blobs[k-1].link, true, nil
+	})
+	if err != nil {
+		return err
+	}
+	return cat.close()
+}
 
+// slsWriteStore – хранилище в каталог out из файлов по порядку путей git (байтовому): next отдаёт путь, содержимое и
+// признак ссылки, ok false – файлы кончились. Собирает и пакет коммита (slsBuildStore), и слой снимка из архива
+// (snapshot_pack.go).
+func slsWriteStore(out, commit string, procs int,
+	next func() (path string, b []byte, link, ok bool, err error)) error {
+	if err := os.MkdirAll(out, 0o755); err != nil {
+		return err
+	}
 	dat, err := os.Create(filepath.Join(out, "files.dat"))
 	if err != nil {
 		return err
@@ -919,7 +965,7 @@ func slsBuildStore(clone, out string, procs int) error {
 		wg.Wait()
 		return out
 	}
-	ents := make([]slsEnt, len(blobs))
+	var ents []slsEnt
 	var blocks []slsBlk
 	var cur []byte     // блок, который собирается
 	var ready [][]byte // собранные блоки, ещё не записанные: последние len(ready) из blocks
@@ -969,23 +1015,35 @@ func slsBuildStore(clone, out string, procs int) error {
 	slot := make([]int32, 2*slsTriSpace)  // список кусков ключа + 1
 	var posts [][]byte
 	var chunks []uint32 // кусок → файл
-	const batch = 256
-	for from := 0; from < len(blobs); from += batch {
-		part := blobs[from:min(from+batch, len(blobs))]
-		for k := range part {
-			b, err := cat.next()
-			if err != nil {
-				return fmt.Errorf("cat-file %s: %w", part[k].path, err)
+	prev := ""
+	for {
+		if len(ready) >= max(procs, 1) {
+			if err := flush(); err != nil {
+				return err
 			}
-			id := uint32(from + k)
+		}
+		path, b, link, ok, err := next()
+		if err != nil {
+			return err
+		}
+		if !ok {
+			break
+		}
+		// порядок поиска по коду – порядок дерева git, он же байтовый порядок полных путей
+		if len(ents) > 0 && path <= prev {
+			return fmt.Errorf("файлы не по порядку путей: %q после %q", path, prev)
+		}
+		prev = path
+		{
+			id := uint32(len(ents))
 			// git grep по дереву читает только обычные файлы: ссылки и двоичные – не текст
-			text := !part[k].link && bytes.IndexByte(b[:min(len(b), slsBinaryHead)], 0) < 0
+			text := !link && bytes.IndexByte(b[:min(len(b), slsBinaryHead)], 0) < 0
 			big := len(b) >= min(slsBlock/2, slsHuge)
 			if big {
 				closeBlock()
 			}
-			ents[id] = slsEnt{path: part[k].path, blk: int32(len(blocks)), off: int64(len(cur)), size: int64(len(b)),
-				text: text}
+			ents = append(ents, slsEnt{path: path, blk: int32(len(blocks)), off: int64(len(cur)), size: int64(len(b)),
+				text: text})
 			if len(b) >= slsHuge {
 				if err := huge(b); err != nil {
 					return err
@@ -1023,17 +1081,9 @@ func slsBuildStore(clone, out string, procs int) error {
 				start = end
 			}
 		}
-		if len(ready) >= max(procs, 1) {
-			if err := flush(); err != nil {
-				return err
-			}
-		}
 	}
 	closeBlock()
 	if err := flush(); err != nil {
-		return err
-	}
-	if err := cat.close(); err != nil {
 		return err
 	}
 	if err := dw.Flush(); err != nil {

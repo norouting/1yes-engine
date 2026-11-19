@@ -71,7 +71,7 @@ func (e *Engine) linPart(part QPart, plin *py.Dict[string, *Dict], temps *py.Dic
 			bits, _ := x[1].(base.Tuple)
 			name, _ = bits[len(bits)-1].(string)
 		}
-		cols.Set(py.Lower(name), e.linExpr(x, scope, one, plin))
+		cols.Set(py.Lower(name), extLinCap(e.linExpr(x, scope, one, plin))) // (base.Ext) предел: ext_lineage_cap.go
 	}
 	var where []base.Tuple
 	for _, w := range linConj(part.Where) {
@@ -88,7 +88,7 @@ func (e *Engine) linPart(part QPart, plin *py.Dict[string, *Dict], temps *py.Dic
 				x = append(x, w)
 			}
 		}
-		cond = e.linExpr(x, scope, one, plin)
+		cond = extLinCap(e.linExpr(x, scope, one, plin))
 	}
 	return NewDict("rows", rows, "where", cond, "cols", cols)
 }

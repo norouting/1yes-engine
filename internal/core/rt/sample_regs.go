@@ -366,6 +366,10 @@ func (e *Engine) recsetEvent(ctx *base.ModuleCtx, key string, replace base.Value
 // регистра (стандартные, измерения, ресурсы, реквизиты – regUnloadCols) – пустыми значениями своих типов, Активность –
 // Истина; values – [(Имя, значение)] поверх (Загрузить, Прочитать). Метаданных нет – только values.
 func (e *Engine) RecrowNew(reg Key2, values []base.NV) *base.Coll {
+	return e.recrowNew(reg, values, false)
+}
+
+func (e *Engine) recrowNew(reg Key2, values []base.NV, keepNull bool) *base.Coll {
 	if e.recrowFields == nil {
 		e.recrowFields = map[Key2][]base.NV{}
 	}
@@ -389,8 +393,14 @@ func (e *Engine) RecrowNew(reg Key2, values []base.NV) *base.Coll {
 	for _, nv := range values {
 		low := py.Lower(nv.N)
 		cur, has := p.Get(low)
-		if nv.V == base.NULL && has {
+		if nv.V == base.NULL && has && !keepNull {
 			continue // NULL поле записи не принимает – пустое значение типа поля
+		}
+		if base.Ext && nv.V == nil && has && cur.V != nil && low != "активность" {
+			// (base.Ext) Неопределено поле одного типа приводит к пустому значению типа, как реквизит объекта
+			// (ext_attr_undef.go): ERP 2.6.1 пишет «НЕОПРЕДЕЛЕНО КАК ОбъектРасчетов» в движения ДС кассового ордера,
+			// в записи 1С – пустая ссылка; составной тип (пустого значения нет) – как раньше
+			continue
 		}
 		name := nv.N
 		if has {
@@ -678,9 +688,20 @@ func srDimsKey(r *py.Dict[string, base.Value], dims []string) []any {
 // непериодического – все записи. Условие – над полями записи. Другая периодичность, неизвестный параметр или условие –
 // NotKnown.
 func (e *Engine) BaseRegVt(s QSrc, reg Key2, params *py.Dict[string, base.Value], st *base.State) *qRows {
+	return e.baseRegVtRows(s, reg, params, st, nil)
+}
+
+// baseRegVtRows – общий расчёт виртуальной таблицы по переданным строкам.
+func (e *Engine) baseRegVtRows(s QSrc, reg Key2, params *py.Dict[string, base.Value], st *base.State, src *qRows) *qRows {
 	kind, vt := s.Meta.Kind, py.Lower(s.Meta.Sub)
 	what := baseVt[Key2{kind, vt}]
-	m := e.metaRtOf(kind, e.MetaProper(kind, reg[1], reg[1]))
+	name := e.MetaProper(kind, reg[1], reg[1])
+	var m *meta.Meta
+	if src != nil {
+		m = e.extMetaOf(kind, name) // данные базы используют метаданные режима движений
+	} else {
+		m = e.metaRtOf(kind, name)
+	}
 	var dims, res []string
 	if m != nil {
 		for n, a := range m.Attrs.All() {
@@ -692,7 +713,9 @@ func (e *Engine) BaseRegVt(s QSrc, reg Key2, params *py.Dict[string, base.Value]
 			}
 		}
 	}
-	src := e.BaseRegSrc(reg)
+	if src == nil {
+		src = e.BaseRegSrc(reg)
+	}
 	cols, rows := src.Cols, src.Rows
 	slots := map[string][]string{"bal": {"at", "cond"}, "turn": {"start", "end", "per", "cond"},
 		"last": {"at", "cond"}, "first": {"at", "cond"}, "balturn": {"start", "end", "per", "method", "cond"}}[what]

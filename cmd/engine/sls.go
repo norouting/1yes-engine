@@ -21,6 +21,9 @@
 //	POST /scenario {repository_id, object, ...поля run_scenario} – сводка сценария; unpack_sec – раскладка пакета этим
 //	                запросом, из неё download_sec – скачивание (0 – экземпляр уже тёплый), took_sec – весь запрос;
 //	                files и searches – чтения файлов и поиски по коду сценария, file_sec и search_sec – их время;
+//	POST /scenario с X-Engine-Config или полем engine_config – то же по снимкам конфигурации (snapshot_api.go): слои
+//	                и подписанные ссылки на них, пара snapshots base/version – отчёт «до/после»;
+//	POST /pack {mode, id, version, source, layers, out} – слой снимка из архива выгрузки (snapshot_pack.go);
 //	POST /warm {repository_id} – только раскладка: прогрев экземпляра до первого сценария;
 //	POST /check {..., shard} – доля раздачи тяжёлого отчёта (check_shard.go): пакет – на коммите графа сборщика;
 //	POST /check {..., offload} – весь отчёт или сценарий сборщика, у которого машина занята (check_offload.go);
@@ -200,7 +203,8 @@ func (p *slsPacks) stats() slsStats {
 // slsRequest – тело ручек: конфигурация и поля сценария run_scenario.
 type slsRequest struct {
 	mcpArgs
-	RepositoryID string `json:"repository_id"`
+	RepositoryID string      `json:"repository_id"`
+	EngineConfig *snapConfig `json:"engine_config"` // снимки конфигурации (snapshot_api.go), то же, что X-Engine-Config
 }
 
 var errNoPack = errors.New("нет пакета конфигурации")
@@ -239,9 +243,7 @@ func slsMain(argv []string) int {
 		return flowsFail(2, slsUsage)
 	}
 	baked, bucket, src := os.Getenv("ENGINE_SLS_BAKED"), os.Getenv("ENGINE_SLS_BUCKET"), os.Getenv("ENGINE_SLS_PACKS")
-	if baked == "" && bucket == "" && src == "" {
-		return flowsFail(1, "нет ENGINE_SLS_BAKED, ENGINE_SLS_BUCKET или ENGINE_SLS_PACKS – откуда брать пакеты конфигураций")
-	}
+	// без пакетов – универсальный экземпляр: конфигурации только снимками из запроса (engine_config)
 	// продукт: с поведением сверх оракула (base/ext.go); ENGINE_SLS_EXT=0 – без него, как у engine chat serve (экземпляр
 	// для run_scenario чата, chat_offload.go)
 	base.Ext = os.Getenv("ENGINE_SLS_EXT") != "0"
@@ -258,6 +260,11 @@ func slsMain(argv []string) int {
 		}
 	}
 	mux := http.NewServeMux()
+	snap, err := registerSnapshotAPI(mux, s.procs)
+	if err != nil {
+		return flowsFail(1, err.Error())
+	}
+	s.snap = snap
 	mux.HandleFunc("GET /health", func(w http.ResponseWriter, _ *http.Request) { _, _ = w.Write([]byte("ok")) })
 	mux.HandleFunc("POST /scenario", s.slsScenario)
 	mux.HandleFunc("POST /warm", s.slsWarm)
@@ -272,7 +279,7 @@ func slsMain(argv []string) int {
 		mux.HandleFunc("/debug/pprof/", pprof.Index)
 		mux.HandleFunc("/debug/pprof/profile", pprof.Profile)
 	}
-	addr := ":" + envOr("PORT", "8080")
+	addr := envOr("ENGINE_SLS_LISTEN", ":"+envOr("PORT", "8080"))
 	log.Printf("engine sls: %s, пакеты %s %s%s, диск %s, base.Ext %v", addr, baked, bucket, src, s.sls.root, base.Ext)
 	srv := &http.Server{Addr: addr, Handler: mux, ReadHeaderTimeout: 10 * time.Second}
 	if err := srv.ListenAndServe(); err != nil {
@@ -760,6 +767,10 @@ func (s *checkServer) slsScenario(w http.ResponseWriter, r *http.Request) {
 	q, msg := slsRead(w, r)
 	if msg != "" {
 		s.cfgFail(w, http.StatusBadRequest, msg)
+		return
+	}
+	if h := r.Header.Get(snapConfigHeader); (h != "" || q.EngineConfig != nil) && s.snap != nil {
+		s.snap.serveConfig(w, h, q) // конфигурация – снимки по ссылкам вызывающего
 		return
 	}
 	id := q.RepositoryID

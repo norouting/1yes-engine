@@ -1352,6 +1352,9 @@ func (t *Trace) raise0(text OptStr, line int) {
 	if t.eng.Tries != 0 {
 		d.Set("caught", true)
 	}
+	if t.eng.extAssumedBranch != 0 {
+		d.Set("assumed", true)
+	}
 	t.event("raise", line, d, nil)
 }
 

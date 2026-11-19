@@ -21,7 +21,11 @@ func init() {
 	}
 	switch os.Args[1] {
 	case "version", "--version":
-		fmt.Println("engine 0.3.1 (039b634a3db2)")
+		rev := buildCommit // коммит 1yes-engine, из которого собран файл (-ldflags -X main.buildCommit)
+		if rev == "" {
+			rev = "без метки сборки"
+		}
+		fmt.Printf("engine 0.3.1 (%.12s)\n", rev)
 	case "license", "--license":
 		fmt.Print(aboutLicense)
 	default:

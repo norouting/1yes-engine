@@ -47,7 +47,7 @@ func (e *Engine) extQsText(q *base.Coll, st *base.State) base.Value {
 }
 
 // extTempTables – Для Каждого ВременнаяТаблица Из МенеджерВременныхТаблиц.Таблицы: временные таблицы менеджера, когда
-// все известны (как Таблицы.Количество) → [ТаблицаМенеджераВременныхТаблиц {ПолноеИмя}] | ok = false – неизвестно.
+// все известны (как Таблицы.Количество).
 func (e *Engine) extTempTables(tables *base.Coll, st *base.State) ([]base.Value, bool) {
 	mgr := mvItem(mvProps(st.R(tables)), "\x00mgr")
 	var temps *py.Dict[string, *QKnown]
@@ -65,14 +65,29 @@ func (e *Engine) extTempTables(tables *base.Coll, st *base.State) ([]base.Value,
 		return nil, false
 	}
 	out := []base.Value{}
-	for _, k := range temps.Keys() {
+	for k, known := range temps.All() {
 		name := k
 		if n, ok := e.extTemps[k]; ok {
 			name = n
 		}
-		out = append(out, e.Rt().Pobj("temptable", []base.NV{{N: "ПолноеИмя", V: name}}, false))
+		out = append(out, e.extTempTable(name, known))
 	}
 	return out, true
+}
+
+// extTempTable – таблица менеджера и колонки результата, включая пустую таблицу.
+func (e *Engine) extTempTable(name string, known *QKnown) *base.Coll {
+	rt := e.Rt()
+	cols := []base.Value{}
+	if known != nil {
+		for _, raw := range known.Cols {
+			col := raw.(base.Tuple)
+			name := col[1].(string)
+			cols = append(cols, rt.Pobj("tempcol", []base.NV{{N: "Имя", V: name}}, false))
+		}
+	}
+	return rt.Pobj("temptable", []base.NV{{N: "ПолноеИмя", V: name},
+		{N: "Колонки", V: rt.Plist("tempcol", cols, known == nil, false)}}, false)
 }
 
 // extTempNamed – временная таблица into, которую поместил пакет: ПолноеИмя у обхода Таблицы – как в запросе

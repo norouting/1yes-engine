@@ -22,11 +22,12 @@ import (
 )
 
 // BaseData – данные базы прогона (Movements.Base, у Engine – extRows): объекты по ссылке, таблицы целиком и
-// константы; Asked – что прогон читал, а в данных нет.
+// константы. Табличная часть документа – массив строк рядом с реквизитами. Asked – чего не хватило прогону.
 type BaseData struct {
 	objs   map[string]map[string]*Dict // тип ссылки («справочникссылка.имя») → ид → {реквизит в нижнем регистре: значение}
 	tables map[string][]*Dict          // «справочник.имя», «регистрсведений.имя» (нижний регистр) → записи
 	consts map[string]any              // имя константы (нижний регистр) → значение
+	predef map[Key2]string             // (тип ссылки, имя предопределённых данных) → ид
 	own    string                      // ид проводимого документа
 	mu     sync.Mutex
 	names  map[string]string          // тип ссылки → «Справочник.Имя» (как в данных)
@@ -44,7 +45,7 @@ func NewBaseData(d *Dict) *BaseData {
 	}
 	b := &BaseData{objs: map[string]map[string]*Dict{}, tables: map[string][]*Dict{}, consts: map[string]any{},
 		askObj: map[string]map[string]bool{}, askTab: map[string]bool{}, askCon: map[string]string{},
-		names: map[string]string{}, rows: map[string]*qRows{}}
+		names: map[string]string{}, rows: map[string]*qRows{}, predef: map[Key2]string{}}
 	own, _ := dictGet(d, "own").(string)
 	b.own = py.Lower(own)
 	if objs, ok := dictGet(d, "objects").(*Dict); ok {
@@ -63,6 +64,7 @@ func NewBaseData(d *Dict) *BaseData {
 						low.Set(py.Lower(k), v)
 					}
 					m[py.Lower(id)] = low
+					b.addPredef(rt, id, low)
 				}
 			}
 			b.objs[rt] = m
@@ -70,6 +72,7 @@ func NewBaseData(d *Dict) *BaseData {
 	}
 	if tabs, ok := dictGet(d, "tables").(*Dict); ok {
 		for name, x := range tabs.All() {
+			refType := extBaseRefType(name)
 			var rows []*Dict
 			for _, r := range anyList(x) {
 				if row, ok := r.(*Dict); ok {
@@ -78,6 +81,11 @@ func NewBaseData(d *Dict) *BaseData {
 						low.Set(py.Lower(k), v)
 					}
 					rows = append(rows, low)
+					if refType != "" {
+						ref, _ := dictGet(low, "ссылка").(*Dict)
+						id, _ := dictGet(ref, "ref").(string)
+						b.addPredef(refType, id, low)
+					}
 				}
 			}
 			b.tables[py.Lower(name)] = rows
@@ -91,6 +99,19 @@ func NewBaseData(d *Dict) *BaseData {
 	return b
 }
 
+func (b *BaseData) addPredef(typ, id string, attrs *Dict) {
+	name, _ := dictGet(attrs, "имяпредопределенныхданных").(string)
+	if name == "" || id == "" || dictGet(attrs, "предопределенный") != true {
+		return
+	}
+	key := Key2{typ, py.Lower(name)}
+	id = py.Lower(id)
+	if old, ok := b.predef[key]; ok && old != id {
+		id = "" // неоднозначное соответствие в снимке
+	}
+	b.predef[key] = id
+}
+
 // For – те же данные базы для прогона документа own: свой учёт того, чего в данных нет (данные – общие, только
 // чтение: прогоны документов идут параллельно).
 func (b *BaseData) For(own string) *BaseData {
@@ -100,9 +121,21 @@ func (b *BaseData) For(own string) *BaseData {
 	for k, v := range b.names {
 		names[k] = v
 	}
-	return &BaseData{objs: b.objs, tables: b.tables, consts: b.consts, own: py.Lower(own), names: names,
+	return &BaseData{objs: b.objs, tables: b.tables, consts: b.consts, predef: b.predef, own: py.Lower(own), names: names,
 		askObj: map[string]map[string]bool{}, askTab: map[string]bool{}, askCon: map[string]string{},
 		rows: map[string]*qRows{}}
+}
+
+// predefEqual – сравнение ссылки по идентификатору и предопределённой ссылки одного типа на данных снимка.
+func (b *BaseData) predefEqual(a, c *base.Ref) (bool, bool) {
+	if a.Kind == "filled" {
+		a, c = c, a
+	}
+	if a.Kind != "predef" || c.Kind != "filled" || c.Name == "" || a.Type != c.Type {
+		return false, false
+	}
+	id := b.predef[Key2{a.Type, a.Name}]
+	return id == c.Name, id != ""
 }
 
 // Asked – что прогон читал из базы, а в данных этого нет: {"objects": {«Справочник.Имя»: [ид]}, "tables": [«Вид.Имя»],
@@ -215,6 +248,21 @@ func (e *Engine) extBaseValue(raw any, types []string, key string) base.Value {
 		}
 		return base.U
 	}
+	if s, ok := raw.(string); ok && len(types) == 1 &&
+		strings.HasPrefix(strings.TrimPrefix(types[0], "cfg:"), "EnumRef.") {
+		cacheKey := Key2{types[0], s}
+		if ref, found := e.extBaseEnums[cacheKey]; found {
+			return &ref // как при Convert: отдельная ссылка на то же перечисление
+		}
+		value := e.Convert(raw, types, key)
+		if ref, ok := value.(*base.Ref); ok && ref.Kind == "enum" {
+			if e.extBaseEnums == nil {
+				e.extBaseEnums = make(map[Key2]base.Ref)
+			}
+			e.extBaseEnums[cacheKey] = *ref
+		}
+		return value
+	}
 	return e.Convert(raw, types, key)
 }
 
@@ -265,6 +313,13 @@ func (e *Engine) extBaseObj(r *base.Ref) *Dict {
 	if r.Name == b.own {
 		return nil // проводимый документ – в данных прогона
 	}
+	e.extBaseAskObj(r)
+	return nil
+}
+
+// extBaseAskObj – запрос объекта целиком, включая его табличные части.
+func (e *Engine) extBaseAskObj(r *base.Ref) {
+	b := e.extRows
 	name, _, _ := e.extBaseObjName(r.Type)
 	b.mu.Lock()
 	if b.askObj[name] == nil {
@@ -272,7 +327,6 @@ func (e *Engine) extBaseObj(r *base.Ref) *Dict {
 	}
 	b.askObj[name][r.Name] = true
 	b.mu.Unlock()
-	return nil
 }
 
 // extBaseAttrTypes – типы реквизита attr (нижний регистр, без синонимов) объекта метаданных m; стандартный – свои.
@@ -443,4 +497,26 @@ func (e *Engine) extBaseAskTable(name string) {
 	b.mu.Lock()
 	b.askTab[name] = true
 	b.mu.Unlock()
+}
+
+// extBaseSlice – срез переданного регистра по его основной таблице. Отбор и дата применяются общим расчётом;
+// непереданная таблица попадает в Asked, как при прямом запросе к регистру.
+func (e *Engine) extBaseSlice(s QSrc, params *py.Dict[string, base.Value], st *base.State) *qRows {
+	if s.Meta.Kind != "InformationRegister" {
+		return nil
+	}
+	what := baseVt[Key2{s.Meta.Kind, py.Lower(s.Meta.Sub)}]
+	if what != "last" && what != "first" {
+		return nil
+	}
+	main := *s
+	main.Meta.Sub = ""
+	main.Meta.Args = false
+	main.Params = nil
+	src := e.extBaseSrc(&main)
+	if src == nil {
+		return nil
+	}
+	reg := Key2{s.Meta.Kind, py.Lower(e.MetaProper(s.Meta.Kind, py.Lower(s.Meta.Name), s.Meta.Name))}
+	return e.baseRegVtRows(s, reg, params, st, src)
 }

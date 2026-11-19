@@ -187,6 +187,9 @@ type Movements struct {
 	Own bool
 	// Base – (base.Ext) данные базы прогона (engine repost --base): объекты по идентификатору и таблицы, ext_base_rows.go
 	Base *BaseData
+	// FoStore – (base.Ext) где хранится функциональная опция и с чем связаны параметры функциональных опций
+	// (ext_fo_params.go); nil – не функция.
+	FoStore *FoStore
 }
 
 // MayKey – ключ procs._MAY_CHANGE: (id(Proc), номер параметра).

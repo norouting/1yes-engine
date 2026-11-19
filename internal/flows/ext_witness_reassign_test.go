@@ -19,7 +19,8 @@ func TestExtWitnessReassign(t *testing.T) {
 	saved := base.Ext
 	defer func() { base.Ext = saved }()
 	base.Ext = true
-	// второй Возврат убран: результат – третий поиск, а не второй
+	// второй Возврат убран: результат – третий поиск, а не второй; Неопределено в строковом реквизите – пустая
+	// строка (core/rt/ext_attr_undef.go)
 	mod := func(ret string) string {
 		return "&НаСервере\nПроцедура ПриСозданииНаСервере(Отказ, СтандартнаяОбработка)\n" +
 			"\tОбъект.Вид = Активность();\nКонецПроцедуры\n\n&НаСервере\nФункция Активность()\n" +
@@ -50,7 +51,7 @@ func TestExtWitnessReassign(t *testing.T) {
 	for _, x := range got {
 		label := pstr(mustGet(x, "label"))
 		hit = hit || strings.Contains(label, "Поиск(2) = заполнено") && strings.Contains(label, "Поиск(1) = пусто") &&
-			strings.Contains(string(canon.Encode(mustGet(x, "changes"))), `"a":"заполнено","b":"Неопределено"`)
+			strings.Contains(string(canon.Encode(mustGet(x, "changes"))), `"a":"заполнено","b":"«»"`)
 	}
 	if !hit {
 		t.Errorf("нет «при X», где срабатывает убранный Возврат\n%s", canon.Encode(got))

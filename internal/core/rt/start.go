@@ -2055,6 +2055,7 @@ func (e *Engine) WriteObject(st *base.State, full bool, params base.Value, mode 
 // ObjectEvent – object_event: Обработчик события модуля объекта (Отказ – первый параметр) на этом пути, затем – с
 // фактами конфигурации (facts["subscriptions"], вне примера) – подписки на это событие → (путь, Отказ).
 func (e *Engine) ObjectEvent(st *base.State, keys []string, vals []base.Value) (*base.State, base.Value) {
+	checkRaise := e.Exact || e.extCodePosting() && keys[0] == "передзаписью"
 	ctx := e.Module("object", e.Meta.Kind, startModName(e.Meta.Name))
 	key := ""
 	for _, k := range keys {
@@ -2090,13 +2091,13 @@ func (e *Engine) ObjectEvent(st *base.State, keys []string, vals []base.Value) (
 			}
 		}()
 		st.Pop()
-		if e.raised(n0) {
+		if checkRaise && e.raised(n0) {
 			cancel = true
 		}
 	}
 	if !truthy(e.Sample) && truthy(dictGet(e.Facts, "subscriptions")) && cancel != true {
 		st, cancel = e.subscriptionsEvent(st, keys, append([]base.Value{cancel}, vals[1:]...), true)
-		if e.raised(n0) {
+		if checkRaise && e.raised(n0) {
 			cancel = true
 		}
 	}

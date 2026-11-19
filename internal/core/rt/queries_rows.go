@@ -310,10 +310,14 @@ func (e *Engine) qPartRows(part QPart, params *py.Dict[string, base.Value], st *
 		if c[0] == "star" {
 			for _, sg := range srcs {
 				if c[1] == nil || sg.s.Alias == c[1] {
-					if sg.got == nil {
+					var cols [][2]string
+					if sg.got != nil {
+						cols = sg.got.Cols
+					} else if cols = e.extStarCols(sg.s); cols == nil || len(envs) > 0 {
+						// (base.Ext) строк нет – колонки по метаданным: ext_star_cols.go
 						panic(&base.NotKnown{}) // колонки таблицы базы неизвестны
 					}
-					for _, col := range sg.got.Cols {
+					for _, col := range cols {
 						items = append(items, qItem{col[1], base.Tuple{"path", base.Tuple{sg.s.Alias, col[0]}}})
 					}
 				}
@@ -1261,6 +1265,11 @@ func (e *Engine) qCmp(op string, a, b base.Value) base.Value {
 	}
 	ra, aok := a.(*base.Ref)
 	rb, bok := b.(*base.Ref)
+	if base.Ext && e.extRows != nil && aok && bok && (op == "=" || op == "<>") {
+		if equal, known := e.extRows.predefEqual(ra, rb); known {
+			return equal == (op == "=")
+		}
+	}
 	if (op == "=" || op == "<>") && aok && bok && ra.Kind == "filled" && rb.Kind == "filled" &&
 		(e.qAssumedRefs[ra] || e.qAssumedRefs[rb]) && !(base.Ext && ra.Name != "" && rb.Name != "") {
 		return (ra == rb) == (op == "=") // объект «пустой базы» (q_assumed_objs) – только своя ссылка

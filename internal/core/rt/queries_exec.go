@@ -96,7 +96,8 @@ type qPlanStep struct {
 
 // qByRows – тело QByRows (q_by_rows).
 func (e *Engine) qByRows(c *base.Coll, key string, st *base.State) base.Value {
-	if e.Track || qMidKey(key) {
+	mid := extQueryMid(key) // (base.Ext) с промежуточными данными – тоже по строкам: ext_query_mid.go
+	if e.Track || qMidKey(key) && !mid {
 		return nil
 	}
 	text, isStr := qText(c, st)
@@ -134,6 +135,9 @@ func (e *Engine) qByRows(c *base.Coll, key string, st *base.State) base.Value {
 	for _, s := range dcs.Statements(text) {
 		stmt, own := s.Text, s.Strings
 		if s.Drop {
+			if mid {
+				return nil // (base.Ext) результат УНИЧТОЖИТЬ с промежуточными данными не сверен с 1С – как прежде
+			}
 			m := qReDropName.Search(stmt)
 			if m != nil {
 				names.Discard(py.Lower(m.Group(1)))
@@ -177,6 +181,9 @@ func (e *Engine) qByRows(c *base.Coll, key string, st *base.State) base.Value {
 		}
 		if sel.Into != "" {
 			names.Add(py.Lower(sel.Into))
+			if base.Ext {
+				e.extTempNamed(sel.Into) // (base.Ext) ПолноеИмя у обхода Таблицы – как в запросе (ext_query.go)
+			}
 		}
 		plan = append(plan, qPlanStep{sel: sel, cut: cut})
 	}
@@ -216,7 +223,7 @@ func (e *Engine) qByRows(c *base.Coll, key string, st *base.State) base.Value {
 			}
 		}
 		if step.unk {
-			out = append(out, e.MovLinPut(e.qUnknownResult(x), lin))
+			out = append(out, e.MovLinPut(e.qUnknownResult(extMidStmt(x, mid)), lin))
 			continue
 		}
 		var known *QKnown
@@ -239,7 +246,7 @@ func (e *Engine) qByRows(c *base.Coll, key string, st *base.State) base.Value {
 					e.QRows.Delete(py.Lower(sel.Into))
 					lost.Add(py.Lower(sel.Into))
 				}
-				out = append(out, e.MovLinPut(e.qUnknownResult(x), lin))
+				out = append(out, e.MovLinPut(e.qUnknownResult(extMidStmt(x, mid)), lin))
 				continue
 			}
 			if e.QLastExecPartial {
@@ -264,7 +271,10 @@ func (e *Engine) qByRows(c *base.Coll, key string, st *base.State) base.Value {
 			}
 		}
 		res := e.QResult(x, params, st, known, false)
-		if known != nil && len(known.Taint) > 0 && x.Into == "" {
+		if mid && x.Into != "" {
+			res = e.extMidResult(x, params, st) // (base.Ext) ПОМЕСТИТЬ – строки временной таблицы
+		}
+		if known != nil && len(known.Taint) > 0 && extMidStmt(x, mid).Into == "" {
 			res.B.P().Set("\x00assumed", base.H(known.Taint))
 		}
 		if spec, ok := step.cut.(*Dict); ok {
@@ -292,7 +302,7 @@ func (e *Engine) qByRows(c *base.Coll, key string, st *base.State) base.Value {
 		e.MovLinOut(c, tlin, st)
 	}
 	if qExecKey(key) {
-		return out[len(out)-1]
+		return out[extExecLast(len(out), func(i int) bool { return got[i].Drop })] // (base.Ext) без УНИЧТОЖИТЬ
 	}
 	return e.Rt().NewColl("array", &base.List{V: out}, base.Bool8(tail), false)
 }
@@ -332,7 +342,7 @@ func (e *Engine) qExec(c *base.Coll, key string, st *base.State) base.Value {
 	}
 	if qExecKey(key) {
 		if len(results) > 0 {
-			return results[len(results)-1]
+			return results[extExecLastText(text, len(results))] // (base.Ext) без УНИЧТОЖИТЬ: ext_exec_last.go
 		}
 		return base.U
 	}
@@ -1074,7 +1084,13 @@ func (e *Engine) qSrc(s QSrc, params *py.Dict[string, base.Value], st *base.Stat
 		}
 		return out
 	}
-	if meta && e.extRows != nil {
+	if meta && base.Ext && e.extRows != nil {
+		if got := e.extBaseLinkedRows(s, part, params, st); got != nil {
+			return got
+		}
+		if got := e.extBaseSlice(s, params, st); got != nil {
+			return got
+		}
 		if got := e.extBaseSrc(s); got != nil {
 			return got // (base.Ext) таблица из данных базы: ext_base_rows.go
 		}
