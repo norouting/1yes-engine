@@ -818,8 +818,8 @@ func (p *qp) prefix() base.Tuple {
 		}
 		fail()
 	}
-	if x.k != tID || qstop[x.kw] {
-		fail()
+	if x.k != tID || qstop[x.kw] && !(base.Ext && isOp(p.peek(0), ".")) {
+		fail() // (base.Ext) слово запроса перед точкой – имя: псевдоним «Итоги» ERP 2.6 (ext_kw_alias_test.go)
 	}
 	switch x.kw {
 	case "not":
@@ -984,6 +984,9 @@ var (
 // qkey – ключ (stmt, tuple(strings)).
 func qkey(stmt string, strs []string) string {
 	var b strings.Builder
+	if base.Ext {
+		b.WriteByte('x') // (base.Ext) разбор зависит от режима: prefix
+	}
 	b.WriteString(strconv.Itoa(len(stmt)))
 	b.WriteByte(':')
 	b.WriteString(stmt)

@@ -1889,6 +1889,7 @@ func (e *Engine) MovFinish(st *base.State) {
 	}
 	for _, x := range e.MovOut {
 		if dictGet(x, "written") != false {
+			e.extMovAssumedWritten(x) // (base.Ext) записанный, но пропущенный допущением: ext_mov_assumed.go
 			continue
 		}
 		reg, _ := dictGet(x, "register").(string)

@@ -460,12 +460,37 @@ func (e *Engine) extBaseSrc(s QSrc) *qRows {
 	ec := extBaseCols(cols, m, name)
 	out := &qRows{Cols: cols, Rows: make([]any, 0, len(rows))}
 	for _, r := range rows {
-		out.Rows = append(out.Rows, e.extBaseRow(r, ec, nil))
+		row := e.extBaseRow(r, ec, nil)
+		if kind == "AccumulationRegister" {
+			if v, ok := row.Get("виддвижения"); ok {
+				row.Set("виддвижения", e.extBaseMoveKind(v))
+			}
+		}
+		out.Rows = append(out.Rows, row)
 	}
 	b.mu.Lock()
 	b.rows[low] = out
 	b.mu.Unlock()
 	return &qRows{Cols: out.Cols, Rows: out.Rows}
+}
+
+// extBaseMoveKind – ВидДвижения записи регистра накопления из данных базы (строка «Приход» или «Расход») – значение
+// системного перечисления, как ЗНАЧЕНИЕ(ВидДвиженияНакопления.Приход): по нему остатки и обороты (baseRegVtRows)
+// различают приход и расход; другое – как есть.
+func (e *Engine) extBaseMoveKind(v base.Value) base.Value {
+	s, ok := v.(string)
+	if !ok {
+		return v
+	}
+	low := py.Lower(s)
+	if low != "приход" && low != "расход" && low != "receipt" && low != "expense" {
+		return v
+	}
+	g, ok := e.Globals["виддвижениянакопления"].(*base.Sp)
+	if !ok || g.Kind != "sysenum" {
+		return v
+	}
+	return e.Member(g, low, s, nil)
 }
 
 // extBaseConst – значение константы name из данных базы (ok) в типах константы; нет в данных – !ok и в Asked.
@@ -499,14 +524,16 @@ func (e *Engine) extBaseAskTable(name string) {
 	b.mu.Unlock()
 }
 
-// extBaseSlice – срез переданного регистра по его основной таблице. Отбор и дата применяются общим расчётом;
-// непереданная таблица попадает в Asked, как при прямом запросе к регистру.
+// extBaseSlice – виртуальная таблица переданного регистра по его основной таблице: срез регистра сведений, остатки и
+// обороты регистра накопления (ERP 2.6, расчёт амортизации ОС: остатки СтоимостьОС и АмортизацияОС на начало
+// месяца). Отбор и дата применяются общим расчётом; непереданная таблица попадает в Asked, как при прямом запросе
+// к регистру.
 func (e *Engine) extBaseSlice(s QSrc, params *py.Dict[string, base.Value], st *base.State) *qRows {
-	if s.Meta.Kind != "InformationRegister" {
-		return nil
-	}
 	what := baseVt[Key2{s.Meta.Kind, py.Lower(s.Meta.Sub)}]
-	if what != "last" && what != "first" {
+	switch {
+	case s.Meta.Kind == "InformationRegister" && (what == "last" || what == "first"):
+	case s.Meta.Kind == "AccumulationRegister" && what != "":
+	default:
 		return nil
 	}
 	main := *s
