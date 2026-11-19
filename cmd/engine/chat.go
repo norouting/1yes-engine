@@ -26,7 +26,8 @@
 // /ext/chat с этим токеном (вход снаружи через ingress теста, прод-чат).
 // ENGINE_CHAT_MCP_URL и ENGINE_CHAT_MCP_TOKEN – MCP templatize (grep, glob, read и др. по всей конфигурации).
 // ENGINE_CHAT_MCP_VALIDATE_URL (+ ENGINE_CHAT_MCP_ENV) – ручка /mcp: инструменты общего чата внешнему агенту по
-// MCP-токенам graph-builder на все графы (клиентские – нет).
+// MCP-токенам graph-builder на все графы (клиентские – нет); ENGINE_CHAT_CLIENT_MCP_URL – MCP исполнителя для
+// конфигурации клиента, его называет отказ клиентскому токену.
 // ask с ENGINE_CHAT_DEEP=1 – глубокий режим для замеров: ENGINE_CHAT_TURNS ходов (100), ENGINE_CHAT_CALLS вызовов (400),
 // контекст хода до ENGINE_CHAT_PROMPT токенов (300000), не больше ENGINE_CHAT_COST долларов на вопрос (4), без
 // предела по времени. Объект «-» – общий чат без объекта страницы (7 инструментов, объекты модель находит сама).
@@ -163,6 +164,7 @@ func chatMain(argv []string) int {
 		if u := os.Getenv("ENGINE_CHAT_MCP_VALIDATE_URL"); u != "" { // /mcp – инструменты общего чата внешнему агенту
 			s.MCPAuth = &chat.MCPAuth{ValidateURL: u, Env: envOr("ENGINE_CHAT_MCP_ENV", "dev"), TTL: 10 * time.Minute,
 				Client: &http.Client{Timeout: 5 * time.Second}}
+			s.ClientMCP = os.Getenv("ENGINE_CHAT_CLIENT_MCP_URL")
 		}
 		if s.MCP != nil {
 			log.Printf("engine chat: MCP templatize %s, инструментов %d (ошибка: %v)", s.MCP.URL, len(s.MCP.Tools()),

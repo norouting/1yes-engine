@@ -34,6 +34,9 @@ type Server struct {
 	Daily    int           // вопросов в сутки на сервис (защита от расхода на модель), 0 – без предела
 	MCP      *MCP          // инструменты templatize по всей конфигурации; nil – нет
 	MCPAuth  *MCPAuth      // HTTP-MCP общего чата (/mcp) для внешнего агента; nil – ручки нет
+	// ClientMCP – адрес MCP исполнителя для конфигурации клиента, его называет отказ /mcp токену без всех графов
+	// (ENGINE_CHAT_CLIENT_MCP_URL); "" – отказ без адреса
+	ClientMCP string
 	Code     string        // инструменты кода общего чата (Env.Code): grep – grep, glob, read templatize; чату страницы – с Page
 	// General – агент общего чата (вопрос без объекта страницы, продуктовый чат): глубокий режим, своё рассуждение и
 	// своя очередь GeneralParallel – долгие вопросы не держат слоты чата страницы; nil – Agent и Parallel
@@ -268,8 +271,11 @@ func (s *Server) mcp(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if !allowed {
-		http.Error(w, "invalid token or no access: MCP общего чата – только токенам на все графы; исполнитель "+
-			"для конфигурации клиента – <адрес облака>/engine/mcp", http.StatusUnauthorized)
+		msg := "invalid token or no access: MCP общего чата – только токенам на все графы"
+		if s.ClientMCP != "" {
+			msg += "; исполнитель для конфигурации клиента – " + s.ClientMCP
+		}
+		http.Error(w, msg, http.StatusUnauthorized)
 		return
 	}
 	var req struct {

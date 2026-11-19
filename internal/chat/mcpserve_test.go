@@ -106,7 +106,7 @@ func TestMCPAuthAllGraphsOnly(t *testing.T) {
 			t.Errorf("%s: %v %v, ждали %v", token, got, err, want)
 		}
 	}
-	s := &Server{MCPAuth: a}
+	s := &Server{MCPAuth: a, ClientMCP: "https://cloud.example/engine/mcp"}
 	rec := httptest.NewRecorder()
 	r := httptest.NewRequest(http.MethodPost, "/mcp?repository_id=client1", strings.NewReader(`{}`))
 	r.Header.Set("Authorization", "Bearer клиент")
