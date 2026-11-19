@@ -733,6 +733,7 @@ func (e *Engine) baseRegVtRows(s QSrc, reg Key2, params *py.Dict[string, base.Va
 		cm[c[0]] = true
 	}
 	scope := []base.QScope{{Alias: "\x00r", Cols: cm}}
+	var tie *extVtTie // (base.Ext) момент времени в остатках: ext_vt_bound.go
 	ev := func(x base.Tuple, slot string) *base.Date {
 		if x == nil {
 			return nil
@@ -743,7 +744,7 @@ func (e *Engine) baseRegVtRows(s QSrc, reg Key2, params *py.Dict[string, base.Va
 		}
 		d, ok := v.(*base.Date)
 		if !ok && base.Ext {
-			d, ok = e.extVtBound(v, what, slot, st) // (base.Ext) Граница с датой: ext_vt_bound.go
+			d, tie, ok = e.extVtBound(v, what, slot, st) // (base.Ext) Граница, момент времени: ext_vt_bound.go
 		}
 		if !ok {
 			panic(&base.NotKnown{What: "параметр виртуальной таблицы неизвестен"}) // момент времени, граница ...
@@ -845,6 +846,9 @@ func (e *Engine) baseRegVtRows(s QSrc, reg Key2, params *py.Dict[string, base.Va
 	var names [][2]string
 	if what == "bal" {
 		at = ev(arg["at"], "at")
+		if tie != nil {
+			extVtTieCheck(tie, sel) // (base.Ext) записи в секунду момента времени: ext_vt_bound.go
+		}
 		for _, n := range res {
 			names = append(names, [2]string{n, "Остаток"})
 		}

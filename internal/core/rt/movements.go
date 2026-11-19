@@ -552,6 +552,9 @@ func (e *Engine) MovOwnRows(s QSrc, st *base.State) *QTable {
 		out.Cols = append(out.Cols, [2]string{low, n})
 		row.Set(low, mvVar(st.Obj, low, base.U))
 	}
+	if base.Ext {
+		e.extOwnMoment(row) // (base.Ext) поле МоментВремени шапки: ext_vt_bound.go
+	}
 	out.Rows = []*py.Dict[string, base.Value]{row}
 	return out
 }

@@ -1957,6 +1957,12 @@ func (e *Engine) exprNew(name string, vals []base.Value, st *base.State) base.Va
 		c.B.P().Set("\x00msg", base.H(true))
 	case base.Ext && (name == "граница" || name == "boundary"):
 		e.extBoundNew(c, vals) // (base.Ext) значение и вид границы: ext_vt_bound.go
+	case base.Ext && (name == "моментвремени" || name == "pointintime") && len(vals) > 0:
+		var ref base.Value
+		if len(vals) > 1 {
+			ref = vals[1]
+		}
+		extMomentSet(c, vals[0], ref) // (base.Ext) дата и ссылка момента: ext_vt_bound.go
 	}
 	return c
 }
