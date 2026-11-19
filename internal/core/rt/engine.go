@@ -658,6 +658,8 @@ func NewEngine(o Opts) *Engine {
 	}
 	if base.Ext {
 		g("режимблокировкиданных datalockmode", sp("sysenum", "режимблокировкиданных")) // ext_lock.go
+		// вид границы: Граница в параметре виртуальной таблицы регистра (ext_vt_bound.go)
+		g("видграницы boundarytype", sp("sysenum", "видграницы"))
 	}
 	for _, names := range base.FormEnums {
 		for _, n := range splitNames(names) {

@@ -1955,6 +1955,8 @@ func (e *Engine) exprNew(name string, vals []base.Value, st *base.State) base.Va
 	case name == "сообщениепользователю" || name == "usermessage":
 		// Сообщить() этого объекта – сообщение пользователю (журнал этапов, ПолучитьСообщенияПользователю)
 		c.B.P().Set("\x00msg", base.H(true))
+	case base.Ext && (name == "граница" || name == "boundary"):
+		e.extBoundNew(c, vals) // (base.Ext) значение и вид границы: ext_vt_bound.go
 	}
 	return c
 }

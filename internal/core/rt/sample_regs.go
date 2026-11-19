@@ -733,7 +733,7 @@ func (e *Engine) baseRegVtRows(s QSrc, reg Key2, params *py.Dict[string, base.Va
 		cm[c[0]] = true
 	}
 	scope := []base.QScope{{Alias: "\x00r", Cols: cm}}
-	ev := func(x base.Tuple) *base.Date {
+	ev := func(x base.Tuple, slot string) *base.Date {
 		if x == nil {
 			return nil
 		}
@@ -742,6 +742,9 @@ func (e *Engine) baseRegVtRows(s QSrc, reg Key2, params *py.Dict[string, base.Va
 			return nil
 		}
 		d, ok := v.(*base.Date)
+		if !ok && base.Ext {
+			d, ok = e.extVtBound(v, what, slot, st) // (base.Ext) Граница с датой: ext_vt_bound.go
+		}
 		if !ok {
 			panic(&base.NotKnown{What: "параметр виртуальной таблицы неизвестен"}) // момент времени, граница ...
 		}
@@ -801,7 +804,7 @@ func (e *Engine) baseRegVtRows(s QSrc, reg Key2, params *py.Dict[string, base.Va
 		outCols = append(outCols, [2]string{py.Lower(d), d})
 	}
 	if what == "last" || what == "first" {
-		at := ev(arg["at"])
+		at := ev(arg["at"], "at")
 		if m == nil || m.Periodicity == "" || m.Periodicity == "Nonperiodical" {
 			out := make([]any, len(sel))
 			for i, r := range sel {
@@ -841,19 +844,19 @@ func (e *Engine) baseRegVtRows(s QSrc, reg Key2, params *py.Dict[string, base.Va
 	var at, start, end *base.Date
 	var names [][2]string
 	if what == "bal" {
-		at = ev(arg["at"])
+		at = ev(arg["at"], "at")
 		for _, n := range res {
 			names = append(names, [2]string{n, "Остаток"})
 		}
 	} else if what == "balturn" {
-		start, end = ev(arg["start"]), ev(arg["end"])
+		start, end = ev(arg["start"], "start"), ev(arg["end"], "end")
 		for _, n := range res {
 			for _, x := range []string{"НачальныйОстаток", "Приход", "Расход", "Оборот", "КонечныйОстаток"} {
 				names = append(names, [2]string{n, x})
 			}
 		}
 	} else {
-		start, end = ev(arg["start"]), ev(arg["end"])
+		start, end = ev(arg["start"], "start"), ev(arg["end"], "end")
 		for _, n := range res {
 			names = append(names, [2]string{n, "Оборот"})
 		}
