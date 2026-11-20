@@ -2070,8 +2070,9 @@ func (e *Engine) iterate0(v base.Value, st *base.State) (items []base.Value, par
 				return out, false
 			}
 			return []base.Value{}, true
-		case x.Kind == "p:recset" && e.Track:
-			// пример мастера: записи набора записей регистра (прочитанный неизвестным – неизвестны)
+		case x.Kind == "p:recset" && (e.Track || base.Ext && b.P().Has("\x00mov")):
+			// пример мастера: записи набора записей регистра (прочитанный неизвестным – неизвестны); (base.Ext) и
+			// набор движений документа – «Для Каждого Запись Из ЭтотОбъект» в его ПередЗаписью (ext_set_rows.go)
 			en, ok := b.P().Get("\x00rows")
 			if !ok {
 				py.Throw("KeyError", py.ReprStr("\x00rows"))

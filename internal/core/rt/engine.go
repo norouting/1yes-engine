@@ -85,6 +85,7 @@ type Engine struct {
 	// extForeign – сверх оракула (ext_foreign.go): исполняется обработчик модуля чужого объекта – ЭтотОбъект в нём не
 	// объект формы, реквизиты основного объекта в журнале не трогаем
 	extForeign int
+	extMovBusy map[int64]bool  // наборы движений, ПередЗаписью которых идёт (ext_set_rows.go)
 	extDlMust  map[string]bool // поля Данные динамического списка, которые есть всегда (ext_dynlist.go)
 	// extQParams – сверх оракула (ext_query_params.go): имена параметров, которые код ставил запросу (по UID), на любом
 	// пути

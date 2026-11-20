@@ -2295,6 +2295,12 @@ func (e *Engine) RecsetMethod(c *base.Coll, key string, v []base.Value, st *base
 		return nil
 	case mov && unload:
 		return e.MovUnload(c, st, full)
+	case base.Ext && mov && (key == "метаданные" || key == "metadata"):
+		// (base.Ext) объект метаданных регистра набора движений, как у платформы. Был неизвестен, и обработчик набора
+		// (ext_set_rows.go) шёл допущениями: цикл по Метаданные().Ресурсы – без элементов, свёртка набора ERP
+		// (СвернутьНаборЗаписей) удаляла все записи как «с пустыми ресурсами»
+		reg, _ := mvItem(d, "\x00mov").(string)
+		return metaRtSp(reg)
 	case unload && (e.Rt().Mech.Platform || e.Track):
 		return e.RecUnload(c, st, full) // колонки – по метаданным регистра
 	}
@@ -2304,6 +2310,10 @@ func (e *Engine) RecsetMethod(c *base.Coll, key string, v []base.Value, st *base
 		var row *base.Coll
 		if e.BaseLive() {
 			row = e.RecrowNew(recHidden(d, "\x00reg").(Key2), nil)
+		} else if base.Ext && mov && e.MovOwnDoc && e.extRows != nil {
+			// (base.Ext) перепроведение: запись – со всеми полями регистра, как у платформы и как после Загрузить
+			// (MovLoad); иначе ЗаполнитьЗначенияСвойств(Добавить(), Выборка) не переносил ни одного поля
+			row = e.recrowNew(recHidden(d, "\x00reg").(Key2), nil, true)
 		} else {
 			row = e.Rt().Pobj("recrow", nil, false)
 		}
@@ -2348,6 +2358,21 @@ func (e *Engine) RecsetMethod(c *base.Coll, key string, v []base.Value, st *base
 		b.Delete("\x00read")
 		return nil
 	case "записать", "write":
+		if base.Ext && mov && e.Movements && !e.BaseLive() {
+			var replace base.Value = true
+			if len(v) > 0 {
+				replace = v[0]
+			}
+			// ПередЗаписью модуля набора: записи, которые он оставил, – в записи (ext_set_rows.go)
+			if e.extMovBeforeWrite(c, st, replace) {
+				d = st.R(c).P()
+				if rows, ok = recHidden(d, "\x00rows").(base.Tuple); !ok {
+					rows = base.Tuple{}
+					st.W(c).P().Set("\x00read", base.H(true))
+					d = st.R(c).P()
+				}
+			}
+		}
 		reg := recHidden(d, "\x00reg").(Key2)
 		var recs []*py.Dict[string, base.Value]
 		for _, r := range rows {

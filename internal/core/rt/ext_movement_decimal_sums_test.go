@@ -51,7 +51,8 @@ func TestExtMovementDecimalSums(t *testing.T) {
 		row("31.12.2023", 14262.39), row("31.01.2024", 11445.31)}))
 	got, _ := extBaseRun(args, data)
 	for _, label := range []string{"ОСТ", "СУМ", "ИТ"} {
-		if !strings.Contains(got, `"Склад":"«`+label+`»","Количество":"69099.93"`) {
+		// запись Добавить() – со всеми полями регистра (Ключ – пустой), как у платформы
+		if !strings.Contains(got, `"Склад":"«`+label+`»","Ключ":"«»","Количество":"69099.93"`) {
 			t.Fatalf("%s – не 69099.93: %s", label, got)
 		}
 	}
