@@ -862,10 +862,42 @@ func (p *qp) fieldsAfter(e base.Tuple) base.Tuple {
 		p.i++
 		names = append(names, p.ident())
 	}
+	if base.Ext && names != nil && isOp(p.peek(0), ".") && isOp(p.peek(1), "(") {
+		// (base.Ext) «ВЫРАЗИТЬ(Т.Ссылка КАК Документ.Имя).ТабличнаяЧасть.(Поле, ...)» – вложенная выборка табличной
+		// части по ссылке, как «Т.Ссылка.ТабличнаяЧасть.(...)»; порт запрос не разбирал – результат был неизвестен
+		// целиком, хотя остальные колонки известны (реквизиты документа при проведении ERP)
+		if path, ok := castRefPath(e); ok {
+			p.i++
+			p.op("(")
+			cols := base.QCols{p.column()}
+			for p.op(",") {
+				cols = append(cols, p.column())
+			}
+			p.needOp(")")
+			return base.Tuple{"tsel", append(path, names...), cols}
+		}
+	}
 	if names != nil {
 		return base.Tuple{"attr", e, names}
 	}
 	return e
+}
+
+// castRefPath – части пути «Т.Поле» у «ВЫРАЗИТЬ(Т.Поле КАК Вид.Имя)» (копия: разбор общий).
+func castRefPath(e base.Tuple) (base.Tuple, bool) {
+	if len(e) != 3 || e[0] != "cast" {
+		return nil, false
+	}
+	x, ok1 := e[1].(base.Tuple)
+	t, ok2 := e[2].(base.Tuple)
+	if !ok1 || !ok2 || len(x) != 2 || x[0] != "path" || len(t) == 0 || t[0] != "ref" {
+		return nil, false
+	}
+	parts, ok := x[1].(base.Tuple)
+	if !ok {
+		return nil, false
+	}
+	return slices.Clone(parts), true
 }
 
 func (p *qp) caseOf() base.Tuple {
