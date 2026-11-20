@@ -6,6 +6,7 @@
 package main
 
 import (
+	"encoding/json"
 	"os"
 	"path/filepath"
 	"strings"
@@ -180,6 +181,23 @@ func TestLocalForm(t *testing.T) {
 		if st, err := os.Stat(filepath.Join(out, f)); err != nil || st.Size() == 0 {
 			t.Errorf("%s: %v", f, err)
 		}
+	}
+	var nodes []struct {
+		Type string `json:"type"`
+		Data struct {
+			Name string `json:"name"`
+		} `json:"data"`
+	}
+	raw, _ := os.ReadFile(filepath.Join(out, "Справочник.Т.Ф.json"))
+	if err := json.Unmarshal(raw, &nodes); err != nil {
+		t.Fatalf("холст: %v", err)
+	}
+	named := false
+	for _, n := range nodes {
+		named = named || (n.Type == "input" && n.Data.Name == "Вид")
+	}
+	if !named {
+		t.Errorf("у поля на холсте нет имени элемента «Вид»: %.400s", raw)
 	}
 	text, _, err = localRun(state, localOpts{cmd: "form", repo: work, object: "Справочник.Т.Ф", branch: "deco", out: out})
 	if err != nil || !strings.Contains(text, "## Правка deco на форме") || !strings.Contains(text, "добавлено (1): Надпись") {

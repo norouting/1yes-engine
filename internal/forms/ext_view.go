@@ -95,9 +95,14 @@ func BuildFormView(f D, repoName, beforeRepo, label string, fo D) (*FormView, er
 	}
 	v := &FormView{Title: pyStr(getOr(spec, "title", ""))}
 	if err := viewErr(func() {
-		part := CompileForm(spec, [2]any{I(0).Any(), 0}, nil)
+		trace := newD()
+		part := CompileForm(spec, [2]any{I(0).Any(), 0}, trace)
+		names := viewNames(trace)
 		nodes := newL()
 		for _, p := range *part {
+			if name := names[pyStr(idx(p, "id"))]; name != "" && viewNamed[pyStr(idx(p, "type"))] {
+				asD(idx(p, "data")).Set("name", name)
+			}
 			nodes.Append(p)
 		}
 		v.Nodes = dumpsU(nodes)
@@ -129,6 +134,23 @@ func BuildFormView(f D, repoName, beforeRepo, label string, fo D) (*FormView, er
 	}
 	v.Text = strings.TrimRight(b.String(), "\n")
 	return v, nil
+}
+
+// viewNamed – узлы холста, которые рисуют сам элемент формы, а не подпись, группу или кнопку командной панели: им – имя
+// элемента в Form.xml (data.name), по нему вызывающий спрашивает explain и scenario.
+var viewNamed = map[string]bool{"input": true, "checkbox": true, "radio": true, "segmentTabs": true, "comment": true,
+	"sheet": true, "table": true, "link": true, "image": true}
+
+// viewNames – id узла холста → имя элемента Form.xml, внутри которого узел положен (последнее имя пути в trace сборки).
+func viewNames(trace D) map[string]string {
+	out := map[string]string{}
+	for _, x := range items(idx(trace, "nodes")) {
+		path := items(idx(asD(x), "path"))
+		if len(path) > 0 {
+			out[pyStr(idx(asD(x), "id"))] = pyStr(path[len(path)-1])
+		}
+	}
+	return out
 }
 
 // ExplainFields – почему у полей fields формы f такие значения: шаги кода, из каких реквизитов, констант, опций и регистров.
