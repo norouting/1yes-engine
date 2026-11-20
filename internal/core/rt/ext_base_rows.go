@@ -209,10 +209,14 @@ func extBaseRefType(typ string) string {
 }
 
 // extBaseRef – значение данных {"ref", "pres", "type"} → заполненная ссылка с идентификатором (Name); тип – "type",
-// иначе единственный ссылочный тип поля. Не такое значение – nil.
+// иначе единственный ссылочный тип поля. {"type", "empty": true} – пустая ссылка этого типа: у поля составного типа
+// она не Неопределено (ERP 2.6, резервы по сомнительным долгам: Договор = ДоговорыКонтрагентов.ПустаяСсылка в ключе
+// аналитики и в строке документа – соединение по договору находит строку только при типизированной пустой ссылке).
+// Не такое значение – nil.
 func (e *Engine) extBaseRef(d *Dict, types []string) *base.Ref {
 	id, _ := dictGet(d, "ref").(string)
-	if id == "" {
+	empty := id == "" && dictGet(d, "empty") == true
+	if id == "" && !empty {
 		return nil
 	}
 	rt := ""
@@ -232,6 +236,9 @@ func (e *Engine) extBaseRef(d *Dict, types []string) *base.Ref {
 	}
 	if rt == "" {
 		return nil
+	}
+	if empty {
+		return &base.Ref{Kind: "empty", Type: rt}
 	}
 	var pres base.Value
 	if s, ok := dictGet(d, "pres").(string); ok {
