@@ -336,6 +336,35 @@ func TestRepostCodeException(t *testing.T) {
 	}
 }
 
+// Причина отказа словами 1С: сообщения пользователю за прогон – в messages итога, текст один раз.
+func TestRepostMessages(t *testing.T) {
+	const module = `
+Процедура ОбработкаПроведения(Отказ, РежимПроведения)
+	Если Флаг Тогда
+		Сообщение = Новый СообщениеПользователю;
+		Сообщение.Текст = "Флаг не снят";
+		Сообщение.Сообщить();
+		Сообщить("Флаг не снят");
+		Отказ = Истина;
+	КонецЕсли;
+КонецПроцедуры
+`
+	repostTestRepo(t, "test-code-messages", true, "", "", "",
+		map[string]string{"files/src/cf/Documents/Д/Ext/ObjectModule.bsl": module})
+	for _, flag := range []bool{true, false} {
+		rec := repostOne("test-code-messages", repostDoc{id: "1", object: "Документ.Д", sdate: "01.01.2026",
+			data: canon.O("Флаг", flag)}, nil, nil, "", true)
+		msgs, _ := rec.Get("messages")
+		want := string(canon.Encode([]any{}))
+		if flag {
+			want = string(canon.Encode([]any{canon.O("text", "Флаг не снят")}))
+		}
+		if got := string(canon.Encode(msgs)); got != want {
+			t.Errorf("Флаг=%v: messages %s, ждали %s (итог %s)", flag, got, want, canon.Encode(rec))
+		}
+	}
+}
+
 // Коллекция в колонке табличной части перед проведением под условием (режим допущений): заполненность – по строкам
 // коллекции на этом пути; у Python – filled(v) без пути и AttributeError, документ не исполнялся (PYBUGS.md).
 func TestRepostCollColumn(t *testing.T) {

@@ -279,9 +279,10 @@ func repostOne(repo string, d repostDoc, fo forms.D, bd *rt.BaseData, journal st
 		_ = os.WriteFile(filepath.Join(journal, d.id+".json"), canon.Encode(repostLoose(j)), 0o644)
 	}
 	if wd, ok := forms.Get(s, "write").(forms.D); ok && wd != nil {
-		for _, k := range []string{"written", "why", "text", "messages"} {
+		for _, k := range []string{"written", "why", "text"} {
 			rec = append(rec, canon.KV{K: k, V: forms.Canon(forms.Get(wd, k))})
 		}
+		rec = append(rec, canon.KV{K: "messages", V: repostMessages(j)})
 	}
 	for _, k := range []string{"notes", "unknown", "movements"} {
 		rec = append(rec, canon.KV{K: k, V: forms.Canon(forms.Get(r, k))})
@@ -408,6 +409,33 @@ func repostRt(v any) any {
 		return l
 	}
 	return v
+}
+
+// repostMessages – сообщения пользователю за прогон (`Сообщить`, `СообщениеПользователю`) по журналу: причина отказа
+// словами 1С, а не только этапом. Текст – один раз, по порядку; «maybe» – сообщение только при некоторых данных.
+func repostMessages(j forms.D) []any {
+	out := []any{}
+	seen := map[string]bool{}
+	evs, _ := repostLoose(forms.Get(j, "events")).([]any)
+	for _, e := range evs {
+		ev, _ := e.([]any)
+		if len(ev) < 6 || ev[2] != "message" {
+			continue
+		}
+		d, _ := ev[5].(canon.Obj)
+		text, _ := d.Get("text")
+		s, _ := text.(string)
+		if s == "" || seen[s] {
+			continue
+		}
+		seen[s] = true
+		m := canon.O("text", s)
+		if fmt.Sprint(ev[4]) != "0" {
+			m = append(m, canon.KV{K: "maybe", V: true})
+		}
+		out = append(out, m)
+	}
+	return out
 }
 
 // repostLoose – значение forms в canon для разбора: что canon не берёт (значения исполнителя в журнале), – строкой.
