@@ -1186,10 +1186,14 @@ func (e *Engine) qLit(lit base.Tuple) base.Value {
 		s := lit[1].(string)
 		bits := strings.Split(s, ".")
 		kind := dcs.SrcKind(py.Lower(bits[0]))
-		if len(bits) == 3 && kind == "Enum" {
+		low := py.Lower(bits[len(bits)-1])
+		// (base.Ext) ЗНАЧЕНИЕ(Перечисление.Вид.ПустаяСсылка) в условии – пустая ссылка, как в колонке выборки (dcs
+		// shape); порт – значение перечисления с именем «пустаяссылка», не равное пустому полю: отбор
+		// «Вид В (ЗНАЧЕНИЕ(...ПустаяСсылка), ...)» уверенно отсекал строки с пустым видом
+		if len(bits) == 3 && kind == "Enum" && !(base.Ext && (low == "пустаяссылка" || low == "emptyref")) {
 			return e.QLiteral(base.Tuple{"enum", bits[1], bits[2]})
 		}
-		if low := py.Lower(bits[len(bits)-1]); len(bits) == 3 && kind != "" && (low == "пустаяссылка" || low == "emptyref") {
+		if len(bits) == 3 && kind != "" && (low == "пустаяссылка" || low == "emptyref") {
 			return base.EmptyValue([]string{"cfg:" + kind + "Ref." + bits[1]})
 		}
 		if len(bits) == 2 {
