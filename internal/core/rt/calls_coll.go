@@ -520,6 +520,17 @@ func (e *Engine) pMethod0(c *base.Coll, key string, v []base.Value, st *base.Sta
 			st.W(c).L().Append(col)
 			return col
 		}
+		if s, ok := callsArg(v, 1, nil).(string); base.Ext && ok && (key == "вставить" || key == "insert") {
+			// (base.Ext) Вставить(Индекс, Имя, Тип, Заголовок) – колонка на место Индекс, как Добавить; иначе
+			// коллекция колонок становилась неизвестной, и цикл по ней допущением терял колонку (служебная колонка вида
+			// движения в описании регистра у расчёта себестоимости ERP)
+			if i, ok := callsIntNB(x0); ok && 0 <= i && i <= len(callsList(st.R(c))) {
+				td, _ := callsArg(v, 2, nil).(*base.TypeDesc)
+				col := e.Rt().VtCol(s, td, callsArg(v, 3, ""))
+				callsInsert(st.W(c).L(), i, col)
+				return col
+			}
+		}
 		if s, ok := x0.(string); ok && (key == "найти" || key == "find") {
 			b := st.R(c)
 			low := py.Lower(s)

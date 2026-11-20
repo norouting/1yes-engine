@@ -111,3 +111,41 @@ func TestExtMetaRegisterWriteMode(t *testing.T) {
 		t.Errorf("режим без Ext: %s", legacy)
 	}
 }
+
+// Вид регистра накопления – по метаданным, и у набора движений (Метаданные() набора), и по коллекции: по нему ERP
+// решает, есть ли у записей ВидДвижения.
+func TestExtMetaAccumRegisterKind(t *testing.T) {
+	const module = `
+Процедура ОбработкаПроведения(Отказ, РежимПроведения)
+    Виды = Метаданные.СвойстваОбъектов.ВидРегистраНакопления;
+    Движения.Остатки.Записывать = Истина;
+    З = Движения.Остатки.Добавить();
+    Если Движения.Остатки.Метаданные().ВидРегистра = Виды.Остатки Тогда
+        З.Ключ = "Остатки";
+    ИначеЕсли Metadata.AccumulationRegisters.Остатки.RegisterType = Metadata.ObjectProperties.AccumulationRegisterType.Turnovers Тогда
+        З.Ключ = "Обороты";
+    КонецЕсли;
+    З.Количество = 1;
+    Движения.Записать();
+КонецПроцедуры
+`
+	args := extArgsModule(t, module)
+	balance, _ := extBaseRun(args, extBaseData("Товар"))
+	if !strings.Contains(balance, `"Ключ":"«Остатки»"`) {
+		t.Errorf("регистр остатков: %s", balance)
+	}
+	raw := strings.ReplaceAll(string(canon.Encode(args)), "<Name>Остатки</Name></Properties>",
+		"<Name>Остатки</Name><RegisterType>Turnovers</RegisterType></Properties>")
+	parsed, err := canon.Parse([]byte(raw))
+	if err != nil {
+		t.Fatal(err)
+	}
+	turnovers, _ := extBaseRun(parsed.(canon.Obj), extBaseData("Товар"))
+	if !strings.Contains(turnovers, `"Ключ":"«Обороты»"`) {
+		t.Errorf("оборотный регистр: %s", turnovers)
+	}
+	legacy, _ := extBaseRunMode(parsed.(canon.Obj), extBaseData("Товар"), false)
+	if strings.Contains(legacy, `"Ключ":"«Обороты»"`) {
+		t.Errorf("без Ext вид регистра известен: %s", legacy)
+	}
+}

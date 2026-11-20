@@ -172,6 +172,9 @@ func (e *Engine) MetaMember(path, key, text string) base.Value {
 		if base.Ext && (key == "режимзаписирегистра" || key == "registerwritemode") {
 			return &base.Sp{Kind: "sysenum", Name: "режимзаписирегистра"}
 		}
+		if base.Ext && (key == "видрегистранакопления" || key == "accumulationregistertype") {
+			return &base.Sp{Kind: "sysenum", Name: "видрегистранакопления"}
+		}
 		return base.U
 	}
 	if path == "" {
@@ -205,6 +208,16 @@ func (e *Engine) MetaMember(path, key, text string) base.Value {
 				case "RecorderSubordinate":
 					return &base.SysVal{Enum: "режимзаписирегистра", Name: "подчинениерегистратору"}
 				}
+			}
+		}
+		if base.Ext && parts[0] == "AccumulationRegister" && (key == "видрегистра" || key == "registertype") {
+			// вид регистра накопления – по метаданным: по нему ERP решает, есть ли у записей ВидДвижения
+			// (РасчетСебестоимостиПрикладныеАлгоритмы.СформироватьОписаниеРегистра)
+			if m := e.extMetaOf(parts[0], parts[1]); m != nil {
+				if m.RegisterType == "Turnovers" {
+					return &base.SysVal{Enum: "видрегистранакопления", Name: "обороты"}
+				}
+				return &base.SysVal{Enum: "видрегистранакопления", Name: "остатки"}
 			}
 		}
 		if sub := base.Get(base.MetaSub, key, ""); sub != "" {

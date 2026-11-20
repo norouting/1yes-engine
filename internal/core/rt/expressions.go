@@ -1035,6 +1035,14 @@ func (e *Engine) exprSpMember(v *base.Sp, key, text string, st *base.State) base
 				name = "подчинениерегистратору"
 			}
 		}
+		if base.Ext && v.Name == "видрегистранакопления" {
+			switch key {
+			case "balance":
+				name = "остатки"
+			case "turnovers":
+				name = "обороты"
+			}
+		}
 		return &base.SysVal{Enum: v.Name, Name: name}
 	case "style":
 		return &base.Opaque{Kind: v.Name, Text: text}
