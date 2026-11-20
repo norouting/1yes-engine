@@ -512,6 +512,9 @@ func (v *View) FlowCalls() map[int]bool {
 
 func isShown(how any) bool { s, ok := how.(string); return ok && shownHow[s] }
 
+// IsShown – сообщение вида how видит пользователь (запись журнала регистрации – нет).
+func IsShown(how any) bool { return isShown(how) }
+
 // entryPoints – entry_points: прикладные шаги, под которыми через прикладные вызовы есть важный прикладной шаг.
 func (v *View) entryPoints(imp []bool) map[int]bool {
 	up, out := make([]bool, v.n), map[int]bool{}
