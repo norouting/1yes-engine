@@ -289,7 +289,7 @@ func vtSrc(vt *base.Coll, out base.Value, st *base.State) base.Value {
 
 // VtGroup – vt_group: Свернуть("КолонкиГруппировок", "КолонкиСуммирования"): строки с одинаковыми значениями колонок
 // группировок сливаются (порядок – по первому появлению), колонки суммирования складываются, остальные колонки
-// удаляются; неизвестное значение группировки – строки неизвестны, суммы неизвестного – неизвестны; у неполной таблицы
+// удаляются (у табличной части объекта под base.Ext – очищаются); неизвестное значение группировки – строки неизвестны, суммы неизвестного – неизвестны; у неполной таблицы
 // – группы известных строк, суммы неизвестны, таблица неполная. Строка «может быть» влияет только на группы, с
 // которыми может совпасть по известным колонкам группировки: их суммы неизвестны; не совпадает ни с одной – своя
 // группа «может быть» (одна строка – её значения, несколько – суммы неизвестны).
@@ -406,16 +406,30 @@ func (e *Engine) VtGroup(vt, rows *base.Coll, rb *base.Body, v []base.Value, st 
 			}
 		}
 	}
-	cb := st.W(base.PropC(vt, "колонки", st))
-	var kept []base.Value
-	for _, c := range callsList(cb) {
-		if callsColIn(c, keep, true, st) {
-			kept = append(kept, c)
+	// (base.Ext) табличная часть объекта: колонки – её реквизиты и не удаляются, значения колонок вне обоих списков
+	// очищаются (пустое значение типа), строки перенумеровываются. ERP 2.6, отчёт комитенту: виды запасов после
+	// перезаполнения сворачиваются без ИдентификаторСтроки, у 1С он пуст и ЗаполнитьИдентификаторыДокумента даёт новый,
+	// а у порта колонки не стало – идентификатор неизвестен, и в три регистра шла пустая строка
+	ts := base.Ext && callsHas(st.R(vt), "\x00ts")
+	var cleared []base.Value
+	if ts {
+		for _, c := range callsList(st.R(base.PropC(vt, "колонки", st))) {
+			if !callsColIn(c, keep, true, st) {
+				cleared = append(cleared, c)
+			}
 		}
-	}
-	cb.D = &base.List{V: kept}
-	if kept == nil {
-		cb.D = &base.List{V: []base.Value{}}
+	} else {
+		cb := st.W(base.PropC(vt, "колонки", st))
+		var kept []base.Value
+		for _, c := range callsList(cb) {
+			if callsColIn(c, keep, true, st) {
+				kept = append(kept, c)
+			}
+		}
+		cb.D = &base.List{V: kept}
+		if kept == nil {
+			cb.D = &base.List{V: []base.Value{}}
+		}
 	}
 	nw := []base.Value{}
 	for _, key := range order {
@@ -436,6 +450,11 @@ func (e *Engine) VtGroup(vt, rows *base.Coll, rb *base.Body, v []base.Value, st 
 			}
 			nr.B.P().Set(c, base.E(name, x))
 		}
+		for _, c := range cleared {
+			if n, ok := base.Prop(c, "имя", base.U, st).(string); ok {
+				nr.B.P().Set(e.Rt().LowerKey(n), base.E(n, e.Rt().Default(base.Prop(c, "типзначения", base.U, st))))
+			}
+		}
 		if maybeG[kk] {
 			nr.B.P().Set("\x00maybe", base.H(true))
 		}
@@ -443,6 +462,9 @@ func (e *Engine) VtGroup(vt, rows *base.Coll, rb *base.Body, v []base.Value, st 
 	}
 	b := st.W(rows)
 	b.D, b.Partial = &base.List{V: nw}, rb.Partial
+	if ts {
+		e.TsRenumber(vt, st)
+	}
 }
 
 // VtUnknown – vt_unknown: Строки таблицы значений неизвестны (порядок или состав не вычислен).
