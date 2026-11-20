@@ -206,7 +206,7 @@ func viewChoices(f D, repoName string) map[string]D {
 		changed := strings.Contains(code.String(), strings.ToLower(el)+".списоквыбора")
 		var values []any
 		for _, c := range items(idx(b, "choices")) {
-			values = append(values, pyStr(pyIndex(c, 0)))
+			values = append(values, viewChoiceText(repo, pyStr(pyIndex(c, 0)), pyStr(pyIndex(c, 2))))
 		}
 		if len(values) > 0 {
 			out[el] = newD("kind", "list", "values", lOf(values), "changed", changed)
@@ -237,6 +237,24 @@ func viewChoices(f D, repoName string) map[string]D {
 		out[el] = newD("kind", "ref", "of", kind+"."+of, "values", lOf(values), "changed", changed)
 	}
 	return out
+}
+
+// viewChoiceText – как пункт списка выбора видит пользователь: представление, у значения перечисления без него –
+// синоним значения («Enum.Вид.EnumValue.Имя»), иначе – само значение.
+func viewChoiceText(repo *source.Repo, pres, value string) string {
+	if pres != "" {
+		return pres
+	}
+	enum, item, ok := strings.Cut(strings.TrimPrefix(value, "Enum."), ".EnumValue.")
+	if !ok || !strings.HasPrefix(value, "Enum.") {
+		return value
+	}
+	for _, v := range safe0(func() [][2]string { return EnumValuesOf(repo, enum) }, nil) {
+		if v[0] == item {
+			return pyStr(or(v[1], v[0]))
+		}
+	}
+	return item
 }
 
 // ExplainFields – почему у полей fields формы f такие значения: шаги кода, из каких реквизитов, констант, опций и регистров.
