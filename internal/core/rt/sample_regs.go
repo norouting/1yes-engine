@@ -930,7 +930,7 @@ func (e *Engine) baseRegVtRows(s QSrc, reg Key2, params *py.Dict[string, base.Va
 		}
 		add := func(key string, q base.Value) {
 			cur, _ := g.sums.Get(key)
-			g.sums.Set(key, base.Add(cur, q))
+			g.sums.Set(key, e.extDecAdd(cur, q))
 		}
 		for _, n := range res {
 			q, _ := r.Get(py.Lower(n))

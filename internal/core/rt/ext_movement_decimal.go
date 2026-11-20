@@ -41,6 +41,17 @@ func (e *Engine) extMovementDecimal(op string, a, b base.Value) (base.Value, boo
 	return base.Norm(base.Traced(result, base.SrcOf(a).Union(base.SrcOf(b)))), true
 }
 
+// extDecAdd – a + b в суммах: СУММА и СРЕДНЕЕ запроса, остатки и обороты регистра, Итог и Свернуть таблицы значений.
+// В прогоне движений на данных базы – десятично, как «+» выражения (extMovementDecimal), иначе – как у порта. ERP 2.6,
+// начисление резервов по сомнительным долгам: остаток регистра из трёх записей – 69099.93000000001, условие «резерв не
+// изменился» ложно, и 33 записи резервов лишние (у 1С ни одной; замер регресса исполнителем 20.11).
+func (e *Engine) extDecAdd(a, b base.Value) base.Value {
+	if r, ok := e.extMovementDecimal("+", a, b); ok {
+		return r
+	}
+	return base.Add(a, b)
+}
+
 func movementDecimalRat(v base.Value) *big.Rat {
 	switch n := base.Plain(v).(type) {
 	case float64:

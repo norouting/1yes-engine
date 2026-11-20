@@ -1632,12 +1632,18 @@ func (e *Engine) qAgg(x base.Tuple, scope []base.QScope, params *py.Dict[string,
 	for i, en := range grp.envs {
 		vals[i] = e.qEval(arg.(base.Tuple), en, scope, params, st, nil)
 	}
-	return qFold(name, vals, distinct)
+	return qFoldWith(name, vals, distinct, e.extDecAdd)
 }
 
 // qFold – _q_fold: агрегатная функция по значениям: NULL не считается, неизвестное – неизвестно, пустая группа –
 // NULL (КОЛИЧЕСТВО – 0); МАКСИМУМ, МИНИМУМ несравнимых значений (разные ссылки) – «заполнено, какое – неизвестно».
 func qFold(name string, vals []base.Value, distinct bool) base.Value {
+	return qFoldWith(name, vals, distinct, base.Add)
+}
+
+// qFoldWith – qFold со сложением add у СУММА и СРЕДНЕЕ (запрос в прогоне движений на данных базы – десятично,
+// e.extDecAdd).
+func qFoldWith(name string, vals []base.Value, distinct bool, add func(a, b base.Value) base.Value) base.Value {
 	if slices.Contains(vals, base.Value(base.U)) {
 		return base.U
 	}
@@ -1671,7 +1677,7 @@ func qFold(name string, vals []base.Value, distinct bool) base.Value {
 			}
 		}
 		for _, v := range xs {
-			sum = base.Add(sum, v)
+			sum = add(sum, v)
 		}
 		if name == "среднее" {
 			sum = base.TrueDiv(sum, int64(len(xs)))

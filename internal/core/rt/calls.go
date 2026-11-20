@@ -1727,7 +1727,7 @@ func (e *Engine) VtMethod(vt *base.Coll, key string, v []base.Value, st *base.St
 		}
 		var sum base.Value = int64(0)
 		for _, x := range vals {
-			sum = base.Add(sum, x)
+			sum = e.extDecAdd(sum, x)
 		}
 		return base.Norm(sum)
 	}

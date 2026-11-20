@@ -399,7 +399,7 @@ func (e *Engine) VtGroup(vt, rows *base.Coll, rb *base.Body, v []base.Value, st 
 			for _, c := range s {
 				a, x := acc[c], e.Member(r, c, c, st)
 				if base.Num(a) && base.Num(x) {
-					acc[c] = base.Norm(base.Add(a, x))
+					acc[c] = base.Norm(e.extDecAdd(a, x))
 				} else {
 					acc[c] = base.U
 				}
