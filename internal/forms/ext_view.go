@@ -13,6 +13,7 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/1yes-pro/engine/internal/core/fonts"
 	"github.com/1yes-pro/engine/internal/py"
 )
 
@@ -87,6 +88,10 @@ func BuildFormView(f D, repoName, beforeRepo, label string, fo D) (*FormView, er
 			return nil, fmt.Errorf("форма до правки: %w", err)
 		}
 		diff = viewMark(before, spec, label)
+	}
+	if fonts.Get(12, "Arial", false) == nil || fonts.Get(12, "Arial", true) == nil {
+		return nil, fmt.Errorf("для картинки формы нужны шрифты «Arial.ttf» и «Arial Bold.ttf»: укажите каталог с " +
+			"ними в ENGINE_FONT_DIR (в macOS они есть в системе)")
 	}
 	v := &FormView{Title: pyStr(getOr(spec, "title", ""))}
 	if err := viewErr(func() {

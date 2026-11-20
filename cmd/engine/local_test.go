@@ -12,6 +12,7 @@ import (
 	"testing"
 
 	"github.com/1yes-pro/engine/internal/core/base"
+	"github.com/1yes-pro/engine/internal/core/fonts"
 	"github.com/1yes-pro/engine/internal/core/source"
 )
 
@@ -191,6 +192,21 @@ func TestLocalForm(t *testing.T) {
 		args: `{"write": true}`})
 	if err != nil || !strings.Contains(text, "# Откуда значения: Справочник.Т.Ф") || !strings.Contains(text, "из кода") {
 		t.Fatalf("объяснение: %v\n%s", err, text)
+	}
+}
+
+// Без шрифтов Arial картинку формы не нарисовать: отказ говорит, где их указать, а не ошибку порта.
+func TestLocalFormNoFonts(t *testing.T) {
+	work, state := localFormFixture(t)
+	saved := fonts.Dir
+	fonts.Dir = t.TempDir()
+	defer func() { fonts.Dir = saved }()
+	if fonts.Get(12, "Arial", true) != nil {
+		t.Skip("Arial Bold есть в шрифтах системы")
+	}
+	_, _, err := localRun(state, localOpts{cmd: "form", repo: work, object: "Справочник.Т.Ф", out: t.TempDir()})
+	if err == nil || !strings.Contains(err.Error(), "ENGINE_FONT_DIR") {
+		t.Fatalf("без шрифтов: %v", err)
 	}
 }
 
