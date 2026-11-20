@@ -1273,6 +1273,9 @@ func (e *Engine) qCmp(op string, a, b base.Value) base.Value {
 		if equal, known := e.extRows.predefEqual(ra, rb); known {
 			return equal == (op == "=")
 		}
+		if equal, known := e.extPredefByObj(ra, rb); known { // по объекту ссылки: ext_predef_obj.go
+			return equal == (op == "=")
+		}
 	}
 	if (op == "=" || op == "<>") && aok && bok && ra.Kind == "filled" && rb.Kind == "filled" &&
 		(e.qAssumedRefs[ra] || e.qAssumedRefs[rb]) && !(base.Ext && ra.Name != "" && rb.Name != "") {

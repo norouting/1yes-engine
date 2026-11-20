@@ -20,7 +20,7 @@ func TestExtBasePredefinedComparison(t *testing.T) {
 	defer func() { base.Ext = saved }()
 	predefined := &base.Ref{Kind: "predef", Type: refType, Name: "наш"}
 	ref := &base.Ref{Kind: "filled", Type: refType, Name: "id"}
-	e := &Engine{sh: NewShared()}
+	e := stmtTestEngine(t, stmtTestShared(nil, false), "", nil, nil) // с каталогом: недостающий объект уходит в Asked
 	for _, tc := range []struct {
 		name      string
 		data      *Dict
