@@ -3305,6 +3305,9 @@ func (e *Engine) qMethod_(c *base.Coll, key string, v []base.Value, st *base.Sta
 	case "следующий", "next":
 		if pos+1 >= len(recs) {
 			if partial {
+				if base.Ext {
+					e.extSelUnknownRow(c, st) // поля – неизвестны: ext_sel_unknown_row.go
+				}
 				return base.U
 			}
 			if pos < len(recs) {
