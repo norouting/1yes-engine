@@ -193,6 +193,11 @@ func TestLocalForm(t *testing.T) {
 	if err != nil || !strings.Contains(text, "# Откуда значения: Справочник.Т.Ф") || !strings.Contains(text, "из кода") {
 		t.Fatalf("объяснение: %v\n%s", err, text)
 	}
+	text, _, err = localRun(state, localOpts{cmd: "explain", repo: work, object: "Справочник.Т.Ф", branch: "deco",
+		field: "Надпись"})
+	if err != nil || !strings.Contains(text, "Шагов кода для «Надпись» в этом сценарии нет") {
+		t.Fatalf("декорация без кода – не пустой ответ: %v\n%s", err, text)
+	}
 }
 
 // Без шрифтов Arial картинку формы не нарисовать: отказ говорит, где их указать, а не ошибку порта.

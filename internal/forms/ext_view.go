@@ -137,7 +137,13 @@ func ExplainFields(f D, repoName string, fo D, fields []string) (string, error) 
 	if err := viewErr(func() { out, _ = ExplainScenario(repoName, f, fo, fields, nil) }); err != nil {
 		return "", err
 	}
-	return RenderExplain(out), nil
+	if text := RenderExplain(out); strings.TrimSpace(text) != "" {
+		return text, nil
+	}
+	return "Шагов кода для «" + strings.Join(fields, "», «") + "» в этом сценарии нет: код открытия и записи " +
+		"не задаёт ни значение, ни видимость, ни доступность. Имя – как в описании формы, в скобках; у декорации " +
+		"или группы заголовок и видимость может менять код при изменении других полей – это покажет сценарий с " +
+		"change.", nil
 }
 
 // viewKids – ключи узла FormSpec со вложенными элементами (списки словарей) – не его свойства.
