@@ -14,6 +14,8 @@ import (
 	"strings"
 
 	"github.com/1yes-pro/engine/internal/core/fonts"
+	"github.com/1yes-pro/engine/internal/core/meta"
+	"github.com/1yes-pro/engine/internal/core/source"
 	"github.com/1yes-pro/engine/internal/py"
 )
 
@@ -98,10 +100,15 @@ func BuildFormView(f D, repoName, beforeRepo, label string, fo D) (*FormView, er
 		trace := newD()
 		part := CompileForm(spec, [2]any{I(0).Any(), 0}, trace)
 		names := viewNames(trace)
+		choices := safe0(func() map[string]D { return viewChoices(f, repoName) }, nil)
 		nodes := newL()
 		for _, p := range *part {
 			if name := names[pyStr(idx(p, "id"))]; name != "" && viewNamed[pyStr(idx(p, "type"))] {
-				asD(idx(p, "data")).Set("name", name)
+				data := asD(idx(p, "data"))
+				data.Set("name", name)
+				if c, ok := choices[name]; ok && pyEq(idx(p, "type"), "input") {
+					data.Set("choices", c)
+				}
 			}
 			nodes.Append(p)
 		}
@@ -149,6 +156,85 @@ func viewNames(trace D) map[string]string {
 		if len(path) > 0 {
 			out[pyStr(idx(asD(x), "id"))] = pyStr(path[len(path)-1])
 		}
+	}
+	return out
+}
+
+// viewChoices – что пользователь увидит, раскрыв поле формы f, без базы: список выбора Form.xml ("list"), значения
+// перечисления ("enum") или предопределённые элементы и вид объекта ссылки ("ref" – остальное – из базы клиента).
+// changed – код формы меняет список выбора элемента (СписокВыбора): в базе он может быть другим.
+func viewChoices(f D, repoName string) map[string]D {
+	repo := CanvasRepo(repoName, false)
+	t, name, formp, err := source.ParseObject(strOf(idx(f, "base")))
+	if err != nil {
+		return nil
+	}
+	objXML, ok := must2(repo.ObjectXML(t, name))
+	if !ok {
+		return nil
+	}
+	m := must(meta.MergeMeta(must(meta.LoadMeta(objXML)), must(repo.ObjectXMLExt(t, name))))
+	form := strOf(get(f, "form"))
+	if form == "" && formp != nil {
+		form = *formp
+	}
+	if form == "" {
+		form = must(repo.DefaultForm(t, m.Defaults))
+	}
+	xml, _, ok := must3(repo.FormXML(t, name, form))
+	if !ok {
+		return nil
+	}
+	var code strings.Builder
+	for _, mod := range must(repo.FormModules(t, name, form)) {
+		code.WriteString(strings.ToLower(mod.Text))
+	}
+	bound := Bindings(xml)
+	main := ""
+	if b, ok := bound.Get(""); ok {
+		main = pyStr(idx(b, "path")) + "."
+	}
+	ru := map[string]string{}
+	for k, v := range source.RuTypes.All() {
+		ru[v] = k
+	}
+	out := map[string]D{}
+	for el, b := range bound.All() {
+		if el == "" {
+			continue
+		}
+		changed := strings.Contains(code.String(), strings.ToLower(el)+".списоквыбора")
+		var values []any
+		for _, c := range items(idx(b, "choices")) {
+			values = append(values, pyStr(pyIndex(c, 0)))
+		}
+		if len(values) > 0 {
+			out[el] = newD("kind", "list", "values", lOf(values), "changed", changed)
+			continue
+		}
+		dp := pyStr(idx(b, "path"))
+		if main == "" || !strings.HasPrefix(dp, main) || strings.Contains(dp[len(main):], ".") {
+			continue
+		}
+		types := attrTypes(m, dp[len(main):])
+		if enum := enumOf(types); enum != "" {
+			for _, v := range EnumValuesOf(repo, enum) {
+				values = append(values, or(v[1], v[0]))
+			}
+			out[el] = newD("kind", "enum", "values", lOf(values), "changed", changed)
+			continue
+		}
+		if len(types) != 1 || !strings.HasPrefix(types[0], "cfg:") || !strings.Contains(types[0], "Ref.") {
+			continue
+		}
+		kind, of, _ := strings.Cut(strings.TrimPrefix(types[0], "cfg:"), "Ref.")
+		for _, p := range safe0(func() []source.Predef { return must(repo.Predefined(kind, of)) }, nil) {
+			values = append(values, or(p.Description, p.Name))
+		}
+		if r, ok := ru[kind]; ok {
+			kind = r
+		}
+		out[el] = newD("kind", "ref", "of", kind+"."+of, "values", lOf(values), "changed", changed)
 	}
 	return out
 }

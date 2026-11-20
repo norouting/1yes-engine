@@ -146,7 +146,12 @@ func localFormFixture(t *testing.T) (string, string) {
 	t.Helper()
 	work, state := localFixture(t)
 	const form = `<Form xmlns="http://v8.1c.ru/8.3/xcf/logform"><ChildItems>` +
-		`<InputField name="Вид" id="1"><DataPath>Объект.Вид</DataPath></InputField>%s</ChildItems>` +
+		`<InputField name="Вид" id="1"><DataPath>Объект.Вид</DataPath><ChoiceList>` +
+		`<xr:Item xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" ` +
+		`xmlns:v8="http://v8.1c.ru/8.1/data/core"><xr:Presentation/><xr:CheckState>0</xr:CheckState>` +
+		`<xr:Value xsi:type="FormChoiceListDesTimeValue"><Presentation><v8:item><v8:lang>ru</v8:lang>` +
+		`<v8:content>Оптовый</v8:content></v8:item></Presentation><Value xsi:type="xs:string">опт</Value></xr:Value>` +
+		`</xr:Item></ChoiceList></InputField>%s</ChildItems>` +
 		`<Attributes><Attribute name="Объект" id="2"><Type><v8:Type xmlns:v8="http://v8.1c.ru/8.1/data/core">` +
 		`cfg:CatalogObject.Т</v8:Type></Type><MainAttribute>true</MainAttribute></Attribute></Attributes></Form>`
 	cfgGit(t, work, "switch", "-q", "main")
@@ -185,7 +190,11 @@ func TestLocalForm(t *testing.T) {
 	var nodes []struct {
 		Type string `json:"type"`
 		Data struct {
-			Name string `json:"name"`
+			Name    string `json:"name"`
+			Choices *struct {
+				Kind   string   `json:"kind"`
+				Values []string `json:"values"`
+			} `json:"choices"`
 		} `json:"data"`
 	}
 	raw, _ := os.ReadFile(filepath.Join(out, "Справочник.Т.Ф.json"))
@@ -194,10 +203,11 @@ func TestLocalForm(t *testing.T) {
 	}
 	named := false
 	for _, n := range nodes {
-		named = named || (n.Type == "input" && n.Data.Name == "Вид")
+		named = named || (n.Type == "input" && n.Data.Name == "Вид" && n.Data.Choices != nil &&
+			n.Data.Choices.Kind == "list" && strings.Join(n.Data.Choices.Values, ",") == "Оптовый")
 	}
 	if !named {
-		t.Errorf("у поля на холсте нет имени элемента «Вид»: %.400s", raw)
+		t.Errorf("у поля на холсте нет имени «Вид» и списка выбора: %.600s", raw)
 	}
 	text, _, err = localRun(state, localOpts{cmd: "form", repo: work, object: "Справочник.Т.Ф", branch: "deco", out: out})
 	if err != nil || !strings.Contains(text, "## Правка deco на форме") || !strings.Contains(text, "добавлено (1): Надпись") {
