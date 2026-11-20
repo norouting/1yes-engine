@@ -1361,7 +1361,7 @@ func (e *Engine) Convert(value any, types []string, key string) base.Value {
 	case *base.Date, *base.Some:
 		return value // значение исполнителя (ввод пользователя: дата сеанса, заполненная дата)
 	case nil:
-		return base.EmptyValue(types)
+		return extEmptyValue(types) // (base.Ext) характеристика – Неопределено: ext_char_empty.go
 	case *Dict:
 		if base.Ext {
 			if r := e.extBaseRef(x, types); r != nil {
@@ -1370,7 +1370,7 @@ func (e *Engine) Convert(value any, types []string, key string) base.Value {
 		}
 	}
 	if value == "" {
-		return base.EmptyValue(types)
+		return extEmptyValue(types)
 	}
 	str := canon.PyStr(value)
 	var pres base.Value

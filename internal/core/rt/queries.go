@@ -448,6 +448,11 @@ func (e *Engine) SetName(typ, name string) string {
 // (одна запись – одно значение, как её ни читай); у записи базы примера после создания – служебно (base – строка
 // таблицы, все записи которой известны, base_attr); остальное – неизвестно.
 func (e *Engine) QAttr(v base.Value, attr string, inBase bool) base.Value {
+	if base.Ext && v == nil {
+		// (base.Ext) реквизит Неопределено (пустое поле составного типа: ЗаказКлиента.Организация) – NULL, как у
+		// платформы; порт – неизвестно, и условие ЕСТЬNULL(...) <> НЕОПРЕДЕЛЕНО делало неизвестным весь запрос
+		return base.NULL
+	}
 	r, isRef := v.(*base.Ref)
 	if isRef && r.Kind == "empty" {
 		return base.NULL
