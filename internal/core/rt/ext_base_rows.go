@@ -412,7 +412,13 @@ func (e *Engine) extBaseRow(rec *Dict, cols []extBaseCol, own *base.Ref) *py.Dic
 func (e *Engine) extBaseSrc(s QSrc) *qRows {
 	b := e.extRows
 	sm := s.Meta
-	if b == nil || sm.Sub != "" || sm.Args {
+	if b == nil || sm.Args {
+		return nil
+	}
+	if sm.Sub != "" {
+		if base.ObjKinds[sm.Kind] {
+			return e.extBaseTsSrc(s)
+		}
 		return nil
 	}
 	kind := sm.Kind
@@ -467,6 +473,62 @@ func (e *Engine) extBaseSrc(s QSrc) *qRows {
 			}
 		}
 		out.Rows = append(out.Rows, row)
+	}
+	b.mu.Lock()
+	b.rows[low] = out
+	b.mu.Unlock()
+	return &qRows{Cols: out.Cols, Rows: out.Rows}
+}
+
+// extBaseTsSrc – табличная часть объекта («Документ.Имя.ТЧ»), записи которой переданы целиком таблицей (tables:
+// строки всех объектов – Ссылка, НомерСтроки, реквизиты табличной части). ERP 2.6: АмортизацияОС2_4 читает ОС
+// документов принятия к учёту и модернизации. Таблицы нет – в Asked и nil (у порта табличная часть чужого объекта –
+// допущение «пустой базы»).
+func (e *Engine) extBaseTsSrc(s QSrc) *qRows {
+	b := e.extRows
+	sm := s.Meta
+	proper := e.MetaProper(sm.Kind, py.Lower(sm.Name), sm.Name)
+	m := e.extMetaOf(sm.Kind, proper)
+	if m == nil {
+		return nil
+	}
+	var tn string
+	var ts *meta.TS
+	for n, t := range m.TS.All() {
+		if py.Lower(n) == py.Lower(sm.Sub) {
+			tn, ts = n, t
+			break
+		}
+	}
+	if ts == nil {
+		return nil
+	}
+	name := qObjName(sm.Kind, qMetaName(m, proper)) + "." + tn
+	low := py.Lower(name)
+	rows, given := b.tables[low]
+	if !given {
+		e.extBaseAskTable(name)
+		return nil
+	}
+	b.mu.Lock()
+	done := b.rows[low]
+	b.mu.Unlock()
+	if done != nil {
+		return &qRows{Cols: done.Cols, Rows: done.Rows}
+	}
+	cols := [][2]string{{"ссылка", "Ссылка"}, {"номерстроки", "НомерСтроки"}}
+	ec := []extBaseCol{{"ссылка", nil, name + ".Ссылка"}, {"номерстроки", []string{"xs:decimal"}, name + ".НомерСтроки"}}
+	for n, a := range ts.Cols.All() {
+		cols = append(cols, [2]string{py.Lower(n), n})
+		var types []string
+		if a != nil {
+			types = a.Types
+		}
+		ec = append(ec, extBaseCol{py.Lower(n), types, name + "." + n})
+	}
+	out := &qRows{Cols: cols, Rows: make([]any, 0, len(rows))}
+	for _, r := range rows {
+		out.Rows = append(out.Rows, e.extBaseRow(r, ec, nil))
 	}
 	b.mu.Lock()
 	b.rows[low] = out
