@@ -358,6 +358,8 @@ func (e *Engine) MovRegsOf(path string) []string {
 	var m *meta.Meta
 	if e.Track {
 		m = e.metaRtOf(kind, name)
+	} else if e.extRegRecs != nil && kind == "Document" {
+		return e.extMovRegsOf(name) // (base.Ext) по индексу движений документов: ext_meta_coll.go
 	}
 	out := []string{}
 	if m != nil {

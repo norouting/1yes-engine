@@ -148,3 +148,38 @@ func TestExtSetRows(t *testing.T) {
 		t.Errorf("без данных регистра – запрос без него: %s", asked)
 	}
 }
+
+func TestExtSetRowsReadsPostingDocument(t *testing.T) {
+	const module = `
+Процедура ПередЗаписью(Отказ, Замещение)
+    Запрос = Новый Запрос("ВЫБРАТЬ ПЕРВЫЕ 1 ИСТИНА КАК ЕстьДвижения
+    |ИЗ РегистрНакопления.Остатки КАК Т
+    |ГДЕ ИСТИНА В (ВЫБРАТЬ ПЕРВЫЕ 1 ИСТИНА
+    |ИЗ Документ.Тест КАК Д
+    |ГДЕ Т.Регистратор = Д.Ссылка И Т.Склад = Д.Склад)");
+    Если НЕ Запрос.Выполнить().Пустой() Тогда
+        Добавить().Склад = "Найдено";
+    КонецЕсли;
+КонецПроцедуры
+`
+	for _, c := range []struct {
+		name, doc, warehouse string
+		want                 bool
+	}{
+		{"проводимый документ", "doc-1", "Основной", true},
+		{"другой документ", "doc-2", "Основной", false},
+		{"отбор не совпал", "doc-1", "Другой", false},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			d := extBaseData("Товар")
+			tables, _ := d.Get("tables")
+			tables.(*rt.Dict).Set("РегистрНакопления.Остатки", []any{
+				rt.NewDict("Регистратор", rt.NewDict("ref", c.doc, "type", "Документ.Тест"), "Склад", c.warehouse),
+			})
+			got, _ := extBaseRun(extSetRowsArgs(t, module), d)
+			if strings.Contains(got, "«Найдено»") != c.want {
+				t.Errorf("результат запроса из ПередЗаписью: %s", got)
+			}
+		})
+	}
+}

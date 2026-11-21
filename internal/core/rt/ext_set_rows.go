@@ -45,6 +45,11 @@ func (e *Engine) extMovBeforeWrite(c *base.Coll, st *base.State, replace base.Va
 			return false
 		}
 	}
+	if e.extRows != nil && e.extMovDoc == nil {
+		// Модуль набора подменяет Obj. Запросы обработчика читают проводимый документ в той же транзакции.
+		e.extMovDoc = st
+		defer func() { e.extMovDoc = nil }()
+	}
 	full, _ := mvItem(d, "\x00mov").(string)
 	rt := e.Rt()
 	work := st.Fork()

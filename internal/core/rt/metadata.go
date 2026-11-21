@@ -227,9 +227,9 @@ func (e *Engine) MetaMember(path, key, text string) base.Value {
 			return e.Meta.Synonym
 		}
 		if (key == "движения" || key == "registerrecords") && (e.Movements && path == own ||
-			e.BaseLive() && parts[0] == "Document") {
+			e.BaseLive() && parts[0] == "Document" || e.extRegRecs != nil && parts[0] == "Document") {
 			// регистры движений документа (MovMetaRegs; пример мастера – любого документа: проведение объекта
-			// набора, setobjPost)
+			// набора, setobjPost; (base.Ext) с данными базы – любого документа по индексу движений, ext_meta_coll.go)
 			return metaRtSp(path + "#Движения")
 		}
 		if (key == "проведение" || key == "posting") && path == own && e.Meta.Kind == "Document" {

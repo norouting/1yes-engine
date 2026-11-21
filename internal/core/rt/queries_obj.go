@@ -709,8 +709,12 @@ func (e *Engine) qAssumedObjs(s QSrc, params *py.Dict[string, base.Value], st *b
 		}
 	}
 	var own base.Value
+	docState := st
+	if e.extMovDoc != nil {
+		docState = e.extMovDoc
+	}
 	if e.Movements && kind == e.Meta.Kind && py.Lower(name) == py.Lower(metaRtName(e.Meta)) {
-		own, _ = st.Obj.Get("ссылка")
+		own, _ = docState.Obj.Get("ссылка")
 	}
 	withObj := false
 	for _, r := range refs {
@@ -720,12 +724,12 @@ func (e *Engine) qAssumedObjs(s QSrc, params *py.Dict[string, base.Value], st *b
 		}
 		e.qAssumedRef(r)
 		row := newRow()
-		if or, isRef := own.(*base.Ref); isRef && or == r && r.Born {
+		if or, isRef := own.(*base.Ref); isRef && (or == r && r.Born || extOwnBaseRef(or, r)) {
 			// проводимый документ: в транзакции записи 1С читает записанное – его реквизиты (mov_own_rows), а не
 			// объект «пустой базы»
 			cp := *s
 			cp.Meta = base.QMeta{Kind: kind, Name: name}
-			if got := e.MovOwnRows(&cp, st); got != nil && len(got.Rows) > 0 {
+			if got := e.MovOwnRows(&cp, docState); got != nil && len(got.Rows) > 0 {
 				for k, v := range got.Rows[0].All() {
 					row.Set(k, v)
 				}

@@ -538,7 +538,11 @@ func (e *Engine) stmt0(s bsl.Stmt, st *base.State) base.Out {
 		if base.Ext {
 			e.extEachUndef(s.Coll, v, st) // (base.Ext) обход Неопределено: ext_arith_undef.go
 		}
+		if sp, ok := v.(*base.Sp); ok && e.extRegRecs != nil && sp.Kind == "meta" && strings.HasPrefix(sp.Name, "#") {
+			e.extMetaEach = extEachMovements(s) // (base.Ext) ext_meta_coll.go
+		}
 		items, partial := e.IterateLoop(v, st)
+		e.extMetaEach = false
 		e.DepLog = stmtCut(e.DepLog, d0)
 		if len(items) == 0 && !partial && e.Movements && e.Assume && !e.MovPosting && len(e.AssumeLog) > 0 {
 			e.MovSkipLoop(s.Body, s.Coll, st) // пустая коллекция на допущениях: тело не исполнится
@@ -2141,6 +2145,13 @@ func (e *Engine) iterate0(v base.Value, st *base.State) (items []base.Value, par
 			}
 			if truthy(e.Facts) && strings.HasPrefix(x.Name, "#") && !strings.Contains(x.Name, ":") {
 				// Метаданные.ПланыСчетов, Метаданные.Справочники ...: объекты конфигурации этого вида (meta_objects)
+				if items := e.MetaObjects(x.Name[1:]); items != nil {
+					return items, false
+				}
+			}
+			if e.extMetaEach && !truthy(e.Sample) && strings.HasPrefix(x.Name, "#") && !strings.Contains(x.Name, ":") {
+				// (base.Ext) Метаданные.Документы в цикле о движениях документа при данных базы – по каталогу
+				// конфигурации: ext_meta_coll.go
 				if items := e.MetaObjects(x.Name[1:]); items != nil {
 					return items, false
 				}

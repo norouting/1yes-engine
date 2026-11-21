@@ -86,6 +86,7 @@ type Engine struct {
 	// объект формы, реквизиты основного объекта в журнале не трогаем
 	extForeign int
 	extMovBusy map[int64]bool  // наборы движений, ПередЗаписью которых идёт (ext_set_rows.go)
+	extMovDoc  *base.State     // документ, чьи движения записывает ПередЗаписью набора (ext_set_rows.go)
 	extDlMust  map[string]bool // поля Данные динамического списка, которые есть всегда (ext_dynlist.go)
 	// extQParams – сверх оракула (ext_query_params.go): имена параметров, которые код ставил запросу (по UID), на любом
 	// пути
@@ -208,8 +209,10 @@ type Engine struct {
 	MovOwnDoc                                                     bool // (base.Ext) Movements.Own
 	Entered                                                       [][]any
 	extRows                                                       *BaseData
-	extFoStore                                                    *FoStore     // (base.Ext) Movements.FoStore
-	RowSet                                                        *Set[string] // nil – None
+	extFoStore                                                    *FoStore            // (base.Ext) Movements.FoStore
+	extRegRecs                                                    map[string][]string // (base.Ext) Movements.RegRecs при данных базы: документ (нижний регистр) → регистры
+	extMetaEach                                                   bool                // (base.Ext) обходится коллекция, тело цикла спрашивает Движения элемента
+	RowSet                                                        *Set[string]        // nil – None
 	MovConstTypes                                                 func(name string) []string
 	RetWant                                                       *RetWant // nil – None
 	Assume                                                        bool
@@ -536,6 +539,12 @@ func NewEngine(o Opts) *Engine {
 		e.MovOwnDoc = base.Ext && mv.Own
 		if base.Ext {
 			e.extRows, e.extFoStore = mv.Base, mv.FoStore
+			if mv.Base != nil && mv.RegRecs != nil {
+				e.extRegRecs = map[string][]string{}
+				for k, v := range mv.RegRecs.All() {
+					e.extRegRecs[py.Lower(k)] = v
+				}
+			}
 		}
 	}
 	e.Entered = [][]any{}

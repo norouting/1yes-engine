@@ -674,7 +674,8 @@ func resolveBase(f D, repoName string, refresh bool, fo D, inputs D, state D, ce
 			}
 		}
 		if base.Ext && mv.Base != nil {
-			mv.FoStore = foStoreOf(repo) // опции с параметрами по данным базы: rt/ext_fo_params.go
+			mv.FoStore = foStoreOf(repo)    // опции с параметрами по данным базы: rt/ext_fo_params.go
+			mv.RegRecs = regRecordsOf(repo) // Метаданные.Документы и Движения документов: rt/ext_meta_coll.go
 		}
 		if in := get(f, "input"); truthy(in) {
 			if s, ok := in.(string); ok {

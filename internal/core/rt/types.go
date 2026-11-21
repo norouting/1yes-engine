@@ -190,6 +190,10 @@ type Movements struct {
 	// FoStore – (base.Ext) где хранится функциональная опция и с чем связаны параметры функциональных опций
 	// (ext_fo_params.go); nil – не функция.
 	FoStore *FoStore
+	// RegRecs – (base.Ext) регистры движений документов конфигурации: {имя документа: «ВидRegister.Имя»}
+	// (source.Repo.ExtRegisterRecords), документа без движений нет; nil – не прочитаны. Метаданные.Документы и
+	// Движения любого документа в прогоне с данными базы: ext_meta_coll.go.
+	RegRecs *py.Dict[string, []string]
 }
 
 // MayKey – ключ procs._MAY_CHANGE: (id(Proc), номер параметра).
