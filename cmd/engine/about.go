@@ -15,17 +15,23 @@ import (
 //go:embed LICENSE.txt
 var aboutLicense string
 
+const engineRelease = "0.3.1"
+
+func engineVersion() string {
+	rev := buildCommit // коммит 1yes-engine, из которого собран файл (-ldflags -X main.buildCommit)
+	if rev == "" {
+		rev = "без метки сборки"
+	}
+	return fmt.Sprintf("engine %s (%.12s)", engineRelease, rev)
+}
+
 func init() {
 	if len(os.Args) != 2 {
 		return
 	}
 	switch os.Args[1] {
 	case "version", "--version":
-		rev := buildCommit // коммит 1yes-engine, из которого собран файл (-ldflags -X main.buildCommit)
-		if rev == "" {
-			rev = "без метки сборки"
-		}
-		fmt.Printf("engine 0.3.1 (%.12s)\n", rev)
+		fmt.Println(engineVersion())
 	case "license", "--license":
 		fmt.Print(aboutLicense)
 	default:

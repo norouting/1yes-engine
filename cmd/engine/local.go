@@ -62,8 +62,9 @@ type localOpts struct {
 // localRepo – вид репо пользователя для ручек /cfg: id, адрес «GitLab» и ветка; fix – подмена коммитов вида на
 // коммиты пользователя и путей src/cf на его каталог в тексте ответа (выгрузка не в src/cf).
 type localRepo struct {
-	id, url, branch string
-	fix             *strings.Replacer
+	id, url, branch              string
+	mainName, mainRev, branchRev string
+	fix                          *strings.Replacer
 }
 
 func localMain(argv []string) int {
@@ -378,6 +379,7 @@ func localOpen(state string, o localOpts) (*localRepo, error) {
 			return nil, err
 		}
 	}
+	l.mainName, l.mainRev, l.branchRev = mainName, mainRev, branchRev
 	l.fix = strings.NewReplacer(pairs...)
 	return l, nil
 }

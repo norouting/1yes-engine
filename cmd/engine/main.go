@@ -41,11 +41,14 @@ func main() {
 	if len(os.Args) >= 2 && os.Args[1] == "local" {
 		os.Exit(localMain(os.Args[2:]))
 	}
+	if len(os.Args) >= 2 && os.Args[1] == "mcp" {
+		os.Exit(localMCPMain(os.Args[2:]))
+	}
 	if len(os.Args) >= 2 && os.Args[1] == "repost" {
 		os.Exit(repostMain(os.Args[2:]))
 	}
 	if len(os.Args) < 3 || os.Args[1] != "dump" {
-		fmt.Fprintln(os.Stderr, localUsage+"\n\nengine version | engine license\n\nКоманды сервиса исполнителя "+
+		fmt.Fprintln(os.Stderr, localUsage+"\n\n"+localMCPUsage+"\n\nengine version | engine license\n\nКоманды сервиса исполнителя "+
 			"(нужны сервисы исходников конфигурации, см. README.md):\n"+flowsUsage+"\n"+chatUsage+"\n"+vizUsage+"\n"+formsUsage+"\n"+checkUsage+"\n"+repostUsage+"\n"+snapshotUsage)
 		os.Exit(2)
 	}
