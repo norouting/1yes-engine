@@ -29,9 +29,12 @@ import (
 	"sync"
 	"time"
 
+	"github.com/1yes-pro/engine/internal/canon"
 	"github.com/1yes-pro/engine/internal/config"
 	"github.com/1yes-pro/engine/internal/core/base"
+	"github.com/1yes-pro/engine/internal/core/source"
 	"github.com/1yes-pro/engine/internal/par"
+	"github.com/1yes-pro/engine/internal/viz"
 )
 
 const localMCPUsage = `engine mcp --repo [ИМЯ=]ПУТЬ [--repo ...] [--main ВЕТКА] [--src КАТАЛОГ] [--profile ФАЙЛ]
@@ -43,11 +46,16 @@ const localMCPUsage = `engine mcp --repo [ИМЯ=]ПУТЬ [--repo ...] [--main 
 var localMCPCapabilities = []string{
 	"repo_info",
 	"check_branch",
+	"check_code",
+	"check_steps",
 	"run_scenario",
 	"build_report",
 	"get_report",
 	"render_form",
 	"explain_field",
+	"flow_find",
+	"flow_object",
+	"flow_expand",
 }
 
 type localMCPRepo struct {
@@ -276,6 +284,10 @@ type localMCPReq struct {
 	Params  json.RawMessage `json:"params"`
 }
 
+func localMCPText(text string) []any {
+	return []any{map[string]any{"type": "text", "text": text}}
+}
+
 func (m *localMCPServer) serveStdio(r io.Reader, w io.Writer) error {
 	br := bufio.NewReaderSize(r, 64*1024)
 	enc := json.NewEncoder(w)
@@ -305,7 +317,7 @@ func (m *localMCPServer) serveStdio(r io.Reader, w io.Writer) error {
 				if len(req.ID) == 0 {
 					continue // уведомление JSON-RPC
 				}
-				res, code, msg := m.dispatch("", req.Method, req.Params)
+				res, code, msg := m.dispatch("", false, req.Method, req.Params)
 				out := map[string]any{"jsonrpc": "2.0", "id": req.ID}
 				if code != 0 {
 					out["error"] = map[string]any{"code": code, "message": msg}
@@ -368,7 +380,7 @@ func (m *localMCPServer) handleHTTP(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusAccepted)
 		return
 	}
-	res, code, msg := m.dispatch(repoHint, req.Method, req.Params)
+	res, code, msg := m.dispatch(repoHint, true, req.Method, req.Params)
 	out := map[string]any{"jsonrpc": "2.0", "id": req.ID}
 	if code != 0 {
 		out["error"] = map[string]any{"code": code, "message": msg}
@@ -385,9 +397,11 @@ func (m *localMCPServer) instructions(repoHint string) string {
 		target = repoHint
 	}
 	return "Автономный исполнитель 1С по локальному git-репо (" + target + "): работает без сервисов облака и без базы данных. " +
-		"Поддерживает: repo_info (актуальный Git SHA, ветка и возможности), check_branch (проверка компиляции, XML и обработчиков ветки), " +
+		"Поддерживает: repo_info (актуальный Git SHA, ветка и возможности), check_branch (проверка компиляции, XML, обработчиков и запросов ветки), " +
+		"check_code (проверка куска BSL-кода против метаданных), check_steps (проверка .feature Vanessa против форм), " +
 		"run_scenario (исполнение сценария объекта), build_report и get_report (сравнение до/после по ветке), " +
-		"render_form (дерево и холст формы), explain_field (источник значения поля формы). " +
+		"render_form (дерево, PNG и холст формы), explain_field (источник значения поля формы), " +
+		"flow_find / flow_object / flow_expand (поиск и схемы объекта Flow). " +
 		"Для фиксации ревизии передавайте expected_sha – при расхождении с фактическим коммитом вызов будет отклонён."
 }
 
@@ -418,13 +432,15 @@ func (m *localMCPServer) toolsList() []any {
 		"description": "Дождаться завершения отчёта в этом же вызове (по умолчанию false – вернуть id для get_report)"}
 
 	formProps := withCommon(map[string]any{
-		"object":   mcpScenarioProps["object"],
-		"form":     mcpScenarioProps["form"],
-		"existing": mcpScenarioProps["existing"],
-		"data":     mcpScenarioProps["data"],
-		"fo":       mcpScenarioProps["fo"],
-		"branch":   map[string]any{"type": "string", "description": "Ветка с правкой (необязательно; без неё – на main)"},
-		"out":      map[string]any{"type": "string", "description": "Каталог для PNG и JSON холста формы"},
+		"object":         mcpScenarioProps["object"],
+		"form":           mcpScenarioProps["form"],
+		"existing":       mcpScenarioProps["existing"],
+		"data":           mcpScenarioProps["data"],
+		"fo":             mcpScenarioProps["fo"],
+		"branch":         map[string]any{"type": "string", "description": "Ветка с правкой (необязательно; без неё – на main)"},
+		"out":            map[string]any{"type": "string", "description": "Каталог для записи PNG и JSON холста формы на диск"},
+		"include_image":  map[string]any{"type": "boolean", "description": "Вернуть картинку PNG прямо в ответе MCP (по умолчанию true для HTTP и false для stdio)"},
+		"include_canvas": map[string]any{"type": "boolean", "description": "Вернуть JSON холста редактора «Формы» прямо в ответе MCP"},
 	})
 	explainProps := withCommon(mcpScenarioProps)
 	explainProps["branch"] = map[string]any{"type": "string", "description": "Ветка с правкой (необязательно; без неё – на main)"}
@@ -455,6 +471,31 @@ func (m *localMCPServer) toolsList() []any {
 				"properties": withCommon(map[string]any{
 					"branch": map[string]any{"type": "string",
 						"description": "Ветка с правкой (по умолчанию текущая ветка HEAD)"},
+				}),
+			},
+		},
+		map[string]any{
+			"name":        "check_code",
+			"description": "Проверяет отдельный фрагмент кода 1С (BSL, например шаг Vanessa или Выполнить()) против метаданных конфигурации: компиляция, запросы, поля, таблицы, перечисления и менеджеры.",
+			"inputSchema": map[string]any{
+				"type":     "object",
+				"required": []string{"code"},
+				"properties": withCommon(map[string]any{
+					"code":   map[string]any{"type": "string", "description": "Текст BSL-кода (тело процедуры)"},
+					"client": map[string]any{"type": "boolean", "description": "Проверять как клиентский код (тонкий клиент / Vanessa), по умолчанию false (сервер)"},
+					"branch": map[string]any{"type": "string", "description": "Ветка с правкой (необязательно; без неё – на main)"},
+				}),
+			},
+		},
+		map[string]any{
+			"name":        "check_steps",
+			"description": "Проверяет шаги автотеста Vanessa Automation (.feature) против форм конфигурации: скрытые элементы Form.xml и динамическая видимость в модулях форм.",
+			"inputSchema": map[string]any{
+				"type":     "object",
+				"required": []string{"feature"},
+				"properties": withCommon(map[string]any{
+					"feature": map[string]any{"type": "string", "description": "Текст сценария .feature"},
+					"branch":  map[string]any{"type": "string", "description": "Ветка с правкой (необязательно; без неё – на main)"},
 				}),
 			},
 		},
@@ -491,7 +532,7 @@ func (m *localMCPServer) toolsList() []any {
 		},
 		map[string]any{
 			"name":        "render_form",
-			"description": "Собирает форму объекта как её увидит пользователь (дерево, скрытые элементы, PNG и холст редактора «Формы»).",
+			"description": "Собирает форму объекта как её увидит пользователь: дерево, скрытые элементы, картинка PNG (в ответе MCP и/или на диске) и JSON холста редактора «Формы».",
 			"inputSchema": map[string]any{
 				"type":       "object",
 				"required":   []string{"object"},
@@ -507,10 +548,46 @@ func (m *localMCPServer) toolsList() []any {
 				"properties": explainProps,
 			},
 		},
+		map[string]any{
+			"name":        "flow_find",
+			"description": "Поиск объектов конфигурации для схемы Flow по имени, синониму или словам.",
+			"inputSchema": map[string]any{
+				"type":     "object",
+				"required": []string{"query"},
+				"properties": withCommon(map[string]any{
+					"query": map[string]any{"type": "string", "description": "Поисковая строка (слова имени или синонима)"},
+					"limit": map[string]any{"type": "integer", "minimum": 1, "maximum": 100, "description": "Максимум результатов (по умолчанию 20)"},
+				}),
+			},
+		},
+		map[string]any{
+			"name":        "flow_object",
+			"description": "Строит схему объекта Flow: реквизиты, связи, движения, ввод на основании, подписки и логика. Возвращает сводку и при include_json=true полный JSON схемы.",
+			"inputSchema": map[string]any{
+				"type":     "object",
+				"required": []string{"object"},
+				"properties": withCommon(map[string]any{
+					"object":       map[string]any{"type": "string", "description": "Ссылка объекта («Документ.Имя», «Справочник.Имя», «Отчет.Имя» и т.д.)"},
+					"include_json": map[string]any{"type": "boolean", "description": "Вернуть полный JSON схемы для отрисовки Flow (по умолчанию false – компактная сводка)"},
+				}),
+			},
+		},
+		map[string]any{
+			"name":        "flow_expand",
+			"description": "Раскрывает свёрнутую группу узлов схемы Flow объекта (based_on, journals или reports).",
+			"inputSchema": map[string]any{
+				"type":     "object",
+				"required": []string{"object", "node"},
+				"properties": withCommon(map[string]any{
+					"object": map[string]any{"type": "string", "description": "Ссылка объекта («Документ.Имя» и т.д.)"},
+					"node":   map[string]any{"type": "string", "description": "Ключ группы: based_on | journals | reports"},
+				}),
+			},
+		},
 	}
 }
 
-func (m *localMCPServer) dispatch(repoHint, method string, params json.RawMessage) (any, int, string) {
+func (m *localMCPServer) dispatch(repoHint string, isHTTP bool, method string, params json.RawMessage) (any, int, string) {
 	switch method {
 	case "initialize":
 		var p struct {
@@ -542,10 +619,10 @@ func (m *localMCPServer) dispatch(repoHint, method string, params json.RawMessag
 			return nil, -32602, "параметры не разобраны: " + err.Error()
 		}
 		t0 := time.Now()
-		text, isErr := m.callTool(repoHint, p.Name, p.Arguments)
+		content, isErr := m.callTool(repoHint, isHTTP, p.Name, p.Arguments)
 		log.Printf("local-mcp %s %.1f с ошибка=%v", p.Name, time.Since(t0).Seconds(), isErr)
 		return map[string]any{
-			"content": []any{map[string]any{"type": "text", "text": text}},
+			"content": content,
 			"isError": isErr,
 		}, 0, ""
 	}
@@ -554,12 +631,21 @@ func (m *localMCPServer) dispatch(repoHint, method string, params json.RawMessag
 
 type localMCPToolArgs struct {
 	mcpArgs
-	RepositoryID string   `json:"repository_id"`
-	Main         string   `json:"main"`
-	ExpectedSHA  string   `json:"expected_sha"`
-	Wait         bool     `json:"wait"`
-	Field        []string `json:"field"`
-	Out          string   `json:"out"`
+	RepositoryID  string   `json:"repository_id"`
+	Main          string   `json:"main"`
+	ExpectedSHA   string   `json:"expected_sha"`
+	Wait          bool     `json:"wait"`
+	Field         []string `json:"field"`
+	Out           string   `json:"out"`
+	IncludeImage  *bool    `json:"include_image"`
+	IncludeCanvas bool     `json:"include_canvas"`
+	Code          string   `json:"code"`
+	Client        bool     `json:"client"`
+	Feature       string   `json:"feature"`
+	Query         string   `json:"query"`
+	Limit         int      `json:"limit"`
+	Node          string   `json:"node"`
+	IncludeJSON   bool     `json:"include_json"`
 }
 
 func (m *localMCPServer) resolveRepo(repoHint, argRepo string) (*localMCPRepo, string) {
@@ -600,16 +686,16 @@ func checkExpectedSHA(expected, actual string) string {
 	return ""
 }
 
-func (m *localMCPServer) callTool(repoHint, name string, raw json.RawMessage) (text string, isErr bool) {
+func (m *localMCPServer) callTool(repoHint string, isHTTP bool, name string, raw json.RawMessage) (content []any, isErr bool) {
 	defer func() {
 		if e := recover(); e != nil {
-			text, isErr = fmt.Sprintf("исполнитель упал: %v", e), true
+			content, isErr = localMCPText(fmt.Sprintf("исполнитель упал: %v", e)), true
 		}
 	}()
 	var a localMCPToolArgs
 	if len(raw) > 0 && string(raw) != "null" {
 		if err := json.Unmarshal(raw, &a); err != nil {
-			return "ошибка входа: аргументы не разобраны: " + err.Error(), true
+			return localMCPText("ошибка входа: аргументы не разобраны: " + err.Error()), true
 		}
 	}
 	for i, x := range a.Assume {
@@ -619,21 +705,75 @@ func (m *localMCPServer) callTool(repoHint, name string, raw json.RawMessage) (t
 	}
 	switch name {
 	case "repo_info":
-		return m.toolRepoInfo(repoHint, &a)
+		t, bad := m.toolRepoInfo(repoHint, &a)
+		return localMCPText(t), bad
 	case "check_branch":
-		return m.toolCheck(repoHint, &a)
+		t, bad := m.toolCheck(repoHint, &a)
+		return localMCPText(t), bad
+	case "check_code":
+		t, bad := m.toolCheckCode(repoHint, &a)
+		return localMCPText(t), bad
+	case "check_steps":
+		t, bad := m.toolCheckSteps(repoHint, &a)
+		return localMCPText(t), bad
 	case "run_scenario":
-		return m.toolScenario(repoHint, &a)
+		t, bad := m.toolScenario(repoHint, &a)
+		return localMCPText(t), bad
 	case "build_report":
-		return m.toolBuildReport(repoHint, &a)
+		t, bad := m.toolBuildReport(repoHint, &a)
+		return localMCPText(t), bad
 	case "get_report":
-		return m.toolGetReport(repoHint, &a)
+		t, bad := m.toolGetReport(repoHint, &a)
+		return localMCPText(t), bad
 	case "render_form":
-		return m.toolForm(repoHint, &a)
+		return m.toolForm(repoHint, isHTTP, &a)
 	case "explain_field":
-		return m.toolExplain(repoHint, &a)
+		t, bad := m.toolExplain(repoHint, &a)
+		return localMCPText(t), bad
+	case "flow_find":
+		t, bad := m.toolFlowFind(repoHint, &a)
+		return localMCPText(t), bad
+	case "flow_object":
+		t, bad := m.toolFlowObject(repoHint, &a)
+		return localMCPText(t), bad
+	case "flow_expand":
+		t, bad := m.toolFlowExpand(repoHint, &a)
+		return localMCPText(t), bad
 	}
-	return "неподдерживаемая возможность: нет инструмента " + name, true
+	return localMCPText("неподдерживаемая возможность: нет инструмента " + name), true
+}
+
+func (m *localMCPServer) openSourceRepo(r *localMCPRepo, a *localMCPToolArgs, allowBranch bool) (*localRepo, *source.Repo, string, string) {
+	cmd := "scenario"
+	if allowBranch && strings.TrimSpace(a.Branch) != "" {
+		cmd = "form"
+	}
+	l, errMsg := m.openFor(r, cmd, a)
+	if errMsg != "" {
+		return nil, nil, "", errMsg
+	}
+	q := &cfgRequest{
+		RepositoryID: l.id,
+		GitURL:       l.url,
+		Token:        localToken,
+		mcpArgs:      mcpArgs{Branch: l.branch},
+	}
+	if r.profile != "" {
+		p, err := localProfile(r.profile)
+		if err != nil {
+			return nil, nil, "", "ошибка входа: " + err.Error()
+		}
+		q.Profile = p
+	}
+	side, err := m.srv.formSides(q)
+	if err != nil {
+		return nil, nil, "", "ошибка входа: " + err.Error()
+	}
+	sha := l.mainRev
+	if l.branchRev != "" {
+		sha = l.branchRev
+	}
+	return l, side.repo, sha, ""
 }
 
 func (m *localMCPServer) toolRepoInfo(repoHint string, a *localMCPToolArgs) (string, bool) {
@@ -778,6 +918,64 @@ func (m *localMCPServer) toolCheck(repoHint string, a *localMCPToolArgs) (string
 	return header + text, false
 }
 
+func (m *localMCPServer) toolCheckCode(repoHint string, a *localMCPToolArgs) (string, bool) {
+	if strings.TrimSpace(a.Code) == "" {
+		return "ошибка входа: нужен непустой code", true
+	}
+	r, errMsg := m.resolveRepo(repoHint, a.RepositoryID)
+	if errMsg != "" {
+		return errMsg, true
+	}
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	l, rp, sha, errMsg := m.openSourceRepo(r, a, true)
+	if errMsg != "" {
+		return errMsg, true
+	}
+	errs, err := codeErrs(rp, a.Code, a.Client)
+	if err != nil {
+		return "ошибка входа: " + err.Error(), true
+	}
+	status := "ok"
+	body := "Ошибок не найдено."
+	if len(errs) > 0 {
+		status = "configuration_errors"
+		body = l.fix.Replace(strings.Join(errs, "\n"))
+	}
+	header := fmt.Sprintf("repository_id: %s\nsha: %s\nclient: %v\nstatus: %s\nerrors: %d\n\n",
+		r.alias, sha, a.Client, status, len(errs))
+	return header + body, false
+}
+
+func (m *localMCPServer) toolCheckSteps(repoHint string, a *localMCPToolArgs) (string, bool) {
+	if strings.TrimSpace(a.Feature) == "" {
+		return "ошибка входа: нужен непустой feature", true
+	}
+	r, errMsg := m.resolveRepo(repoHint, a.RepositoryID)
+	if errMsg != "" {
+		return errMsg, true
+	}
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	l, rp, sha, errMsg := m.openSourceRepo(r, a, true)
+	if errMsg != "" {
+		return errMsg, true
+	}
+	errs, err := safeStepsErrs(rp, a.Feature)
+	if err != nil {
+		return "ошибка входа: " + err.Error(), true
+	}
+	status := "ok"
+	body := "Ошибок не найдено."
+	if len(errs) > 0 {
+		status = "configuration_errors"
+		body = l.fix.Replace(strings.Join(errs, "\n"))
+	}
+	header := fmt.Sprintf("repository_id: %s\nsha: %s\nstatus: %s\nerrors: %d\n\n",
+		r.alias, sha, status, len(errs))
+	return header + body, false
+}
+
 func (m *localMCPServer) toolScenario(repoHint string, a *localMCPToolArgs) (string, bool) {
 	if strings.TrimSpace(a.Object) == "" {
 		return "ошибка входа: нужен object – объект сценария («Документ.Имя»)", true
@@ -909,38 +1107,67 @@ func (m *localMCPServer) toolGetReport(repoHint string, a *localMCPToolArgs) (st
 	return header + text, false
 }
 
-func (m *localMCPServer) toolForm(repoHint string, a *localMCPToolArgs) (string, bool) {
+func (m *localMCPServer) toolForm(repoHint string, isHTTP bool, a *localMCPToolArgs) ([]any, bool) {
 	if strings.TrimSpace(a.Object) == "" {
-		return "ошибка входа: нужен object – объект формы («Документ.Имя[.Форма]»)", true
+		return localMCPText("ошибка входа: нужен object – объект формы («Документ.Имя[.Форма]»)"), true
 	}
 	r, errMsg := m.resolveRepo(repoHint, a.RepositoryID)
 	if errMsg != "" {
-		return errMsg, true
+		return localMCPText(errMsg), true
 	}
 	r.mu.Lock()
 	defer r.mu.Unlock()
 	l, errMsg := m.openFor(r, "form", a)
 	if errMsg != "" {
-		return errMsg, true
+		return localMCPText(errMsg), true
 	}
 	body, errMsg := m.buildBody(r, l, a, true)
 	if errMsg != "" {
-		return errMsg, true
+		return localMCPText(errMsg), true
 	}
 	out, err := localCall(m.srv, "POST", "/cfg/form", body)
 	if err != nil {
-		return "ошибка входа: " + err.Error(), true
-	}
-	text, err := localFormFiles(localOpts{object: a.Object, branch: l.branch, out: a.Out}, m.state, out)
-	if err != nil {
-		return err.Error(), true
+		return localMCPText("ошибка входа: " + err.Error()), true
 	}
 	sha := l.mainRev
 	if l.branchRev != "" {
 		sha = l.branchRev
 	}
+	includeImage := isHTTP
+	if a.IncludeImage != nil {
+		includeImage = *a.IncludeImage
+	}
+
+	text := fmt.Sprint(out["text"])
+	if a.Out != "" || (!isHTTP && !includeImage) {
+		saved, err := localFormFiles(localOpts{object: a.Object, branch: l.branch, out: a.Out}, m.state, out)
+		if err != nil {
+			return localMCPText(err.Error()), true
+		}
+		text = saved
+	}
 	header := fmt.Sprintf("repository_id: %s\nsha: %s\n\n", r.alias, sha)
-	return header + l.fix.Replace(text), false
+	items := []any{
+		map[string]any{"type": "text", "text": header + l.fix.Replace(text)},
+	}
+	if includeImage {
+		if pngB64, ok := out["png"].(string); ok && pngB64 != "" {
+			items = append(items, map[string]any{
+				"type":     "image",
+				"data":     pngB64,
+				"mimeType": "image/png",
+			})
+		}
+	}
+	if a.IncludeCanvas {
+		if canvasBytes, err := json.Marshal(out["canvas"]); err == nil {
+			items = append(items, map[string]any{
+				"type": "text",
+				"text": "```json\n" + string(canvasBytes) + "\n```",
+			})
+		}
+	}
+	return items, false
 }
 
 func (m *localMCPServer) toolExplain(repoHint string, a *localMCPToolArgs) (string, bool) {
@@ -981,4 +1208,104 @@ func (m *localMCPServer) toolExplain(repoHint string, a *localMCPToolArgs) (stri
 	}
 	header := fmt.Sprintf("repository_id: %s\nsha: %s\n\n", r.alias, sha)
 	return header + l.fix.Replace(fmt.Sprint(out["text"])), false
+}
+
+func (m *localMCPServer) toolFlowFind(repoHint string, a *localMCPToolArgs) (string, bool) {
+	query := strings.TrimSpace(a.Query)
+	if query == "" {
+		return "ошибка входа: нужен query для поиска объектов", true
+	}
+	limit := a.Limit
+	if limit <= 0 {
+		limit = 20
+	}
+	if limit > 100 {
+		limit = 100
+	}
+	r, errMsg := m.resolveRepo(repoHint, a.RepositoryID)
+	if errMsg != "" {
+		return errMsg, true
+	}
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	_, rp, sha, errMsg := m.openSourceRepo(r, a, false)
+	if errMsg != "" {
+		return errMsg, true
+	}
+	found, err := viz.Find(rp, query, limit)
+	if err != nil {
+		return "ошибка входа: " + err.Error(), true
+	}
+	var items []map[string]any
+	for _, x := range found {
+		items = append(items, map[string]any{
+			"ref":        canon.PyStr(objGet(x, "ref")),
+			"title":      canon.PyStr(objGet(x, "title")),
+			"type":       canon.PyStr(objGet(x, "type")),
+			"name":       canon.PyStr(objGet(x, "name")),
+			"type_title": canon.PyStr(objGet(x, "type_title")),
+		})
+	}
+	if items == nil {
+		items = []map[string]any{}
+	}
+	b, _ := json.MarshalIndent(map[string]any{
+		"repository_id": r.alias,
+		"sha":           sha,
+		"query":         query,
+		"items":         items,
+	}, "", "  ")
+	return string(b), false
+}
+
+func (m *localMCPServer) toolFlowObject(repoHint string, a *localMCPToolArgs) (string, bool) {
+	obj := strings.TrimSpace(a.Object)
+	if obj == "" {
+		return "ошибка входа: нужен object («Документ.Имя», «Справочник.Имя» и т.д.)", true
+	}
+	r, errMsg := m.resolveRepo(repoHint, a.RepositoryID)
+	if errMsg != "" {
+		return errMsg, true
+	}
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	_, rp, sha, errMsg := m.openSourceRepo(r, a, false)
+	if errMsg != "" {
+		return errMsg, true
+	}
+	schema, err := viz.Build(rp, obj)
+	if err != nil {
+		return "ошибка входа: " + err.Error(), true
+	}
+	if a.IncludeJSON {
+		return viz.Dumps(schema), false
+	}
+	nodes, _ := objGet(schema, "nodes").([]any)
+	edges, _ := objGet(schema, "edges").([]any)
+	header := fmt.Sprintf("repository_id: %s\nsha: %s\nnodes: %d\nedges: %d\n\n",
+		r.alias, sha, len(nodes), len(edges))
+	return header + viz.Summary(schema), false
+}
+
+func (m *localMCPServer) toolFlowExpand(repoHint string, a *localMCPToolArgs) (string, bool) {
+	obj := strings.TrimSpace(a.Object)
+	node := strings.TrimSpace(a.Node)
+	if obj == "" || node == "" {
+		return "ошибка входа: нужны object и node (based_on | journals | reports)", true
+	}
+	r, errMsg := m.resolveRepo(repoHint, a.RepositoryID)
+	if errMsg != "" {
+		return errMsg, true
+	}
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	_, rp, _, errMsg := m.openSourceRepo(r, a, false)
+	if errMsg != "" {
+		return errMsg, true
+	}
+	part, err := viz.Expand(rp, obj, node)
+	if err != nil {
+		return "ошибка входа: " + err.Error(), true
+	}
+	return viz.Dumps(part), false
 }

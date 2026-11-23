@@ -239,3 +239,150 @@ func TestLocalMCPHTTPAuthAllowlistRevocationAndReport(t *testing.T) {
 		t.Fatalf("с новым токеном ожидался 200, получен %d", rec.Code)
 	}
 }
+
+func TestLocalMCPExtendedToolsCodeStepsFormAndFlow(t *testing.T) {
+	work, state := localFormFixture(t)
+	cfgGit(t, work, "switch", "-q", "main")
+	cfgWrite(t, work, map[string]string{
+		"Configuration.xml": `<?xml version="1.0" encoding="UTF-8"?><MetaDataObject xmlns="http://v8.1c.ru/8.3/MDClasses">` +
+			`<Configuration><Properties><Name>Проба</Name></Properties><ChildObjects><Catalog>Т</Catalog>` +
+			`<Catalog>Товары</Catalog><CommonModule>М</CommonModule></ChildObjects></Configuration></MetaDataObject>`,
+		"Catalogs/Товары.xml": `<?xml version="1.0" encoding="UTF-8"?><MetaDataObject ` +
+			`xmlns="http://v8.1c.ru/8.3/MDClasses" xmlns:v8="http://v8.1c.ru/8.1/data/core" ` +
+			`xmlns:xs="http://www.w3.org/2001/XMLSchema"><Catalog uuid="00000000-0000-0000-0000-000000000009">` +
+			`<Properties><Name>Товары</Name></Properties><ChildObjects/></Catalog></MetaDataObject>`,
+	})
+	cfgGit(t, work, "add", "-A")
+	cfgGit(t, work, "commit", "-q", "-m", "товары")
+	mainSHA := cfgGit(t, work, "rev-parse", "main")
+	srv, err := newLocalMCPServer(localMCPOpts{
+		repos:  []string{"demo=" + work},
+		state:  state,
+		addr:   "127.0.0.1:0",
+		noAuth: true,
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	h := srv.httpHandler()
+
+	// 1. check_code: валидный код и дефектный код (несуществующий справочник)
+	rec := mcpJSONRPC(t, h, "/mcp?repository_id=demo", "", map[string]any{
+		"jsonrpc": "2.0", "id": 1, "method": "tools/call",
+		"params": map[string]any{
+			"name":      "check_code",
+			"arguments": map[string]any{"code": "А = Справочники.Т.ПустаяСсылка();", "expected_sha": mainSHA},
+		},
+	})
+	if rec.Code != http.StatusOK {
+		t.Fatalf("check_code ok HTTP %d: %s", rec.Code, rec.Body.String())
+	}
+	var out map[string]any
+	_ = json.Unmarshal(rec.Body.Bytes(), &out)
+	res := out["result"].(map[string]any)
+	txt := res["content"].([]any)[0].(map[string]any)["text"].(string)
+	if res["isError"].(bool) || !strings.Contains(txt, "status: ok") {
+		t.Fatalf("ожидался status: ok для валидного кода:\n%s", txt)
+	}
+
+	rec = mcpJSONRPC(t, h, "/mcp?repository_id=demo", "", map[string]any{
+		"jsonrpc": "2.0", "id": 2, "method": "tools/call",
+		"params": map[string]any{
+			"name":      "check_code",
+			"arguments": map[string]any{"code": "А = Справочники.НетТакого.ПустаяСсылка();", "expected_sha": mainSHA},
+		},
+	})
+	_ = json.Unmarshal(rec.Body.Bytes(), &out)
+	res = out["result"].(map[string]any)
+	txt = res["content"].([]any)[0].(map[string]any)["text"].(string)
+	if res["isError"].(bool) || !strings.Contains(txt, "status: configuration_errors") {
+		t.Fatalf("ожидался дефект конфигурации для несуществующего справочника:\n%s", txt)
+	}
+
+	// 2. check_steps: прогон текста .feature
+	rec = mcpJSONRPC(t, h, "/mcp?repository_id=demo", "", map[string]any{
+		"jsonrpc": "2.0", "id": 3, "method": "tools/call",
+		"params": map[string]any{
+			"name":      "check_steps",
+			"arguments": map[string]any{"feature": "Сценарий: Проверка\nИ я закрываю окно", "expected_sha": mainSHA},
+		},
+	})
+	_ = json.Unmarshal(rec.Body.Bytes(), &out)
+	res = out["result"].(map[string]any)
+	txt = res["content"].([]any)[0].(map[string]any)["text"].(string)
+	if res["isError"].(bool) || !strings.Contains(txt, "status: ok") {
+		t.Fatalf("неожиданный ответ check_steps:\n%s", txt)
+	}
+
+	// 3. render_form по HTTP: возвращает и текст, и image/png, и JSON холста
+	rec = mcpJSONRPC(t, h, "/mcp?repository_id=demo", "", map[string]any{
+		"jsonrpc": "2.0", "id": 4, "method": "tools/call",
+		"params": map[string]any{
+			"name":      "render_form",
+			"arguments": map[string]any{"object": "Справочник.Т.Ф", "include_canvas": true, "expected_sha": mainSHA},
+		},
+	})
+	_ = json.Unmarshal(rec.Body.Bytes(), &out)
+	res = out["result"].(map[string]any)
+	if res["isError"].(bool) {
+		t.Fatalf("render_form ошибка: %+v", res)
+	}
+	blocks := res["content"].([]any)
+	hasImage, hasCanvas := false, false
+	for _, b := range blocks {
+		bm := b.(map[string]any)
+		if bm["type"] == "image" && bm["mimeType"] == "image/png" && len(bm["data"].(string)) > 50 {
+			hasImage = true
+		}
+		if bm["type"] == "text" && strings.Contains(bm["text"].(string), "```json") {
+			hasCanvas = true
+		}
+	}
+	if !hasImage || !hasCanvas {
+		t.Fatalf("render_form по HTTP должен вернуть image/png и canvas JSON (image=%v canvas=%v)", hasImage, hasCanvas)
+	}
+
+	// 4. explain_field по HTTP
+	rec = mcpJSONRPC(t, h, "/mcp?repository_id=demo", "", map[string]any{
+		"jsonrpc": "2.0", "id": 5, "method": "tools/call",
+		"params": map[string]any{
+			"name":      "explain_field",
+			"arguments": map[string]any{"object": "Справочник.Т.Ф", "field": []string{"Вид"}, "write": true, "expected_sha": mainSHA},
+		},
+	})
+	_ = json.Unmarshal(rec.Body.Bytes(), &out)
+	res = out["result"].(map[string]any)
+	txt = res["content"].([]any)[0].(map[string]any)["text"].(string)
+	if res["isError"].(bool) || !strings.Contains(txt, "из кода") {
+		t.Fatalf("explain_field ошибка:\n%s", txt)
+	}
+
+	// 5. flow_find и flow_object
+	rec = mcpJSONRPC(t, h, "/mcp?repository_id=demo", "", map[string]any{
+		"jsonrpc": "2.0", "id": 6, "method": "tools/call",
+		"params": map[string]any{
+			"name":      "flow_find",
+			"arguments": map[string]any{"query": "Товары", "expected_sha": mainSHA},
+		},
+	})
+	_ = json.Unmarshal(rec.Body.Bytes(), &out)
+	res = out["result"].(map[string]any)
+	txt = res["content"].([]any)[0].(map[string]any)["text"].(string)
+	if res["isError"].(bool) || !strings.Contains(txt, "Товары") {
+		t.Fatalf("flow_find не нашёл Товары:\n%s", txt)
+	}
+
+	rec = mcpJSONRPC(t, h, "/mcp?repository_id=demo", "", map[string]any{
+		"jsonrpc": "2.0", "id": 7, "method": "tools/call",
+		"params": map[string]any{
+			"name":      "flow_object",
+			"arguments": map[string]any{"object": "Справочник.Товары", "include_json": true, "expected_sha": mainSHA},
+		},
+	})
+	_ = json.Unmarshal(rec.Body.Bytes(), &out)
+	res = out["result"].(map[string]any)
+	txt = res["content"].([]any)[0].(map[string]any)["text"].(string)
+	if res["isError"].(bool) || !strings.Contains(txt, `"nodes"`) {
+		t.Fatalf("flow_object не вернул схему:\n%s", txt)
+	}
+}
