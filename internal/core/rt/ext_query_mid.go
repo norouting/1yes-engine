@@ -31,12 +31,22 @@ func extMidStmt(x *dcs.BatchStmt, mid bool) *dcs.BatchStmt {
 	return &y
 }
 
+func (e *Engine) qUnknownBatchResult(x *dcs.BatchStmt, mid bool) *base.Coll {
+	result := e.qUnknownResult(extMidStmt(x, mid))
+	if mid && x.Into != "" {
+		result.B.P().Set(qTempResultProp, base.H(true))
+	}
+	return result
+}
+
 // extMidResult – результат ПОМЕСТИТЬ пакета с промежуточными данными: строки помещённой таблицы (с ДОБАВИТЬ – все
 // её строки); их нет – неизвестно, сколько записей.
 func (e *Engine) extMidResult(x *dcs.BatchStmt, params *py.Dict[string, base.Value], st *base.State) *base.Coll {
 	got, _ := e.QRows.Get(py.Lower(x.Into))
 	if got == nil {
-		return e.qUnknownResult(extMidStmt(x, true))
+		return e.qUnknownBatchResult(x, true)
 	}
-	return e.QResult(extMidStmt(x, true), params, st, got, false)
+	result := e.QResult(extMidStmt(x, true), params, st, got, false)
+	result.B.P().Set(qTempResultProp, base.H(true))
+	return result
 }

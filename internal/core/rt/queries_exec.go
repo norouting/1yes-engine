@@ -59,6 +59,8 @@ func qMidKey(key string) bool {
 // qExecKey – Выполнить.
 func qExecKey(key string) bool { return key == "выполнить" || key == "execute" }
 
+const qTempResultProp = "\x00qtempresult"
+
 // qUnknownResult – q_unknown_result: результат запроса пакета, который не исполнен по строкам (режим движений, пакет
 // по запросам), – объект РезультатЗапроса, а не Неопределено: колонки – из текста, записи неизвестны (неполный без
 // известных записей: Пустой, Выгрузить, Выбрать – неизвестно, сколько строк); у ПОМЕСТИТЬ – одна запись «Количество».
@@ -80,6 +82,9 @@ func (e *Engine) qUnknownResult(x *dcs.BatchStmt) *base.Coll {
 	}
 	res := e.Rt().NewColl("p:qres", base.PropsOf("\x00cols", base.H(cols), "\x00recs", base.H(recs),
 		"\x00totals", base.H(base.Tuple{})), 0, false)
+	if base.Ext && x != nil && x.Into != "" && !x.Drop {
+		res.B.P().Set(qTempResultProp, base.H(true))
+	}
 	if partial {
 		res.B.P().Set("\x00partial", base.H(true))
 	}
@@ -223,7 +228,7 @@ func (e *Engine) qByRows(c *base.Coll, key string, st *base.State) base.Value {
 			}
 		}
 		if step.unk {
-			out = append(out, e.MovLinPut(e.qUnknownResult(extMidStmt(x, mid)), lin))
+			out = append(out, e.MovLinPut(e.qUnknownBatchResult(x, mid), lin))
 			continue
 		}
 		var known *QKnown
@@ -246,7 +251,7 @@ func (e *Engine) qByRows(c *base.Coll, key string, st *base.State) base.Value {
 					e.QRows.Delete(py.Lower(sel.Into))
 					lost.Add(py.Lower(sel.Into))
 				}
-				out = append(out, e.MovLinPut(e.qUnknownResult(extMidStmt(x, mid)), lin))
+				out = append(out, e.MovLinPut(e.qUnknownBatchResult(x, mid), lin))
 				continue
 			}
 			if e.QLastExecPartial {

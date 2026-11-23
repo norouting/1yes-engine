@@ -677,6 +677,9 @@ func (e *Engine) callsListMethod(c *base.Coll, key string, v []base.Value, st *b
 		} else {
 			b := st.W(c)
 			b.D, b.Partial = &base.List{}, 0
+			if base.Ext && elem == "vtcol" {
+				e.extVtColumnRemoved(c, nil, st)
+			}
 		}
 		return nil
 	case "количество", "count":
@@ -794,6 +797,7 @@ func (e *Engine) callsListDelete(c *base.Coll, x0 base.Value, st *base.State) {
 	}
 	if found && 0 <= i && i < len(d) {
 		w := st.W(c)
+		removed := d[i]
 		callsPop(w.L(), i)
 		if w.Partial == base.MB && w.Mk.Len() > 0 {
 			// удалён элемент по ссылке (или до первого «может быть»): номера «может быть» после него – на один
@@ -815,8 +819,33 @@ func (e *Engine) callsListDelete(c *base.Coll, x0 base.Value, st *base.State) {
 				w.Mk, w.Partial = nil, 0
 			}
 		}
+		if base.Ext && c.Kind == "p:list:vtcol" {
+			e.extVtColumnRemoved(c, removed, st)
+		}
 	} else {
 		st.W(c).Partial = 1
+	}
+}
+
+// Удаление колонки удаляет её значения. Таблица значений без колонок теряет строки.
+func (e *Engine) extVtColumnRemoved(cols *base.Coll, removed base.Value, st *base.State) {
+	owner, ok := e.vtCols.Get(cols.UID)
+	if !ok || base.InTree(owner[1], st) != nil {
+		return
+	}
+	rows := base.VtRows(owner[1], st)
+	b := st.R(cols)
+	if b.Partial == 0 && len(callsList(b)) == 0 {
+		r := st.W(rows)
+		r.D, r.Partial, r.Mk = &base.List{}, 0, nil
+		return
+	}
+	if name, ok := callsPropName(removed, st); ok {
+		for _, row := range callsList(st.R(rows)) {
+			if r, ok := row.(*base.Coll); ok {
+				st.W(r).P().Delete(name)
+			}
+		}
 	}
 }
 

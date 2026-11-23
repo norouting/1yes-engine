@@ -10,6 +10,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
+	"github.com/1yes-pro/engine/internal/core/base"
 	"github.com/1yes-pro/engine/internal/core/meta"
 	"github.com/1yes-pro/engine/internal/py"
 	"github.com/1yes-pro/engine/internal/pyre"
@@ -57,7 +58,7 @@ func NewQueryTypes(metaOf *MetaOf, params map[string][]string) *QueryTypes {
 // qsrc – источник запроса (sources): колонки вложенного запроса или временной таблицы (cols не nil) или объект
 // метаданных ("meta", вид, имя, виртуальная таблица | ТЧ; sub "" – None).
 type qsrc struct {
-	cols            *py.Dict[string, []string]
+	cols            Cols
 	kind, name, sub string
 }
 
@@ -228,6 +229,13 @@ func (q *QueryTypes) Select(part string, temps *py.Dict[string, Cols]) []Col {
 		if item == "" {
 			continue
 		}
+		if base.Ext && item == "*" && sources.Len() == 1 && len(splitTop(srcText, reJoins)) == 1 {
+			// У вложенного запроса или временной таблицы уже известны имена и типы колонок.
+			if cols := sources.Values()[0].cols; cols.Len() > 0 && !cols.Has("*") {
+				out = append(out, cols.Values()...)
+				continue
+			}
+		}
 		expr, alias, ok := colAlias(item)
 		if !ok {
 			// без псевдонима: поле – по последней части пути, агрегат поля – по полю (МАКСИМУМ(Т.Поле) – «Поле»)
@@ -255,12 +263,12 @@ func (q *QueryTypes) sources(text string, temps *py.Dict[string, Cols]) *py.Dict
 		alias := py.Lower(x.Group(2))
 		if strings.HasPrefix(src, "(") {
 			inner := src[1 : len(src)-1]
-			out.Set(alias, qsrc{cols: typesOf(q.union(inner, temps))})
+			out.Set(alias, qsrc{cols: q.union(inner, temps)})
 			continue
 		}
 		name := reParTail.Sub("", src, 0)
 		if t, ok := temps.Get(py.Lower(name)); ok {
-			out.Set(alias, qsrc{cols: typesOf(t)})
+			out.Set(alias, qsrc{cols: t})
 			continue
 		}
 		bits := strings.Split(name, ".")
@@ -278,14 +286,6 @@ func (q *QueryTypes) sources(text string, temps *py.Dict[string, Cols]) *py.Dict
 		} else if len(bits) == 1 && constantsTable[low] {
 			out.Set(alias, qsrc{kind: "Constants"})
 		}
-	}
-	return out
-}
-
-func typesOf(c Cols) *py.Dict[string, []string] {
-	out := py.NewDict[string, []string]()
-	for k, v := range c.All() {
-		out.Set(k, v.Types)
 	}
 	return out
 }
@@ -528,8 +528,8 @@ func (q *QueryTypes) path(parts []string, sources *py.Dict[string, qsrc]) []stri
 func (q *QueryTypes) column(src qsrc, col string) []string {
 	key := py.Lower(col)
 	if src.cols != nil {
-		t, _ := src.cols.Get(key)
-		return t
+		c, _ := src.cols.Get(key)
+		return c.Types
 	}
 	kind, name, sub := src.kind, src.name, src.sub
 	if kind == "Constant" || kind == "Constants" {

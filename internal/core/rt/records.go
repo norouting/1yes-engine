@@ -1941,6 +1941,9 @@ func (e *Engine) QResult(stmt DcsBatchStmt, params *py.Dict[string, base.Value],
 	}
 	res := e.Rt().NewColl("p:qres", base.PropsOf("\x00cols", base.H(cols), "\x00recs", base.H(recs),
 		"\x00totals", base.H(totals)), 0, false)
+	if base.Ext && stmt.Into != "" && !stmt.Drop {
+		res.B.P().Set(qTempResultProp, base.H(true))
+	}
 	if known != nil && known.Partial && stmt.Into == "" {
 		res.B.P().Set("\x00partial", base.H(true)) // известные записи и, может быть, ещё
 	}
@@ -3085,13 +3088,20 @@ func (e *Engine) QSelect(cols, recs base.Tuple) *base.Coll {
 	return e.Rt().NewColl("p:qsel", d, 0, false)
 }
 
-// recColTd – _td(list(types)) if types else None колонки результата.
-func recColTd(types base.Value) *base.TypeDesc {
-	t := recTypes(types)
-	if len(t) == 0 {
-		return nil
+// recColTd – описание типа выгруженной колонки результата. Обычная выборка допускает Null.
+// Результат ПОМЕСТИТЬ сохраняет состав типов служебного счётчика или колонок временной таблицы.
+func recColTd(types base.Value, nullable bool) *base.TypeDesc {
+	td := smpTd(recTypes(types))
+	if nullable && td != nil && !slices.Contains(td.Names, "null") {
+		i := slices.IndexFunc(td.Names, func(name string) bool {
+			return name != "булево" && name != "строка" && name != "дата"
+		})
+		if i < 0 {
+			i = len(td.Names)
+		}
+		td.Names = slices.Insert(td.Names, i, "null")
 	}
-	return smpTd(t)
+	return td
 }
 
 // qTree – q_tree: Выгрузить(ПоГруппировкам[СИерархией]) в примере мастера – ДеревоЗначений: записи верхнего уровня –
@@ -3101,7 +3111,7 @@ func (e *Engine) qTree(cols, recs base.Tuple) *base.Coll {
 	var vcols []base.Value
 	for _, cx := range cols {
 		c := cx.(base.Tuple)
-		vcols = append(vcols, rt.VtCol(recAs[string](c[1]), recColTd(c[2]), ""))
+		vcols = append(vcols, rt.VtCol(recAs[string](c[1]), recColTd(c[2], base.Ext), ""))
 	}
 	t := rt.Vtree(vcols)
 	var put func(cont *base.Coll, items base.Tuple)
@@ -3137,12 +3147,12 @@ func (e *Engine) qTree(cols, recs base.Tuple) *base.Coll {
 }
 
 // qTable – q_table: Выгрузить: таблица значений (дерево – та же таблица, её Строки – она сама) с колонками запроса.
-func (e *Engine) qTable(cols, recs base.Tuple, tree bool) *base.Coll {
+func (e *Engine) qTable(cols, recs base.Tuple, tree, nullable bool) *base.Coll {
 	rt := e.Rt()
 	var vcols []base.Value
 	for _, cx := range cols {
 		c := cx.(base.Tuple)
-		vcols = append(vcols, rt.VtCol(recAs[string](c[1]), recColTd(c[2]), ""))
+		vcols = append(vcols, rt.VtCol(recAs[string](c[1]), recColTd(c[2], nullable), ""))
 	}
 	vt := rt.Vt(vcols)
 	rows := recHidden(vt.B.P(), "\x00rows").(*base.Coll)
@@ -3211,6 +3221,7 @@ func (e *Engine) qMethod_(c *base.Coll, key string, v []base.Value, st *base.Sta
 	isUnload := key == "выгрузить" || key == "unload"
 	isSelect := key == "выбрать" || key == "select"
 	if c.Kind == "p:qres" {
+		nullable := base.Ext && !d.Has(qTempResultProp)
 		totalsV := recHidden(d, "\x00totals")
 		if spec, ok := totalsV.(*Dict); ok {
 			// ИТОГИ по строкам (MECH platform): группировки – как у платформы (q_totals_tree)
@@ -3252,7 +3263,7 @@ func (e *Engine) qMethod_(c *base.Coll, key string, v []base.Value, st *base.Sta
 				if bygroups {
 					return e.qTree(cols, recs)
 				}
-				return e.qTable(cols, recs, false)
+				return e.qTable(cols, recs, false, nullable)
 			}
 			sel := e.QSelect(cols, recs)
 			sel.B.P().Set("\x00tree", base.H(true))
@@ -3292,7 +3303,7 @@ func (e *Engine) qMethod_(c *base.Coll, key string, v []base.Value, st *base.Sta
 				}
 				return e.qTree(cols, r)
 			}
-			vt := e.qTable(cols, recs, bygroups)
+			vt := e.qTable(cols, recs, bygroups, nullable)
 			if partial {
 				base.VtRows(vt, nil).B.Partial = 1
 			}
