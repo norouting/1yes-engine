@@ -8,7 +8,7 @@
 не развивается, поведение задаёт этот код и его тесты.
 
 - **Слои** (`layers_test.go`): `internal/core` не импортирует инструменты; `reference` и `bi` – только `core`;
-  `forms`, `flows`, `viz` – `core` и `reference`, друг друга – нет; `service` – всех, его – никто; `chat` – `core`,
+  `forms`, `flows`, `viz` – `core` и `reference`, друг друга – нет; `facts` – `core`; `service` – всех, его – никто; `chat` – `core`,
   `reference`, `flows`, его – никто; `mcpauth` – ничего изнутри. Помощники `internal/py`, `internal/pyre`,
   `internal/canon`, `internal/par` – ниже всех. Нарушение – механизм поднять в ядро, а не обойти.
 - **Поведение сверх порта – за `base.Ext`.** Порт повторял Python байт в байт; новое поведение пишется веткой

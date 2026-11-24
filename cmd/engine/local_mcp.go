@@ -13,6 +13,7 @@ package main
 import (
 	"bufio"
 	"bytes"
+	"context"
 	"crypto/subtle"
 	"encoding/json"
 	"errors"
@@ -47,6 +48,7 @@ const localMCPUsage = `engine mcp [--repo [ИМЯ=]ПУТЬ ...] [--repos-file �
 
 var localMCPCapabilities = []string{
 	"repo_info",
+	"object_facts",
 	"check_branch",
 	"check_code",
 	"check_steps",
@@ -418,7 +420,7 @@ func (m *localMCPServer) serveStdio(r io.Reader, w io.Writer) error {
 				if len(req.ID) == 0 {
 					continue // уведомление JSON-RPC
 				}
-				res, code, msg := m.dispatch("", false, req.Method, req.Params)
+				res, code, msg := m.dispatch(context.Background(), "", false, req.Method, req.Params)
 				out := map[string]any{"jsonrpc": "2.0", "id": req.ID}
 				if code != 0 {
 					out["error"] = map[string]any{"code": code, "message": msg}
@@ -486,7 +488,7 @@ func (m *localMCPServer) handleHTTP(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusAccepted)
 		return
 	}
-	res, code, msg := m.dispatch(repoHint, true, req.Method, req.Params)
+	res, code, msg := m.dispatch(r.Context(), repoHint, true, req.Method, req.Params)
 	out := map[string]any{"jsonrpc": "2.0", "id": req.ID}
 	if code != 0 {
 		out["error"] = map[string]any{"code": code, "message": msg}
@@ -503,12 +505,14 @@ func (m *localMCPServer) instructions(repoHint string) string {
 		target = repoHint
 	}
 	return "Автономный исполнитель 1С по локальному git-репо (" + target + "): работает без сервисов облака и без базы данных. " +
-		"Поддерживает: repo_info (актуальный Git SHA, ветка и возможности), check_branch (проверка компиляции, XML, обработчиков и запросов ветки), " +
+		"Поддерживает: repo_info (актуальный Git SHA, ветка и возможности), object_facts (карточка объекта из сохранённых файлов рабочей папки), " +
+		"check_branch (проверка компиляции, XML, обработчиков и запросов ветки), " +
 		"check_code (проверка куска BSL-кода против метаданных), check_steps (проверка .feature Vanessa против форм), " +
 		"run_scenario (исполнение сценария объекта), build_report и get_report (сравнение до/после по ветке), " +
 		"render_form (дерево, PNG и холст формы), explain_field (источник значения поля формы), " +
 		"flow_find / flow_object / flow_expand (поиск и схемы объекта Flow). " +
-		"Для фиксации ревизии передавайте expected_sha – при расхождении с фактическим коммитом вызов будет отклонён."
+		"Для фиксации ревизии передавайте expected_sha – при расхождении с фактическим коммитом вызов будет отклонён. " +
+		"В object_facts expected_sha проверяет HEAD, а snapshot в ответе обозначает содержимое сохранённой выгрузки с правками."
 }
 
 func (m *localMCPServer) toolsList() []any {
@@ -566,6 +570,20 @@ func (m *localMCPServer) toolsList() []any {
 			"inputSchema": map[string]any{
 				"type":       "object",
 				"properties": commonProps,
+			},
+		},
+		map[string]any{
+			"name":        "object_facts",
+			"description": "Собирает карточку объекта 1С по сохранённым файлам текущей рабочей папки, включая правки до коммита. Повтор использует карточку той же версии. Возвращает факты со ссылками на строки кода и ограничения разбора.",
+			"inputSchema": map[string]any{
+				"type":     "object",
+				"required": []string{"object"},
+				"properties": map[string]any{
+					"object":        map[string]any{"type": "string", "description": "Объект метаданных, например «Документ.Имя»"},
+					"repository_id": commonProps["repository_id"],
+					"expected_sha":  map[string]any{"type": "string", "description": "Ожидаемый коммит HEAD, полный или префикс от 7 символов"},
+					"refresh":       map[string]any{"type": "boolean", "description": "Пересобрать карточку даже для той же версии файлов"},
+				},
 			},
 		},
 		map[string]any{
@@ -692,7 +710,7 @@ func (m *localMCPServer) toolsList() []any {
 	}
 }
 
-func (m *localMCPServer) dispatch(repoHint string, isHTTP bool, method string, params json.RawMessage) (any, int, string) {
+func (m *localMCPServer) dispatch(ctx context.Context, repoHint string, isHTTP bool, method string, params json.RawMessage) (any, int, string) {
 	if !isHTTP {
 		if err := m.reloadRepos(); err != nil {
 			return nil, -32603, "список репозиториев MCP недоступен: " + err.Error()
@@ -735,7 +753,7 @@ func (m *localMCPServer) dispatch(repoHint string, isHTTP bool, method string, p
 			return nil, -32602, "параметры не разобраны: " + err.Error()
 		}
 		t0 := time.Now()
-		content, isErr := m.callTool(repoHint, isHTTP, p.Name, p.Arguments)
+		content, isErr := m.callTool(ctx, repoHint, isHTTP, p.Name, p.Arguments)
 		log.Printf("local-mcp %s %.1f с ошибка=%v", p.Name, time.Since(t0).Seconds(), isErr)
 		return map[string]any{
 			"content": content,
@@ -762,6 +780,7 @@ type localMCPToolArgs struct {
 	Limit         int      `json:"limit"`
 	Node          string   `json:"node"`
 	IncludeJSON   bool     `json:"include_json"`
+	Refresh       bool     `json:"refresh"`
 }
 
 func (m *localMCPServer) resolveRepo(repoHint, argRepo string) (*localMCPRepo, string) {
@@ -807,7 +826,7 @@ func checkExpectedSHA(expected, actual string) string {
 	return ""
 }
 
-func (m *localMCPServer) callTool(repoHint string, isHTTP bool, name string, raw json.RawMessage) (content []any, isErr bool) {
+func (m *localMCPServer) callTool(ctx context.Context, repoHint string, isHTTP bool, name string, raw json.RawMessage) (content []any, isErr bool) {
 	defer func() {
 		if e := recover(); e != nil {
 			content, isErr = localMCPText(fmt.Sprintf("исполнитель упал: %v", e)), true
@@ -828,6 +847,23 @@ func (m *localMCPServer) callTool(repoHint string, isHTTP bool, name string, raw
 	case "repo_info":
 		t, bad := m.toolRepoInfo(repoHint, &a)
 		return localMCPText(t), bad
+	case "object_facts":
+		r, message := m.resolveRepo(repoHint, a.RepositoryID)
+		if message != "" {
+			return localMCPText(message), true
+		}
+		if a.Main != "" || a.Branch != "" {
+			return localMCPText("для фактов выберите рабочую папку нужной ветки"), true
+		}
+		result, err := localObjectFacts(ctx, m.state, r.path, r.src, a.Object, a.Refresh, a.ExpectedSHA)
+		if err != nil {
+			return localMCPText(err.Error()), true
+		}
+		encoded, err := json.Marshal(result)
+		if err != nil {
+			return localMCPText(err.Error()), true
+		}
+		return localMCPText(string(encoded)), false
 	case "check_branch":
 		t, bad := m.toolCheck(repoHint, &a)
 		return localMCPText(t), bad

@@ -41,7 +41,7 @@ const snapshotUsage = "engine snapshot diff <репо или каталог> --o
 
 // snapFile – файл выгрузки: запись дерева и откуда взять содержимое (oid в git или путь на диске).
 type snapFile struct {
-	entry, oid, disk string
+	entry, oid, disk, repoPath string
 }
 
 func snapshotMain(argv []string) int {
@@ -230,7 +230,7 @@ func snapCollect(path, rev string, worktree, dir bool, src string) (map[string]s
 			if f[1] != "blob" {
 				continue // подмодули – не выгрузка
 			}
-			all[p] = snapFile{entry: snapEntry(f[0], f[2]), oid: f[2]}
+			all[p] = snapFile{entry: snapEntry(f[0], f[2]), oid: f[2], repoPath: p}
 		}
 	}
 	files, err := snapLayout(all, src)
