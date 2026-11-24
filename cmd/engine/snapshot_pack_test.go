@@ -393,6 +393,13 @@ func TestSnapshotPackAndConfigOverURLs(t *testing.T) {
 	if rec.Code == 400 || api.views[bv] == nil {
 		t.Fatalf("снимки в теле: %d %s", rec.Code, rec.Body)
 	}
+	// без repository_id в теле (вызов через /call/<app>/scenario?config=...) – id берётся из снимков
+	api.clear()
+	rec = httptest.NewRecorder()
+	api.serveConfig(rec, base64.RawURLEncoding.EncodeToString(cfg), &slsRequest{mcpArgs: mcpArgs{Object: "Справочник.Предмет"}})
+	if rec.Code == 400 || api.views[bv] == nil {
+		t.Fatalf("без repository_id в теле: %d %s", rec.Code, rec.Body)
+	}
 	if !strings.Contains(api.origin.urls[a.prefix()+"files.dat"], "sig=ok") {
 		t.Fatal("ссылка слоя не зарегистрирована")
 	}

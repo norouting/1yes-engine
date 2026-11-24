@@ -728,7 +728,7 @@ func slsRead(w http.ResponseWriter, r *http.Request) (*slsRequest, string) {
 	if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, mcpMaxBody)).Decode(q); err != nil {
 		return nil, "тело – JSON: " + err.Error()
 	}
-	if !slsID(q.RepositoryID) {
+	if !slsID(q.RepositoryID) && !(q.RepositoryID == "" && (r.Header.Get(snapConfigHeader) != "" || q.EngineConfig != nil)) {
 		return nil, "repository_id – id конфигурации из repo-config"
 	}
 	return q, ""

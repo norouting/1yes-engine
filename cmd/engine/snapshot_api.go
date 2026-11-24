@@ -493,7 +493,9 @@ func (a *snapshotAPI) serveConfig(w http.ResponseWriter, header string, q *slsRe
 	}
 	msg := ""
 	switch {
-	case q.RepositoryID != cfg.ID:
+	case !slsID(cfg.ID):
+		msg = "id снимков – строчные латиница, цифры и «-»"
+	case q.RepositoryID != "" && q.RepositoryID != cfg.ID:
 		msg = "repository_id тела и id снимков различаются"
 	case q.Object == "":
 		msg = "нужен object – объект сценария («Документ.Имя»)"
