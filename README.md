@@ -332,6 +332,24 @@ engine local check РЕПО [--branch ВЕТКА]
 
 Код выхода: `0` – ошибок нет, `1` – найдены, `2` – отказ (нет ветки, не репо, нет выгрузки; текст – в stderr).
 
+## Автономный MCP-коннектор
+
+```
+# Локально (stdio – для Claude Code, Codex, Cursor и других агентных сред)
+engine mcp --repo myerp=~/erp [--main main] [--profile profile.json]
+
+# На своём сервере с доступом снаружи (HTTP POST /mcp + GET /healthz)
+engine mcp --repo myerp=~/erp --addr 127.0.0.1:8797 --token-file ~/.config/engine/executor.token
+```
+
+Работает по локальному git-репо без внешних сервисов. В HTTP-режиме проверяет `Authorization: Bearer <токен>` (вне
+`localhost` без токена не запускается; `--token-file` перечитывается на каждом запросе – отзыв без перезапуска) и
+пускает только явно подключённые `--repo`.
+
+Инструменты: `repo_info`, `check_branch`, `check_code`, `check_steps`, `run_scenario`, `build_report`, `get_report`,
+`render_form` (возвращает PNG прямо в ответе MCP и опционально JSON холста), `explain_field`, `flow_find`,
+`flow_object`, `flow_expand`. Все вызовы принимают `expected_sha` для сверки коммита.
+
 ## Скорость и память
 
 ERP 2.6 с восемью расширениями (132 тыс. файлов выгрузки), Linux, 8 ядер:
@@ -366,7 +384,7 @@ go vet ./... && go test ./...
 | `internal/forms`, `internal/viz` | формы и схемы объекта |
 | `internal/reference`, `internal/bi` | справочник платформы, отчёты |
 | `internal/service`, `cmd/engine-service` | исполнитель как HTTP-сервис |
-| `cmd/engine` | командная строка: `local`, `check`, `flows`, `forms`, `viz`, `chat`, `sls`, `repost` |
+| `cmd/engine` | командная строка: `local`, `mcp`, `check`, `flows`, `forms`, `viz`, `chat`, `sls`, `repost` |
 
 
 ## Лицензия
