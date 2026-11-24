@@ -9,6 +9,7 @@
 package main
 
 import (
+	"context"
 	"crypto/sha1"
 	"encoding/base64"
 	"encoding/hex"
@@ -36,6 +37,8 @@ engine local scenario РЕПО ОБЪЕКТ [--main main] [--src КАТАЛОГ]
     сценарий объекта («Документ.Имя») на main: ход, решения, что код ставит в объект, движения
 engine local report   РЕПО ОБЪЕКТ [--branch ВЕТКА] [--main main] [--src КАТАЛОГ] [--args JSON]
     что правка ветки меняет в сценарии объекта
+engine local facts    РЕПО ОБЪЕКТ [--src КАТАЛОГ] [--state КАТАЛОГ] [--refresh] [--expected-sha SHA]
+    карточка объекта в JSON по сохранённым файлам рабочей папки, включая правки до коммита
 engine local form     РЕПО ОБЪЕКТ[.Форма] [--branch ВЕТКА] [--args JSON] [--out КАТАЛОГ]
     форма, как её увидит пользователь: дерево, скрытое и почему; картинка PNG и холст редактора «Формы» 1Yes – в
     --out (по умолчанию ~/.cache/engine/local/forms); с --branch – на правке ветки, что она поменяла, подсвечено
@@ -57,6 +60,8 @@ const localToken = "local"
 // localOpts – разобранная командная строка.
 type localOpts struct {
 	cmd, repo, object, branch, main, src, args, profile, out, field string
+	factsExpectedSHA, factsState                                    string
+	refreshFacts                                                    bool
 }
 
 // localRepo – вид репо пользователя для ручек /cfg: id, адрес «GitLab» и ветка; fix – подмена коммитов вида на
@@ -93,7 +98,7 @@ func localParse(argv []string) (localOpts, string) {
 	rest := argv[2:]
 	switch o.cmd {
 	case "check":
-	case "scenario", "report", "form", "explain":
+	case "scenario", "report", "form", "explain", "facts":
 		if len(rest) == 0 || strings.HasPrefix(rest[0], "-") {
 			return o, localUsage
 		}
@@ -109,10 +114,16 @@ func localParse(argv []string) (localOpts, string) {
 	fs.StringVar(&o.profile, "profile", "", "")
 	fs.StringVar(&o.out, "out", "", "")
 	fs.StringVar(&o.field, "field", "", "")
+	if o.cmd == "facts" {
+		fs.StringVar(&o.factsExpectedSHA, "expected-sha", "", "")
+		fs.StringVar(&o.factsState, "state", "", "")
+		fs.BoolVar(&o.refreshFacts, "refresh", false, "")
+	}
 	fs.Usage = func() {}
 	if err := fs.Parse(rest); err != nil || fs.NArg() > 0 || o.cmd == "check" && (o.args != "" || o.profile != "") ||
 		o.cmd == "scenario" && o.branch != "" || o.out != "" && o.cmd != "form" ||
-		(o.field != "") != (o.cmd == "explain") {
+		(o.field != "") != (o.cmd == "explain") ||
+		o.cmd == "facts" && (o.branch != "" || o.main != "" || o.args != "" || o.profile != "") {
 		return o, localUsage
 	}
 	return o, ""
@@ -120,6 +131,17 @@ func localParse(argv []string) (localOpts, string) {
 
 // localRun – команда целиком: вид репо в state, ручка /cfg, текст ответа; errs – ошибок проверки.
 func localRun(state string, o localOpts) (string, int, error) {
+	if o.cmd == "facts" {
+		if o.factsState != "" {
+			state = o.factsState
+		}
+		result, err := localObjectFacts(context.Background(), state, o.repo, o.src, o.object, o.refreshFacts, o.factsExpectedSHA)
+		if err != nil {
+			return "", 0, err
+		}
+		encoded, err := json.MarshalIndent(result, "", "  ")
+		return string(encoded), 0, err
+	}
 	body := map[string]any{}
 	if o.args != "" {
 		if err := json.Unmarshal([]byte(o.args), &body); err != nil {

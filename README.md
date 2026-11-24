@@ -346,9 +346,25 @@ engine mcp --repo myerp=~/erp --addr 127.0.0.1:8797 --token-file ~/.config/engin
 `localhost` без токена не запускается; `--token-file` перечитывается на каждом запросе – отзыв без перезапуска) и
 пускает только явно подключённые `--repo`.
 
-Инструменты: `repo_info`, `check_branch`, `check_code`, `check_steps`, `run_scenario`, `build_report`, `get_report`,
+Инструменты: `repo_info`, `object_facts`, `check_branch`, `check_code`, `check_steps`, `run_scenario`, `build_report`, `get_report`,
 `render_form` (возвращает PNG прямо в ответе MCP и опционально JSON холста), `explain_field`, `flow_find`,
 `flow_object`, `flow_expand`. Все вызовы принимают `expected_sha` для сверки коммита.
+
+### Факты по рабочей папке
+
+`object_facts` получает `object`, например `Документ.ЗаказКлиента`. Карточка учитывает сохранённые правки, новые файлы
+выгрузки и удаления. В фактах есть путь относительно репозитория, номер строки и условие, если его удалось определить.
+Повторный запрос использует локальный кэш той же версии. `refresh: true` пересчитывает карточку. `expected_sha` сверяет
+коммит `HEAD`, а `snapshot` в результате идентифицирует содержимое выгрузки с локальными правками.
+
+```sh
+engine local facts ~/erp Документ.ЗаказКлиента
+engine local facts ~/erp Документ.ЗаказКлиента --refresh
+```
+
+CLI и MCP сохраняют карточки в `ENGINE_HOME/local/object-facts`. Флаг `--state` задаёт общий каталог состояния
+для CLI и MCP. Факты описывают места, которые удалось установить из кода и метаданных. Сложные динамические вызовы
+могут потребовать проверки по исходникам.
 
 ## Скорость и память
 

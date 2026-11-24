@@ -34,6 +34,7 @@ var allowed = map[string][]string{
 	"core":      append([]string{"config"}, helpers...),
 	"reference": append([]string{"config", "core"}, helpers...),
 	"forms":     append([]string{"config", "core", "reference"}, helpers...),
+	"facts":     append([]string{"core"}, helpers...),
 	"flows":     append([]string{"config", "core", "reference"}, helpers...),
 	"viz":       append([]string{"config", "core", "reference"}, helpers...),
 	"bi":        append([]string{"config", "core"}, helpers...),

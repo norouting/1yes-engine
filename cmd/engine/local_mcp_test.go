@@ -47,6 +47,96 @@ func TestLocalMCPParseSecurity(t *testing.T) {
 	}
 }
 
+func TestLocalMCPObjectFactsWorktree(t *testing.T) {
+	work, state := localFixture(t)
+	head := cfgGit(t, work, "rev-parse", "HEAD")
+	srv, err := newLocalMCPServer(localMCPOpts{
+		repos: []string{"demo=" + work}, state: state, addr: "127.0.0.1:0", token: "fixture-token",
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	args := map[string]any{"object": "Справочник.Т", "expected_sha": head}
+	request := map[string]any{"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": map[string]any{
+		"name": "object_facts", "arguments": args,
+	}}
+	read := func(data []byte, wantError bool) string {
+		t.Helper()
+		var response struct {
+			Result struct {
+				IsError bool `json:"isError"`
+				Content []struct {
+					Text string `json:"text"`
+				} `json:"content"`
+			} `json:"result"`
+		}
+		if err := json.Unmarshal(data, &response); err != nil || response.Result.IsError != wantError || len(response.Result.Content) != 1 {
+			t.Fatalf("object_facts: %v\n%s", err, data)
+		}
+		return response.Result.Content[0].Text
+	}
+	type result struct {
+		Snapshot string `json:"snapshot"`
+		HeadSHA  string `json:"head_sha"`
+		CacheHit bool   `json:"cache_hit"`
+	}
+	decode := func(data string) result {
+		t.Helper()
+		var value result
+		if err := json.Unmarshal([]byte(data), &value); err != nil || value.HeadSHA != head || value.Snapshot == "" {
+			t.Fatalf("карточка: %v\n%s", err, data)
+		}
+		return value
+	}
+	stdin, err := json.Marshal(request)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var stdout bytes.Buffer
+	if err := srv.serveStdio(bytes.NewReader(append(stdin, '\n')), &stdout); err != nil {
+		t.Fatal(err)
+	}
+	firstText := read(stdout.Bytes(), false)
+	first := decode(firstText)
+	if first.CacheHit || !strings.Contains(firstText, "из кода") {
+		t.Fatal(firstText)
+	}
+	httpCall := func(wantError bool) string {
+		t.Helper()
+		resp := mcpJSONRPC(t, srv.httpHandler(), "/mcp?repository_id=demo", "fixture-token", request)
+		if resp.Code != http.StatusOK {
+			t.Fatalf("HTTP %d: %s", resp.Code, resp.Body.String())
+		}
+		return read(resp.Body.Bytes(), wantError)
+	}
+	if repeated := decode(httpCall(false)); !repeated.CacheHit || repeated.Snapshot != first.Snapshot {
+		t.Fatalf("HTTP: %+v, stdio: %+v", repeated, first)
+	}
+	const path = "Catalogs/Т/Ext/ObjectModule.bsl"
+	cfgWrite(t, work, map[string]string{path: "Процедура ПередЗаписью(Отказ)\n\tВид = \"из рабочей папки\";\nКонецПроцедуры\n"})
+	changedText := httpCall(false)
+	changed := decode(changedText)
+	if changed.CacheHit || changed.Snapshot == first.Snapshot || !strings.Contains(changedText, path) ||
+		!strings.Contains(changedText, "из рабочей папки") || strings.Contains(changedText, "из кода") {
+		t.Fatal(changedText)
+	}
+	cli, message := localParse([]string{"facts", work, "Справочник.Т", "--refresh", "--expected-sha", head})
+	if message != "" {
+		t.Fatal(message)
+	}
+	output, _, err := localRun(state, cli)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if refreshed := decode(output); refreshed.CacheHit || refreshed.Snapshot != changed.Snapshot {
+		t.Fatal(output)
+	}
+	args["expected_sha"] = "000000000000"
+	if errorText := httpCall(true); !strings.Contains(errorText, "коммит не совпадает") {
+		t.Fatal(errorText)
+	}
+}
+
 func TestLocalMCPStdioAndParity(t *testing.T) {
 	work, state := localFixture(t)
 	mainSHA := cfgGit(t, work, "rev-parse", "main")
