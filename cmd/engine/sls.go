@@ -267,6 +267,7 @@ func slsMain(argv []string) int {
 	s.snap = snap
 	mux.HandleFunc("GET /health", func(w http.ResponseWriter, _ *http.Request) { _, _ = w.Write([]byte("ok")) })
 	mux.HandleFunc("POST /scenario", s.slsScenario)
+	mux.HandleFunc("POST /facts", s.slsFacts)
 	mux.HandleFunc("POST /warm", s.slsWarm)
 	mux.HandleFunc("POST /check", s.slsCheck)
 	brief := s.slsBrief
