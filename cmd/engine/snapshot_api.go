@@ -31,7 +31,6 @@ import (
 	"slices"
 	"strings"
 	"sync"
-	"syscall"
 	"time"
 
 	"github.com/1yes-pro/engine/internal/canon"
@@ -46,15 +45,6 @@ var procStart = time.Now()
 
 // snapConfigHeader – заголовок запроса со слоями (JSON в base64url).
 const snapConfigHeader = "X-Engine-Config"
-
-// procCPU – процессорное время процесса (user+sys), с: доля расчёта в холодном старте
-func procCPU() float64 {
-	var u syscall.Rusage
-	if syscall.Getrusage(syscall.RUSAGE_SELF, &u) != nil {
-		return 0
-	}
-	return float64(u.Utime.Nano()+u.Stime.Nano()) / 1e9
-}
 
 // snapshotRef – слой: конфигурация, версия и раскладка (full – полный, delta – дельта).
 type snapshotRef struct {
