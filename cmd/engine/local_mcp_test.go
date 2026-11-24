@@ -386,3 +386,61 @@ func TestLocalMCPExtendedToolsCodeStepsFormAndFlow(t *testing.T) {
 		t.Fatalf("flow_object не вернул схему:\n%s", txt)
 	}
 }
+
+func TestLocalMCPReloadsRepoFile(t *testing.T) {
+	dir := t.TempDir()
+	repoFile := filepath.Join(dir, "repositories.json")
+	if err := os.WriteFile(repoFile, []byte("[]"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	srv, err := newLocalMCPServer(localMCPOpts{
+		reposFile: repoFile,
+		state:     filepath.Join(dir, "state"),
+		token:     "test-token",
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	h := srv.httpHandler()
+	list := map[string]any{"jsonrpc": "2.0", "id": 1, "method": "1yes/repositories/list"}
+	replace := func(contents []byte) {
+		t.Helper()
+		tmp := repoFile + ".new"
+		if err := os.WriteFile(tmp, contents, 0o600); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.Rename(tmp, repoFile); err != nil {
+			t.Fatal(err)
+		}
+	}
+	repos := []localMCPRepoSpec{{ID: "first", Path: filepath.Join(dir, "first")}, {ID: "second", Path: filepath.Join(dir, "second")}}
+	content, err := json.Marshal(repos)
+	if err != nil {
+		t.Fatal(err)
+	}
+	replace(content)
+	if rec := mcpJSONRPC(t, h, "/mcp", "test-token", list); rec.Code != 200 || !strings.Contains(rec.Body.String(), `["first","second"]`) || strings.Contains(rec.Body.String(), dir) {
+		t.Fatalf("после подключения: %d %s", rec.Code, rec.Body.String())
+	}
+	if rec := mcpJSONRPC(t, h, "/mcp", "", list); rec.Code != 401 {
+		t.Fatalf("список без токена: %d %s", rec.Code, rec.Body.String())
+	}
+	if rec := mcpJSONRPC(t, h, "/mcp?repository_id=first", "test-token", list); rec.Code != 200 || !strings.Contains(rec.Body.String(), `["first"]`) {
+		t.Fatalf("список для первого репозитория: %d %s", rec.Code, rec.Body.String())
+	}
+	replace([]byte("{broken"))
+	if rec := mcpJSONRPC(t, h, "/mcp?repository_id=first", "test-token", list); rec.Code != 503 {
+		t.Fatalf("ошибка чтения списка сохранила доступ: %d %s", rec.Code, rec.Body.String())
+	}
+	content, err = json.Marshal(repos[1:])
+	if err != nil {
+		t.Fatal(err)
+	}
+	replace(content)
+	if rec := mcpJSONRPC(t, h, "/mcp?repository_id=first", "test-token", list); rec.Code != 403 {
+		t.Fatalf("удалённый репозиторий доступен: %d %s", rec.Code, rec.Body.String())
+	}
+	if rec := mcpJSONRPC(t, h, "/mcp?repository_id=second", "test-token", list); rec.Code != 200 || !strings.Contains(rec.Body.String(), `["second"]`) {
+		t.Fatalf("второй репозиторий недоступен после удаления первого: %d %s", rec.Code, rec.Body.String())
+	}
+}

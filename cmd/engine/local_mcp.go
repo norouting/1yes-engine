@@ -12,6 +12,7 @@ package main
 
 import (
 	"bufio"
+	"bytes"
 	"crypto/subtle"
 	"encoding/json"
 	"errors"
@@ -37,9 +38,10 @@ import (
 	"github.com/1yes-pro/engine/internal/viz"
 )
 
-const localMCPUsage = `engine mcp --repo [ИМЯ=]ПУТЬ [--repo ...] [--main ВЕТКА] [--src КАТАЛОГ] [--profile ФАЙЛ]
+const localMCPUsage = `engine mcp [--repo [ИМЯ=]ПУТЬ ...] [--repos-file ФАЙЛ] [--main ВЕТКА] [--src КАТАЛОГ] [--profile ФАЙЛ]
            [--state КАТАЛОГ] [--addr ХОСТ:ПОРТ (--token ТОКЕН | --token-file ФАЙЛ | --no-auth)]
-    автономный MCP-коннектор исполнителя по локальному git-репо конфигурации:
+    укажите --repo или --repos-file (JSON со списком репозиториев; перечитывается без перезапуска);
+    автономный MCP-коннектор исполнителя по локальным git-репо конфигураций:
     без --addr – транспорт stdio (локально рядом с агентом);
     с --addr   – HTTP POST /mcp и GET /healthz (для своего сервера и доступа снаружи; вне localhost обязателен токен)`
 
@@ -64,7 +66,7 @@ type localMCPRepo struct {
 	main    string
 	src     string
 	profile string
-	mu      sync.Mutex
+	mu      *sync.Mutex
 }
 
 type localMCPJobMeta struct {
@@ -103,26 +105,35 @@ func (a localMCPAuth) check(r *http.Request) (bool, string) {
 }
 
 type localMCPServer struct {
-	state     string
-	srv       *checkServer
+	state string
+	srv   *checkServer
+	auth  localMCPAuth
+
+	repoMu    sync.Mutex
+	static    []localMCPRepoSpec
+	reposFile string
+	repoData  []byte
 	repos     map[string]*localMCPRepo
 	repoOrder []string
-	auth      localMCPAuth
+	repoLocks map[string]*sync.Mutex
 
 	jobsMu sync.Mutex
 	jobs   map[string]localMCPJobMeta
 }
 
 type localMCPOpts struct {
-	repos     []string
-	main      string
-	src       string
-	profile   string
-	state     string
-	addr      string
-	token     string
-	tokenFile string
-	noAuth    bool
+	repos            []string
+	reposFile        string
+	readyFile        string
+	stopOnStdinClose bool
+	main             string
+	src              string
+	profile          string
+	state            string
+	addr             string
+	token            string
+	tokenFile        string
+	noAuth           bool
 }
 
 type stringListFlag []string
@@ -138,6 +149,9 @@ func localMCPParse(argv []string) (localMCPOpts, string) {
 	var repos stringListFlag
 	fs := flag.NewFlagSet("mcp", flag.ContinueOnError)
 	fs.Var(&repos, "repo", "")
+	fs.StringVar(&o.reposFile, "repos-file", "", "")
+	fs.StringVar(&o.readyFile, "ready-file", "", "")
+	fs.BoolVar(&o.stopOnStdinClose, "stop-on-stdin-close", false, "")
 	fs.StringVar(&o.main, "main", "", "")
 	fs.StringVar(&o.src, "src", "", "")
 	fs.StringVar(&o.profile, "profile", "", "")
@@ -151,8 +165,11 @@ func localMCPParse(argv []string) (localMCPOpts, string) {
 		return o, localMCPUsage
 	}
 	o.repos = append(repos, fs.Args()...)
-	if len(o.repos) == 0 {
+	if len(o.repos) == 0 && o.reposFile == "" {
 		return o, localMCPUsage
+	}
+	if o.addr == "" && (o.readyFile != "" || o.stopOnStdinClose) {
+		return o, "--ready-file и --stop-on-stdin-close требуют --addr"
 	}
 	if o.token == "" && o.tokenFile == "" {
 		o.token = strings.TrimSpace(os.Getenv("ENGINE_MCP_TOKEN"))
@@ -203,13 +220,14 @@ func newLocalMCPServer(o localMCPOpts) (*localMCPServer, error) {
 	m := &localMCPServer{
 		state: state,
 		srv:   srv,
-		repos: map[string]*localMCPRepo{},
 		auth: localMCPAuth{
 			token:     o.token,
 			tokenFile: o.tokenFile,
 			noAuth:    o.noAuth,
 		},
-		jobs: map[string]localMCPJobMeta{},
+		reposFile: o.reposFile,
+		repoLocks: map[string]*sync.Mutex{},
+		jobs:      map[string]localMCPJobMeta{},
 	}
 	for _, spec := range o.repos {
 		alias, rawPath, hasAlias := strings.Cut(spec, "=")
@@ -217,34 +235,101 @@ func newLocalMCPServer(o localMCPOpts) (*localMCPServer, error) {
 			rawPath = spec
 			alias = ""
 		}
-		rawPath = strings.TrimSpace(rawPath)
+		m.static = append(m.static, localMCPRepoSpec{
+			ID: alias, Path: rawPath, Main: o.main, Src: o.src, Profile: o.profile,
+		})
+	}
+	if err := m.reloadRepos(); err != nil {
+		return nil, err
+	}
+	return m, nil
+}
+
+type localMCPRepoSpec struct {
+	ID      string `json:"id"`
+	Path    string `json:"path"`
+	Main    string `json:"main"`
+	Src     string `json:"src"`
+	Profile string `json:"profile"`
+}
+
+func (m *localMCPServer) reloadRepos() error {
+	m.repoMu.Lock()
+	defer m.repoMu.Unlock()
+
+	const maxRepoFile = 4 << 20
+	var data []byte
+	var extra []localMCPRepoSpec
+	if m.reposFile != "" {
+		file, err := os.Open(m.reposFile)
+		if err != nil {
+			return fmt.Errorf("список репозиториев MCP недоступен: %w", err)
+		}
+		defer file.Close()
+		data, err = io.ReadAll(io.LimitReader(file, maxRepoFile+1))
+		if err != nil {
+			return fmt.Errorf("список репозиториев MCP недоступен: %w", err)
+		}
+		if len(data) > maxRepoFile {
+			return errors.New("список репозиториев MCP превышает 4 МиБ")
+		}
+		if m.repos != nil && bytes.Equal(data, m.repoData) {
+			return nil
+		}
+		dec := json.NewDecoder(bytes.NewReader(data))
+		dec.DisallowUnknownFields()
+		if err := dec.Decode(&extra); err != nil || extra == nil || dec.Decode(new(any)) != io.EOF {
+			return errors.New("список репозиториев MCP должен быть массивом JSON с полями id, path, main, src, profile")
+		}
+	} else if m.repos != nil {
+		return nil
+	}
+
+	repos := make(map[string]*localMCPRepo, len(m.static)+len(extra))
+	order := make([]string, 0, len(m.static)+len(extra))
+	for _, spec := range slices.Concat(m.static, extra) {
+		rawPath := strings.TrimSpace(spec.Path)
 		if rawPath == "" {
-			return nil, fmt.Errorf("пустой путь репо в %q", spec)
+			return fmt.Errorf("пустой путь репо %q", spec.ID)
 		}
 		absPath, err := filepath.Abs(rawPath)
 		if err != nil {
-			return nil, err
+			return err
 		}
+		alias := strings.TrimSpace(spec.ID)
 		if alias == "" {
 			alias = filepath.Base(absPath)
 		}
-		alias = strings.TrimSpace(alias)
 		if alias == "" || strings.ContainsAny(alias, "/\\ \t\r\n") {
-			return nil, fmt.Errorf("недопустимое имя репо %q", alias)
+			return fmt.Errorf("недопустимое имя репо %q", alias)
 		}
-		if _, dup := m.repos[alias]; dup {
-			return nil, fmt.Errorf("дубликат имени репо %q – задайте уникальное имя через имя=путь", alias)
+		if _, dup := repos[alias]; dup {
+			return fmt.Errorf("дубликат имени репо %q – задайте уникальное имя репо", alias)
 		}
-		m.repos[alias] = &localMCPRepo{
-			alias:   alias,
-			path:    absPath,
-			main:    o.main,
-			src:     o.src,
-			profile: o.profile,
+		lock := m.repoLocks[absPath]
+		if lock == nil {
+			lock = &sync.Mutex{}
+			m.repoLocks[absPath] = lock
 		}
-		m.repoOrder = append(m.repoOrder, alias)
+		repos[alias] = &localMCPRepo{
+			alias: alias, path: absPath, main: spec.Main, src: spec.Src, profile: spec.Profile, mu: lock,
+		}
+		order = append(order, alias)
 	}
-	return m, nil
+	m.repos, m.repoOrder, m.repoData = repos, order, data
+	return nil
+}
+
+func (m *localMCPServer) repositoryIDs() []string {
+	m.repoMu.Lock()
+	defer m.repoMu.Unlock()
+	return m.repoOrder
+}
+
+func (m *localMCPServer) hasRepo(id string) bool {
+	m.repoMu.Lock()
+	defer m.repoMu.Unlock()
+	return m.repos[id] != nil
 }
 
 func localMCPMain(argv []string) int {
@@ -265,13 +350,29 @@ func localMCPMain(argv []string) int {
 		}
 		return 0
 	}
-	log.Printf("engine mcp: http://%s/mcp, репозитории %v", o.addr, m.repoOrder)
+	listener, err := net.Listen("tcp", o.addr)
+	if err != nil {
+		return flowsFail(1, err.Error())
+	}
+	defer listener.Close()
+	log.Printf("engine mcp: http://%s/mcp, репозитории %v", listener.Addr(), m.repositoryIDs())
+	if o.readyFile != "" {
+		if err := os.WriteFile(o.readyFile, []byte(listener.Addr().String()+"\n"), 0o600); err != nil {
+			return flowsFail(1, err.Error())
+		}
+	}
 	hs := &http.Server{
 		Addr:              o.addr,
 		Handler:           m.httpHandler(),
 		ReadHeaderTimeout: 10 * time.Second,
 	}
-	if err := hs.ListenAndServe(); err != nil {
+	if o.stopOnStdinClose {
+		go func() {
+			_, _ = io.Copy(io.Discard, os.Stdin)
+			_ = listener.Close()
+		}()
+	}
+	if err := hs.Serve(listener); err != nil && !errors.Is(err, net.ErrClosed) {
 		return flowsFail(1, err.Error())
 	}
 	return 0
@@ -345,7 +446,7 @@ func (m *localMCPServer) httpHandler() http.Handler {
 		_ = json.NewEncoder(w).Encode(map[string]any{
 			"ok":           true,
 			"version":      engineVersion(),
-			"repos":        m.repoOrder,
+			"repos":        m.repositoryIDs(),
 			"capabilities": localMCPCapabilities,
 		})
 	})
@@ -364,9 +465,14 @@ func (m *localMCPServer) handleHTTP(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, reason, http.StatusUnauthorized)
 		return
 	}
+	if err := m.reloadRepos(); err != nil {
+		log.Printf("local-mcp: %v", err)
+		http.Error(w, "список репозиториев MCP недоступен", http.StatusServiceUnavailable)
+		return
+	}
 	repoHint := strings.TrimSpace(r.URL.Query().Get("repository_id"))
 	if repoHint != "" {
-		if _, ok := m.repos[repoHint]; !ok {
+		if !m.hasRepo(repoHint) {
 			http.Error(w, "репозиторий «"+repoHint+"» не подключён", http.StatusForbidden)
 			return
 		}
@@ -392,7 +498,7 @@ func (m *localMCPServer) handleHTTP(w http.ResponseWriter, r *http.Request) {
 }
 
 func (m *localMCPServer) instructions(repoHint string) string {
-	target := strings.Join(m.repoOrder, ", ")
+	target := strings.Join(m.repositoryIDs(), ", ")
 	if repoHint != "" {
 		target = repoHint
 	}
@@ -411,6 +517,8 @@ func (m *localMCPServer) toolsList() []any {
 			"description": "Имя подключённого репо (необязательно, если подключён один репо)"},
 		"main": map[string]any{"type": "string",
 			"description": "Основная ветка (по умолчанию как при запуске или main/master)"},
+		"branch": map[string]any{"type": "string",
+			"description": "Ветка или Git-ссылка конфигурации (по умолчанию основная ветка)"},
 		"expected_sha": map[string]any{"type": "string",
 			"description": "Ожидаемый Git SHA (полный или префикс от 7 символов); при несовпадении вызов отклоняется"},
 	}
@@ -438,7 +546,7 @@ func (m *localMCPServer) toolsList() []any {
 		"data":           mcpScenarioProps["data"],
 		"fo":             mcpScenarioProps["fo"],
 		"branch":         map[string]any{"type": "string", "description": "Ветка с правкой (необязательно; без неё – на main)"},
-		"out":            map[string]any{"type": "string", "description": "Каталог для записи PNG и JSON холста формы на диск"},
+		"out":            map[string]any{"type": "string", "description": "Каталог для записи PNG и JSON холста на диск (только stdio)"},
 		"include_image":  map[string]any{"type": "boolean", "description": "Вернуть картинку PNG прямо в ответе MCP (по умолчанию true для HTTP и false для stdio)"},
 		"include_canvas": map[string]any{"type": "boolean", "description": "Вернуть JSON холста редактора «Формы» прямо в ответе MCP"},
 	})
@@ -456,11 +564,8 @@ func (m *localMCPServer) toolsList() []any {
 			"name":        "repo_info",
 			"description": "Возвращает имя репо, основную ветку, текущую ветку, точные Git SHA, признак незакоммиченных правок, версию исполнителя и список возможностей.",
 			"inputSchema": map[string]any{
-				"type": "object",
-				"properties": map[string]any{
-					"repository_id": commonProps["repository_id"],
-					"main":          commonProps["main"],
-				},
+				"type":       "object",
+				"properties": commonProps,
 			},
 		},
 		map[string]any{
@@ -588,7 +693,18 @@ func (m *localMCPServer) toolsList() []any {
 }
 
 func (m *localMCPServer) dispatch(repoHint string, isHTTP bool, method string, params json.RawMessage) (any, int, string) {
+	if !isHTTP {
+		if err := m.reloadRepos(); err != nil {
+			return nil, -32603, "список репозиториев MCP недоступен: " + err.Error()
+		}
+	}
 	switch method {
+	case "1yes/repositories/list":
+		ids := m.repositoryIDs()
+		if repoHint != "" {
+			ids = []string{repoHint}
+		}
+		return map[string]any{"repositories": ids}, 0, ""
 	case "initialize":
 		var p struct {
 			ProtocolVersion string `json:"protocolVersion"`
@@ -649,6 +765,8 @@ type localMCPToolArgs struct {
 }
 
 func (m *localMCPServer) resolveRepo(repoHint, argRepo string) (*localMCPRepo, string) {
+	m.repoMu.Lock()
+	defer m.repoMu.Unlock()
 	argRepo = strings.TrimSpace(argRepo)
 	if repoHint != "" && argRepo != "" && repoHint != argRepo {
 		return nil, fmt.Sprintf("ошибка входа: repository_id «%s» не совпадает с адресом «%s»", argRepo, repoHint)
@@ -658,6 +776,9 @@ func (m *localMCPServer) resolveRepo(repoHint, argRepo string) (*localMCPRepo, s
 		name = argRepo
 	}
 	if name == "" {
+		if len(m.repoOrder) == 0 {
+			return nil, "нет подключённых репозиториев"
+		}
 		if len(m.repoOrder) == 1 {
 			name = m.repoOrder[0]
 		} else {
@@ -793,6 +914,17 @@ func (m *localMCPServer) toolRepoInfo(repoHint string, a *localMCPToolArgs) (str
 	}
 	headBranch, _ := localGit(r.path, "", nil, "symbolic-ref", "--short", "-q", "HEAD")
 	headSHA, _ := localGit(r.path, "", nil, "rev-parse", "--verify", "--quiet", "HEAD^{commit}")
+	selectedRef, selectedSHA := headBranch, headSHA
+	if ref := strings.TrimSpace(a.Branch); ref != "" {
+		selectedRef = ref
+		selectedSHA, _ = localGit(r.path, "", nil, "rev-parse", "--verify", "--quiet", "--end-of-options", ref+"^{commit}")
+		if selectedSHA == "" {
+			return fmt.Sprintf("ошибка входа: в репо нет ветки или коммита «%s»", ref), true
+		}
+	}
+	if msg := checkExpectedSHA(a.ExpectedSHA, selectedSHA); msg != "" {
+		return msg, true
+	}
 	st, _ := localGit(r.path, "", nil, "status", "--porcelain", "-uno")
 	info := map[string]any{
 		"repository_id": r.alias,
@@ -800,10 +932,12 @@ func (m *localMCPServer) toolRepoInfo(repoHint string, a *localMCPToolArgs) (str
 		"main_sha":      l.mainRev,
 		"head":          headBranch,
 		"head_sha":      headSHA,
+		"selected_ref":  selectedRef,
+		"selected_sha":  selectedSHA,
 		"dirty":         st != "",
 		"version":       engineVersion(),
 		"capabilities":  localMCPCapabilities,
-		"repos":         m.repoOrder,
+		"repos":         m.repositoryIDs(),
 	}
 	b, _ := json.MarshalIndent(info, "", "  ")
 	return string(b), false
@@ -1139,7 +1273,10 @@ func (m *localMCPServer) toolForm(repoHint string, isHTTP bool, a *localMCPToolA
 	}
 
 	text := fmt.Sprint(out["text"])
-	if a.Out != "" || (!isHTTP && !includeImage) {
+	if isHTTP && a.Out != "" {
+		return localMCPText("ошибка входа: для HTTP используйте include_image или include_canvas"), true
+	}
+	if !isHTTP && (a.Out != "" || !includeImage) {
 		saved, err := localFormFiles(localOpts{object: a.Object, branch: l.branch, out: a.Out}, m.state, out)
 		if err != nil {
 			return localMCPText(err.Error()), true

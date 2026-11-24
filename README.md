@@ -338,13 +338,25 @@ engine local check РЕПО [--branch ВЕТКА]
 # Локально (stdio – для Claude Code, Codex, Cursor и других агентных сред)
 engine mcp --repo myerp=~/erp [--main main] [--profile profile.json]
 
-# На своём сервере с доступом снаружи (HTTP POST /mcp + GET /healthz)
-engine mcp --repo myerp=~/erp --addr 127.0.0.1:8797 --token-file ~/.config/engine/executor.token
+# Один процесс для нескольких конфигураций (HTTP POST /mcp + GET /healthz)
+engine mcp --repos-file ~/repositories.json --addr 127.0.0.1:8797 --token-file ~/.config/engine/executor.token
 ```
 
-Работает по локальному git-репо без внешних сервисов. В HTTP-режиме проверяет `Authorization: Bearer <токен>` (вне
-`localhost` без токена не запускается; `--token-file` перечитывается на каждом запросе – отзыв без перезапуска) и
-пускает только явно подключённые `--repo`.
+Работает по локальным Git-репозиториям без внешних сервисов. В HTTP-режиме проверяет
+`Authorization: Bearer <токен>`. Подключите репозитории повторяемым параметром `--repo` или списком
+`--repos-file`.
+
+```json
+[
+  {"id":"erp","path":"/path/to/erp","main":"main"},
+  {"id":"accounting","path":"/path/to/accounting","src":"export"}
+]
+```
+
+При нескольких репозиториях указывайте `repository_id` в вызове или в адресе MCP. В список можно
+добавлять и удалять репозитории без перезапуска. Для обновления сохраните новый JSON во временный
+файл в той же папке и замените им прежний файл. `--token-file` также перечитывается при каждом запросе.
+В HTTP-режиме запрашивайте PNG или JSON холста в ответе. Путь вывода на диск доступен через stdio.
 
 Инструменты: `repo_info`, `check_branch`, `check_code`, `check_steps`, `run_scenario`, `build_report`, `get_report`,
 `render_form` (возвращает PNG прямо в ответе MCP и опционально JSON холста), `explain_field`, `flow_find`,
