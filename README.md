@@ -6,7 +6,7 @@
 [![Platforms](https://img.shields.io/badge/platforms-macOS%20%7C%20Linux%20%7C%20Windows-blue)](#установка)
 [![Go](https://img.shields.io/badge/go-1.26+-00ADD8)](go.mod)
 [![Agent Skill](https://img.shields.io/badge/AI%20Agent-SKILL.md-6f42c1)](skills/1yes-engine/SKILL.md)
-[![Tools 1Yes](https://img.shields.io/badge/1Yes%20Tools-tools.1yes.pro-555555)](https://tools.1yes.pro/)
+[![Навыки 1С](https://img.shields.io/badge/1C-skills-555555)](https://github.com/norouting/1c-skills)
 [![License](https://img.shields.io/badge/license-BUSL--1.1-orange)](LICENSE)
 
 Исполнитель запускает код конфигурации 1С **без платформы, базы и стенда** – напрямую по git-репозиторию выгрузки конфигурации в файлы. Показывает, как устроен объект и что поменяет правка: исход записи, отказы и сообщения, реквизиты, движения регистров, внешний вид формы и места, где конфигурация пишет объект **вне формы** (обмены, регламентные задания, обработки).
@@ -35,7 +35,7 @@
   curl -fsSL https://raw.githubusercontent.com/norouting/1yes-engine/main/skills/1yes-engine/SKILL.md \
     -o ~/.claude/skills/1yes-engine/SKILL.md
   ```
-- **Подключить все навыки 1С и облачный исполнитель (без локальной установки):** см. [витрину инструментов 1Yes (`tools.1yes.pro`)](https://tools.1yes.pro/) и [мастер подключения для агента](https://tools.1yes.pro/federation/1c/).
+- **Подключить навыки 1С:** [инструкции и пакеты навыков](https://github.com/norouting/1c-skills), [мастер подключения](https://github.com/norouting/1c-skills/blob/main/docs/federation/1c/index.md).
 
 ### Экономия токенов агента
 
@@ -107,6 +107,17 @@ engine version
 ```
 
 Без прав администратора можно установить в `~/.local/bin/engine`.
+
+### Поставка навыков и облачный шлюз
+
+Навык [`1yes/1c-engine-local`](https://github.com/norouting/1c-skills/tree/main/skills/1c-engine-local) устанавливает
+бинарник из [релиза 0.4.2](https://github.com/norouting/1yes-engine/releases/tag/v0.4.2) со сверкой SHA-256
+из пакета навыка. Бинарники поставляются по Business Source License 1.1. Параметры лицензии именно этой версии
+доступны в [LICENSE релиза](https://github.com/norouting/1yes-engine/blob/v0.4.2/LICENSE) и по команде `engine license`.
+Выпуск для macOS подписан Developer ID и нотаризован Apple.
+
+Для облачного запуска действуют условия облачного шлюза [`1yes/engine-executor`](https://github.com/norouting/1c-skills/blob/main/docs/federation/engine-executor/index.md).
+В штатном входе для облачного запуска нужен токен кошелька 1Yes.
 
 ### Windows
 
