@@ -15,7 +15,7 @@ import (
 //go:embed LICENSE.txt
 var aboutLicense string
 
-const engineRelease = "0.4.0"
+const engineRelease = "0.4.2"
 
 func engineVersion() string {
 	rev := buildCommit // коммит 1yes-engine, из которого собран файл (-ldflags -X main.buildCommit)
