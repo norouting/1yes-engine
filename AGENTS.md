@@ -1,6 +1,7 @@
 # Исполнитель 1С
 
-Код – Go, сборка и проверка – README.md, правки – по CONTRIBUTING.md.
+Код – Go, сборка и проверка – [README.md](README.md), правки – по [CONTRIBUTING.md](CONTRIBUTING.md).
+Навык для работы AI-агента с исполнителем на конфигурациях 1С – [skills/1yes-engine/SKILL.md](skills/1yes-engine/SKILL.md).
 
 ## Разработка
 
