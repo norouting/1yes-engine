@@ -1,5 +1,15 @@
+# Сборка и бинарники
+/engine
+/engine.exe
 .bin/
+*.test
+*.out
+coverage.txt
+
+# Окружение и логи
 env/local.env
 .logs/
-*.test
+
+# Система и вспомогательные файлы
+.DS_Store
 __pycache__/

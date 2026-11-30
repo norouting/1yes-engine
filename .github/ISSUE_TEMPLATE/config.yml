@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Навык для AI-агента (SKILL.md)
+    url: https://github.com/norouting/1yes-engine/blob/main/skills/1yes-engine/SKILL.md
+    about: Полная инструкция по установке, MCP-инструментам и методике проверок для Claude Code, Codex, Cursor
+  - name: Инструменты и навыки 1Yes (tools.1yes.pro)
+    url: https://tools.1yes.pro/
+    about: Витрина облачного исполнителя, индексации графа и модульных навыков 1С

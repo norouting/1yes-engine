@@ -48,6 +48,19 @@
 
 ---
 
+## Как это работает
+
+```mermaid
+flowchart LR
+    Repo["Git-репо выгрузки 1С\n(Configuration.xml / src/cf + src/cfe)"] --> Engine["1Yes Engine\n(один бинарник, без платформы и базы)"]
+    Profile["Профиль базы (опционально)\nФО, константы, сеанс"] -.-> Engine
+    Engine --> Facts["facts / object_facts\nкарта объекта с path:line"]
+    Engine --> Check["check / report\nошибки и последствия до/после"]
+    Engine --> Scenario["scenario / form / explain\nход кода, PNG формы, расчёт поля"]
+    Engine --> MCP["engine mcp (stdio / HTTP)\n13 инструментов + Flow"]
+    MCP --> Agent["AI-агент\n(Claude Code, Codex, Cursor)"]
+```
+
 ## Что умеет исполнитель
 
 | Возможность | Команда CLI | Инструмент MCP | Назначение |
@@ -483,4 +496,4 @@ go vet ./... && go test ./...
 
 Business Source License 1.1 ([`LICENSE`](LICENSE)), уведомление – [`NOTICE`](NOTICE), метка для агентов – [`AGENTS.md`](AGENTS.md). Код можно читать, изменять и использовать для разработки и проверки. Рабочее использование внутри своей организации разрешено, кроме предоставления исполнителя третьим лицам как сервиса (Additional Use Grant в `LICENSE`); через три года версия переходит под Apache-2.0.
 
-Другие условия и поддержка – `crew@1yes.pro`. Входящие правки – по [`CONTRIBUTING.md`](CONTRIBUTING.md).
+Другие условия и поддержка – `crew@1yes.pro`. Входящие правки – по [`CONTRIBUTING.md`](CONTRIBUTING.md), безопасность – [`SECURITY.md`](SECURITY.md).
