@@ -110,9 +110,7 @@ engine version
 
 ### Поставка навыков и облачный шлюз
 
-Навык [`1yes/1c-engine-local`](https://github.com/norouting/1c-skills/tree/main/skills/1c-engine-local) устанавливает
-бинарник из [релиза 0.4.2](https://github.com/norouting/1yes-engine/releases/tag/v0.4.2) со сверкой SHA-256
-из пакета навыка. Бинарники поставляются по Business Source License 1.1. Параметры лицензии именно этой версии
+Инструкция локальной установки и подключения `engine` вложена в [`skills/1yes-engine/SKILL.md`](skills/1yes-engine/SKILL.md) и в `references/executor.md` внутри [навыков 1С](https://github.com/norouting/1c-skills): бинарник скачивается из [релиза 0.4.2](https://github.com/norouting/1yes-engine/releases/tag/v0.4.2) со сверкой SHA-256 по `SHA256SUMS`. Бинарники поставляются по Business Source License 1.1. Параметры лицензии именно этой версии
 доступны в [LICENSE релиза](https://github.com/norouting/1yes-engine/blob/v0.4.2/LICENSE) и по команде `engine license`.
 Выпуск для macOS подписан Developer ID и нотаризован Apple.
 
@@ -497,7 +495,7 @@ go vet ./... && go test ./...
 
 ## Инструменты и навыки 1Yes
 
-Помимо локального бинарника `engine`, в экосистеме 1Yes доступны облачный исполнитель кода 1С (без установки на компьютер), индексация графа конфигурации и модульные навыки для AI-агентов (`1c-developer`, `1c-config-chat`, `1c-query`, `1c-vanessa-tests`, `1c-tech-solution`, `1c-base-link` и др.):
+Помимо локального бинарника `engine`, в экосистеме 1Yes доступны облачный исполнитель кода 1С (без установки на компьютер), индексация графа конфигурации и модульные навыки для AI-агентов (`1c-developer`, `1c-config-chat`, `1c-query`, `1c-vanessa-tests`, `1c-tech-solution`):
 
 - Витрина инструментов и навыков: [tools.1yes.pro](https://tools.1yes.pro/)
 - Пошаговый мастер подключения 1С для агента: [tools.1yes.pro/federation/1c/](https://tools.1yes.pro/federation/1c/)
